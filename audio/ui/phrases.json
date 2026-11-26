@@ -16,5 +16,11 @@
   "seed": "Pipa planta una semilla de luz en el árbol.",
   "tree_bloom": "El árbol de las puertas está lleno de luz.",
   "first_run": "Hola. Un adulto puede elegir la edad para empezar.",
-  "plaza_hello": "Elegí una puerta para leer un cuento."
+  "plaza_hello": "Elegí una puerta para leer un cuento.",
+  "pend_amarillo": "El colgante está amarillo. Pipa está contenta.",
+  "pend_azul": "El colgante está azul. Pipa está triste.",
+  "pend_rojo": "El colgante está rojo. Pipa está enojada.",
+  "pend_violeta": "El colgante está violeta. Pipa está sorprendida.",
+  "pend_verde": "El colgante está verde. Pipa está tranquila.",
+  "pend_naranja": "El colgante está naranja. Pipa tiene miedo."
 }

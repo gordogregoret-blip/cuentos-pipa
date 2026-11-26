@@ -85,9 +85,9 @@ func rebuild() -> void:
 	_section("ADULT_SPEED")
 	_choices(SPEEDS.map(func(x: float) -> String: return str(x)), str(Store.setting("speed")), func(v: String) -> String: return v + "×", func(v: String) -> void: set_speed(float(v)))
 
-	for key in ["calm", "subtitles", "lock_taps", "easy_font"]:
+	for key in ["calm", "subtitles", "lock_taps", "easy_font", "say_emotion"]:
 		var cb := CheckButton.new()
-		cb.text = tr({"calm": "ADULT_CALM", "subtitles": "ADULT_SUBTITLES", "lock_taps": "ADULT_LOCK", "easy_font": "ADULT_EASY_FONT"}[key])
+		cb.text = tr({"calm": "ADULT_CALM", "subtitles": "ADULT_SUBTITLES", "lock_taps": "ADULT_LOCK", "easy_font": "ADULT_EASY_FONT", "say_emotion": "ADULT_SAY_EMOTION"}[key])
 		cb.button_pressed = Store.setting(key)
 		cb.custom_minimum_size = Vector2(0, 80)
 		cb.add_theme_font_size_override("font_size", 40)

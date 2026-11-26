@@ -252,6 +252,7 @@ func _on_narration_finished() -> void:
 	_narration_done = true
 	_set_taps_locked(false)
 	_apply_pendant(1.0)
+	_say_emotion()
 	hint.touch()
 	match state.kind():
 		&"decision":
@@ -285,6 +286,18 @@ func _other_path() -> void:
 func _on_word(_i: int) -> void:
 	if narrator.duration > 0.0:
 		_apply_pendant(narrator.clock / narrator.duration)
+
+
+## Opción de adultos: nombra la emoción de Pipa cuando la página cambió el colgante.
+var last_emotion_vo: String = ""
+
+
+func _say_emotion() -> void:
+	last_emotion_vo = ""
+	if not Store.setting("say_emotion") or state.page().get("pendant", []).is_empty():
+		return
+	last_emotion_vo = "res://audio/ui/pend_%s.ogg" % pendant_color
+	Audio.play_voice(last_emotion_vo)
 
 
 func _apply_pendant(fraction: float) -> void:

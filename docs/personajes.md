@@ -29,8 +29,9 @@ Pipa aletea, Sofi mueve las orejas, Bubu bosteza, Fido da un saltito, Tati incli
 En modo calma (`Motion.reduced`) no respiran ni hacen gestos propios.
 
 ## El Colgante de los colores
-
-Lo lleva Pipa. Su color muestra cómo se siente ella, y la voz siempre lo nombra en dos frases
+Lo lleva Pipa. Su color muestra cómo se siente ella y Pipa pone la cara de esa emoción. El cuento
+narra la emoción de forma natural; con la opción de adultos "Decir cómo se siente Pipa", al final
+de la página la voz agrega las dos frases literales: "El colgante está azul. Pipa está triste."
 literales: "El colgante está azul. Pipa está triste."
 
 | Color | Emoción |
@@ -53,5 +54,5 @@ florece (cuento 8, "La gran fiesta del Árbol").
 ## Reglas de escritura para todos los personajes
 
 - Lenguaje literal: sin ironías, sin metáforas, sin dobles sentidos.
-- Siempre se nombra la emoción de Pipa y el color del colgante cuando cambia.
+- La emoción de Pipa se cuenta con naturalidad en el texto (sin la etiqueta del colgante); la frase literal del colgante es una opción del panel de adultos.
 - Nadie se burla de nadie. Nadie pierde. Pedir ayuda está bien.

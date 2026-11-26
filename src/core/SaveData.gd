@@ -22,6 +22,7 @@ static func defaults() -> Dictionary:
 			"lock_taps": false,
 			"turn_mode": "button",  # "button" o "swipe"
 			"easy_font": false,
+			"say_emotion": false,  # decir "El colgante está X. Pipa está Y." al final de la página
 			"locale": "es",
 		},
 		"endings": {},  # id de cuento -> [ids de final]
