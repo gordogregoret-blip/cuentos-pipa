@@ -132,7 +132,26 @@ func test_tap_reaction_through_gui_input() -> void:
 	ev.pressed = true
 	ev.position = pv.pipa.position + Vector2(0, -150)
 	pv.gui_input.emit(ev)
+	assert_ne(pv.pipa.state, &"contento", "al apoyar el dedo todavía no salta")
+	var up := ev.duplicate() as InputEventMouseButton
+	up.pressed = false
+	pv.gui_input.emit(up)
 	assert_eq(pv.pipa.state, &"contento")
+
+
+func test_swipe_over_character_does_not_make_it_jump() -> void:
+	var pv := _page()
+	await wait_process_frames(2)
+	var down := InputEventMouseButton.new()
+	down.button_index = MOUSE_BUTTON_LEFT
+	down.pressed = true
+	down.position = pv.pipa.position + Vector2(0, -150)
+	pv.gui_input.emit(down)
+	var up := down.duplicate() as InputEventMouseButton
+	up.pressed = false
+	up.position = down.position + Vector2(300, 0)
+	pv.gui_input.emit(up)
+	assert_ne(pv.pipa.state, &"contento")
 
 
 func test_background_quirks_one_at_a_time() -> void:

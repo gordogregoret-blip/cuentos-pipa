@@ -214,12 +214,24 @@ func _settle(r: CharacterRig, serial: int) -> void:
 	r.remove_meta("life_back_to")
 
 
+## Un toque cuenta al soltar el dedo cerca de donde se apoyó: así deslizar
+## sobre un personaje para pasar de página no lo hace saltar.
+const TAP_SLOP := 40.0
+var _down_at := Vector2.INF
+
+
 func _on_page_input(event: InputEvent) -> void:
-	var pressed: bool = (event is InputEventScreenTouch and event.pressed) \
-		or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
-	if pressed:
-		# No se acepta el evento: el deslizar para pasar de página sigue andando.
-		press(event.position)
+	var touch: bool = event is InputEventScreenTouch \
+		or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT)
+	if not touch:
+		return
+	if event.pressed:
+		_down_at = event.position
+	elif _down_at != Vector2.INF:
+		if _down_at.distance_to(event.position) <= TAP_SLOP:
+			# No se acepta el evento: el deslizar para pasar de página sigue andando.
+			press(event.position)
+		_down_at = Vector2.INF
 
 
 # --- Cámara lenta (Ken Burns) ---------------------------------------------
