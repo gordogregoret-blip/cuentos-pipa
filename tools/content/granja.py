@@ -22,7 +22,7 @@ STORY = {
     "id": "granja",
     "title": "El gallo que despertaba al sol",
     "cast": ["pipa", "coco", "tati"],
-    "message": "Cada uno ayuda a su manera.",
+    "message": "Cada uno ayuda a su manera, y juntos se logra.",
     "start": "p1",
     "preview": True,
     "door_color": "#FFD86B",
@@ -30,15 +30,16 @@ STORY = {
         "p1": {
             "background": "art/bg_granja_noche.svg",
             "text": T(
-                "Pipa, Coco y Tati abren la puerta amarilla. Hay una granja. Es de noche. "
-                "El colgante está violeta. Pipa está sorprendida.",
-                "Pipa, Coco y Tati abren la puerta amarilla. Del otro lado hay una granja. Todavía es de "
-                "noche y todos los animales duermen. El colgante está violeta. Pipa está sorprendida.",
-                "Pipa, Coco y Tati abren la puerta amarilla. Del otro lado hay una granja con un granero "
-                "rojo y un molino. Todavía es de noche. Las vacas, las ovejas y las gallinas duermen. "
-                "Coco habla muy bajito para no despertar a nadie. El colgante está violeta. "
-                "Pipa está sorprendida."),
-            "pendant": [{"color": "violeta", "at": 0.8}],
+                "Pipa, Coco y Tati abren la puerta amarilla. ¡Una granja! Es de noche. Pipa se "
+                "sorprende.",
+                "¡Ñiiic! Se abre la puerta amarilla. Del otro lado hay una granja. Es de noche y "
+                "todos duermen. Coco susurra: “Shhh… ¡no hay que despertar a nadie!”. ¿Qué pasará "
+                "aquí?",
+                "¡Ñiiic! Pipa, Coco y Tati abren la puerta amarilla. Del otro lado hay una granja "
+                "con un granero rojo y un molino. Todavía es de noche. Las vacas, las ovejas y "
+                "las gallinas roncan bajito. Coco, que siempre habla mucho, susurra: “Shhh… "
+                "¡hablemos despacito!”."),
+            "pendant": [{"color": "violeta", "at": 0.3}],
             "characters": [{"id": "pipa", "x": 0.24, "y": 0.66, "scale": 0.42},
                            {"id": "art/coco.svg", "x": 0.38, "y": 0.66, "scale": 0.9}],
             "tappables": [
@@ -51,15 +52,16 @@ STORY = {
         "p2": {
             "background": "art/bg_granja_noche.svg",
             "text": T(
-                "El gallo Kiko está triste. Kiko no puede cantar. El sol no sale. "
-                "El colgante está azul. Pipa está triste.",
-                "En el techo está el gallo Kiko. Kiko está triste porque no le sale la voz. Si Kiko no "
-                "canta, los animales no se despiertan. El colgante está azul. Pipa está triste.",
-                "Arriba del techo del granero está el gallo Kiko. Todas las mañanas Kiko canta y los "
-                "animales se despiertan para recibir al sol. Pero hoy Kiko abre el pico y no le sale "
-                "la voz. Kiko está triste. Tati pregunta: “¿Qué te pasa, Kiko?”. El colgante está azul. "
-                "Pipa está triste."),
-            "pendant": [{"color": "azul", "at": 0.85}],
+                "El gallo Kiko abre el pico. Pero no le sale la voz. ¡Y el sol no sale! Pipa se "
+                "pone triste.",
+                "En el techo está el gallo Kiko. Abre el pico… y nada. ¡No le sale la voz! Si "
+                "Kiko no canta, nadie se despierta. Tati pregunta: “¿Qué te pasa, Kiko?”. Kiko "
+                "baja la cresta.",
+                "Arriba del granero está el gallo Kiko. Todas las mañanas canta, y los animales "
+                "se despiertan para saludar al sol. Pero hoy Kiko abre el pico, toma aire… y "
+                "nada. ¡No le sale la voz! Tati inclina la cabeza: “¿Qué te pasa, Kiko?”. Kiko "
+                "baja la cresta, triste."),
+            "pendant": [{"color": "azul", "at": 0.45}],
             "characters": [{"id": "pipa", "x": 0.24, "y": 0.66, "scale": 0.42, "state": "triste"},
                            {"id": "art/coco.svg", "x": 0.38, "y": 0.66, "scale": 0.9}],
             "tappables": [

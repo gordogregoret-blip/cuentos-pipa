@@ -26,11 +26,11 @@ p1 --> p2
 p2 -->|"Por el río de las burbujas"| a3
 p2 -->|"Por el bosque que canta"| b3
 a3 --> a4
-a4 -->|"Subir paso a paso por las piedras"| p5_pasos
+a4 -->|"Subir por las piedras, paso a paso"| p5_pasos
 a4 -->|"Pedirle ayuda a Brachi"| p5_brachi
 b3 --> b4
-b4 -->|"Ir con Rex"| p5_rex
-b4 -->|"Ir solos y después presentarle a Rex"| p5_amigo
+b4 -->|"Ir todos juntos con Rex"| p5_rex
+b4 -->|"Ir solos y luego presentar a Rex"| p5_amigo
 p5_pasos --> p6_pasos
 p5_pasos -.->|secreto| s6
 p5_brachi --> p6_brachi

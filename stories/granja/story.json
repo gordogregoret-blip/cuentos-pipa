@@ -7,7 +7,7 @@
     "coco",
     "tati"
   ],
-  "message": "Cada uno ayuda a su manera.",
+  "message": "Cada uno ayuda a su manera, y juntos se logra.",
   "start": "p1",
   "preview": true,
   "door_color": "#FFD86B",
@@ -15,14 +15,14 @@
     "p1": {
       "background": "art/bg_granja_noche.svg",
       "text": {
-        "simple": "Pipa, Coco y Tati abren la puerta amarilla. Hay una granja. Es de noche. El colgante está violeta. Pipa está sorprendida.",
-        "cuento": "Pipa, Coco y Tati abren la puerta amarilla. Del otro lado hay una granja. Todavía es de noche y todos los animales duermen. El colgante está violeta. Pipa está sorprendida.",
-        "aventura": "Pipa, Coco y Tati abren la puerta amarilla. Del otro lado hay una granja con un granero rojo y un molino. Todavía es de noche. Las vacas, las ovejas y las gallinas duermen. Coco habla muy bajito para no despertar a nadie. El colgante está violeta. Pipa está sorprendida."
+        "simple": "Pipa, Coco y Tati abren la puerta amarilla. ¡Una granja! Es de noche. Pipa se sorprende.",
+        "cuento": "¡Ñiiic! Se abre la puerta amarilla. Del otro lado hay una granja. Es de noche y todos duermen. Coco susurra: “Shhh… ¡no hay que despertar a nadie!”. ¿Qué pasará aquí?",
+        "aventura": "¡Ñiiic! Pipa, Coco y Tati abren la puerta amarilla. Del otro lado hay una granja con un granero rojo y un molino. Todavía es de noche. Las vacas, las ovejas y las gallinas roncan bajito. Coco, que siempre habla mucho, susurra: “Shhh… ¡hablemos despacito!”."
       },
       "pendant": [
         {
           "color": "violeta",
-          "at": 0.8
+          "at": 0.3
         }
       ],
       "characters": [
@@ -76,14 +76,14 @@
     "p2": {
       "background": "art/bg_granja_noche.svg",
       "text": {
-        "simple": "El gallo Kiko está triste. Kiko no puede cantar. El sol no sale. El colgante está azul. Pipa está triste.",
-        "cuento": "En el techo está el gallo Kiko. Kiko está triste porque no le sale la voz. Si Kiko no canta, los animales no se despiertan. El colgante está azul. Pipa está triste.",
-        "aventura": "Arriba del techo del granero está el gallo Kiko. Todas las mañanas Kiko canta y los animales se despiertan para recibir al sol. Pero hoy Kiko abre el pico y no le sale la voz. Kiko está triste. Tati pregunta: “¿Qué te pasa, Kiko?”. El colgante está azul. Pipa está triste."
+        "simple": "El gallo Kiko abre el pico. Pero no le sale la voz. ¡Y el sol no sale! Pipa se pone triste.",
+        "cuento": "En el techo está el gallo Kiko. Abre el pico… y nada. ¡No le sale la voz! Si Kiko no canta, nadie se despierta. Tati pregunta: “¿Qué te pasa, Kiko?”. Kiko baja la cresta.",
+        "aventura": "Arriba del granero está el gallo Kiko. Todas las mañanas canta, y los animales se despiertan para saludar al sol. Pero hoy Kiko abre el pico, toma aire… y nada. ¡No le sale la voz! Tati inclina la cabeza: “¿Qué te pasa, Kiko?”. Kiko baja la cresta, triste."
       },
       "pendant": [
         {
           "color": "azul",
-          "at": 0.85
+          "at": 0.45
         }
       ],
       "characters": [

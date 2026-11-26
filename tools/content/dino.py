@@ -2,8 +2,8 @@
 """Fuente de "El huevo que brillaba" (stories/dino/story.json).
 
 El texto vive acá para poder leerlo y revisarlo cómodo; este script escribe el story.json.
-Reglas de escritura: lenguaje literal, sin ironías ni metáforas; cada vez que cambia el
-colgante se nombra el color y la emoción de Pipa.
+Reglas de escritura: lenguaje literal, sin ironías ni metáforas; con ritmo, onomatopeyas y
+diálogo. El color del colgante no va en el texto: lo nombra el código (Pendant.phrase).
 
 Uso: python3 tools/content/dino.py
 """
@@ -44,16 +44,16 @@ pages = {}
 pages["p1"] = {
     "background": "art/bg_plaza.svg",
     "text": T(
-        "Pipa, Fido y Bubu están en la plaza. La puerta verde se abre. Sale un huevo que brilla. "
-        "El colgante está violeta. Pipa está sorprendida.",
-        "Pipa, Fido y Bubu juegan en la plaza, al lado del Árbol de las Puertas. De pronto, la puerta "
-        "verde se abre despacio. Un huevo grande rueda hasta los pies de Pipa. ¡El huevo brilla! "
-        "El colgante está violeta. Pipa está sorprendida.",
-        "Es una mañana tranquila en la plaza del pueblo. Pipa, Fido y Bubu juegan al lado del Árbol de "
-        "las Puertas. De pronto se escucha un ruido suave: la puerta verde se abre despacio. Un huevo "
-        "grande y redondo rueda por el pasto y se detiene a los pies de Pipa. El huevo brilla con una "
-        "luz tibia. El colgante está violeta. Pipa está sorprendida."),
-    "pendant": [{"color": "violeta", "at": 0.72}],
+        "¡Clic! La puerta verde se abre. Sale rodando un huevo grande. ¡Y brilla! Pipa se "
+        "sorprende mucho.",
+        "Pipa, Fido y Bubu juegan en la plaza. ¡Clic! La puerta verde se abre sola. Algo sale "
+        "rodando, pum, pum, pum, y frena a los pies de Pipa. ¡Es un huevo enorme! Y de pronto… "
+        "¡brilla!",
+        "Es una mañana tranquila en la plaza. Pipa, Fido y Bubu juegan junto al Árbol de las "
+        "Puertas. ¡Clic! La puerta verde se abre sola, muy despacio. Algo redondo sale rodando, "
+        "pum, pum, pum, y frena a los pies de Pipa. ¿Una pelota? No… ¡es un huevo! Y de pronto… "
+        "¡brilla!"),
+    "pendant": [{"color": "violeta", "at": 0.92}],
     "characters": [ch("pipa", 0.3, 0.66, 0.45, "sorpresa"), ch("bubu", 0.13, 0.66, 0.42)],
     "tappables": [
         tap("huevo", "art/huevo.svg", 0.5, 0.6, 200, "grow", "brillo", "¡Brilla! El huevo"),
@@ -67,23 +67,20 @@ pages["p1"] = {
 pages["p2"] = {
     "background": "art/bg_valle.svg",
     "text": T(
-        "Fido huele el suelo. Encuentra huellas grandes. Son huellas de dinosaurio. "
-        "El colgante está amarillo. Pipa está contenta. Hay dos caminos.",
-        "Fido acerca la nariz al suelo y huele. ¡Encuentra huellas grandes! Son huellas de dinosaurio. "
-        "Pipa quiere devolver el huevo a su mamá. El colgante está amarillo. Pipa está contenta. "
-        "Hay dos caminos: el río de las burbujas y el bosque que canta.",
-        "Detrás de la puerta verde hay un valle con plantas gigantes. Fido acerca la nariz al suelo y "
-        "huele con mucha atención. ¡Encuentra huellas enormes, con tres dedos! Son huellas de "
-        "dinosaurio. Pipa decide devolver el huevo a su mamá. El colgante está amarillo. Pipa está "
-        "contenta. Fido encuentra dos caminos: uno va por el río de las burbujas y el otro va por el "
-        "bosque que canta."),
-    "pendant": [{"color": "amarillo", "at": 0.62}],
+        "¡Snif, snif! Fido encuentra huellas de dinosaurio. Pipa quiere llevar el huevo con su "
+        "mamá. Pipa está muy contenta.",
+        "Del otro lado hay plantas gigantes. ¡Snif, snif! Fido ladra: “¡Huellas de dinosaurio!”. "
+        "Pipa abraza el huevo: “Vamos a buscar a tu mamá”. Pero hay dos caminos. ¿Por dónde irán?",
+        "Del otro lado de la puerta hay helechos más altos que una casa. ¡Snif, snif! Fido pega "
+        "la nariz al suelo: “¡Huellas! ¡Y tienen tres dedos!”. Son de dinosaurio. Pipa abraza el "
+        "huevo tibio: “Vamos a buscar a tu mamá”. Pero el camino se divide en dos. ¿Río o bosque?"),
+    "pendant": [{"color": "amarillo", "at": 0.72}],
     "characters": EQUIPO,
     "tappables": [
         tap("huellas", "art/huellas.svg", 0.55, 0.62, 220, "grow", "paso", "Huellas de dinosaurio"),
         tap("helecho", "art/helecho.svg", 0.78, 0.38, 240, "wiggle", "hojas", "Un helecho gigante"),
         tap("huevo", "art/huevo.svg", 0.42, 0.42, 150, "grow", "brillo", "El huevo brilla"),
-        tap("nariz", "cast:fido", 0.66, 0.3, 280, "hop", "olfato", "Fido huele"),
+        tap("nariz", "cast:fido", 0.66, 0.3, 280, "hop", "olfato", "¡Snif, snif! Fido huele"),
     ],
     "decision": {"options": [
         {"text": "Por el río de las burbujas", "image": "art/op_rio.svg", "to": "a3"},
@@ -94,17 +91,16 @@ pages["p2"] = {
 pages["a3"] = {
     "background": "art/bg_rio.svg",
     "text": T(
-        "El río es ancho. El colgante está naranja. Pipa está nerviosa. Tina, la triceratops bebé, "
-        "los lleva en su lomo. El colgante está amarillo. Pipa está contenta.",
-        "El río de las burbujas es ancho y profundo. El colgante está naranja. Pipa está nerviosa. "
-        "Entonces llega Tina, una triceratops bebé. Tina dice: “Suban a mi lomo, yo los llevo”. "
-        "Todos cruzan el río sobre Tina. El colgante está amarillo. Pipa está contenta.",
-        "El río de las burbujas es ancho y profundo. Del agua salen burbujas redondas que suben y "
-        "explotan sin ruido. Pipa no sabe cómo cruzar. El colgante está naranja. Pipa está nerviosa. "
-        "Entonces se acerca Tina, una triceratops bebé con tres cuernos cortos. Tina dice: “Suban a "
-        "mi lomo. Yo sé cruzar”. Pipa, Fido y Bubu suben con cuidado y cruzan el río sobre Tina. "
-        "El colgante está amarillo. Pipa está contenta."),
-    "pendant": [{"color": "naranja", "at": 0.25}, {"color": "amarillo", "at": 0.9}],
+        "El río es muy ancho. A Pipa le tiemblan las patas. ¡Splash! Tina los lleva en su lomo. "
+        "Pipa se pone contenta.",
+        "El río de las burbujas es ancho y hondo. ¡Plop, plop! A Pipa le tiemblan un poquito las "
+        "patas. ¡Splash! Aparece Tina, una triceratops bebé: “¡Súbanse! Yo los llevo”. ¡Y cruzan "
+        "felices!",
+        "El río de las burbujas es ancho y hondo. ¡Plop, plop! Las burbujas suben y revientan. "
+        "Pipa mira la otra orilla y le tiemblan un poquito las patas. ¡Splash! Aparece Tina, una "
+        "triceratops bebé con tres cuernitos: “¡Súbanse a mi lomo! Yo sé nadar”. ¡Y cruzan "
+        "riendo!"),
+    "pendant": [{"color": "naranja", "at": 0.32}, {"color": "amarillo", "at": 0.88}],
     "characters": [ch("pipa", 0.22, 0.66, 0.4), ch("bubu", 0.09, 0.66, 0.38)],
     "tappables": [
         tap("tina", "art/tina.svg", 0.55, 0.55, 360, "hop", "paso", "¡Hola! Soy Tina"),
@@ -119,16 +115,16 @@ pages["a3"] = {
 pages["a4"] = {
     "background": "art/bg_cascada.svg",
     "text": T(
-        "Llegan a una cascada muy alta. El nido está arriba. El colgante está violeta. "
-        "Pipa está sorprendida. Pueden subir por las piedras o pedirle ayuda a Brachi.",
-        "Tina los deja al lado de una cascada muy alta. Fido huele: el nido de la mamá del huevo está "
-        "arriba. El colgante está violeta. Pipa está sorprendida. Hay piedras que forman una escalera. "
-        "También está Brachi, un braquiosaurio de cuello largo.",
-        "Tina los deja al pie de una cascada muy alta. El agua cae con un ruido fuerte y constante. "
-        "Fido levanta la nariz y huele: el nido de la mamá del huevo está arriba de la cascada. "
-        "El colgante está violeta. Pipa está sorprendida. Al costado hay piedras planas que forman "
-        "una escalera. Un poco más lejos come hojas Brachi, un braquiosaurio de cuello muy largo."),
-    "pendant": [{"color": "violeta", "at": 0.5}],
+        "Llegan a una cascada muy alta. ¡El nido está arriba de todo! Pipa se sorprende. ¿Cómo "
+        "van a subir?",
+        "Tina los deja junto a una cascada. ¡Cuánta agua! Fido levanta la nariz: “El nido está "
+        "allá arriba”. ¿Allá? ¡Arriba de todo! Hay piedras como escalones. Y cerca, Brachi come "
+        "hojas.",
+        "Tina los deja al pie de una cascada altísima. ¡Cuánta agua! Fido levanta la nariz y "
+        "olfatea: “El nido está allá arriba”. Pipa mira hacia arriba, hacia arriba… ¡arriba de "
+        "todo! Al costado hay piedras planas como escalones. Y cerca, Brachi mastica hojas, ñam, "
+        "ñam."),
+    "pendant": [{"color": "violeta", "at": 0.55}],
     "characters": EQUIPO,
     "tappables": [
         tap("cascada", "art/cascada.svg", 0.58, 0.35, 260, "float", "agua", "La cascada"),
@@ -137,7 +133,7 @@ pages["a4"] = {
         tap("arcoiris", "art/arcoiris.svg", 0.42, 0.2, 200, "grow", "campanita", "Un arcoíris"),
     ],
     "decision": {"options": [
-        {"text": "Subir paso a paso por las piedras", "image": "art/op_piedras.svg", "to": "p5_pasos"},
+        {"text": "Subir por las piedras, paso a paso", "image": "art/op_piedras.svg", "to": "p5_pasos"},
         {"text": "Pedirle ayuda a Brachi", "image": "art/op_brachi.svg", "to": "p5_brachi"},
     ]},
 }
@@ -145,19 +141,16 @@ pages["a4"] = {
 pages["b3"] = {
     "background": "art/bg_bosque.svg",
     "text": T(
-        "En el bosque aparece Rex. Rex es enorme. El colgante está naranja. Pipa tiene miedo. "
-        "Bubu dice: “Tranqui… yo también soy grandote”. El colgante está verde. Pipa está tranquila.",
-        "Los árboles del bosque suenan con el viento. Detrás de un árbol aparece Rex. Rex es enorme "
-        "y mira el piso con vergüenza. El colgante está naranja. Pipa tiene miedo. Bubu se pone al "
-        "lado de Rex y dice: “Tranqui… yo también soy grandote”. Rex sonríe un poco. "
-        "El colgante está verde. Pipa está tranquila.",
-        "En este bosque, el viento pasa entre las hojas y los árboles hacen un sonido parecido a una "
-        "canción. De pronto, detrás de un árbol, aparece Rex, un tiranosaurio enorme. Rex no ruge: "
-        "mira el piso y se esconde un poco, porque es tímido. Pero es tan grande que Pipa se asusta. "
-        "El colgante está naranja. Pipa tiene miedo. Bubu camina despacio hasta Rex y le dice: "
-        "“Tranqui… yo también soy grandote”. Rex sonríe un poco. El colgante está verde. "
-        "Pipa está tranquila."),
-    "pendant": [{"color": "naranja", "at": 0.38}, {"color": "verde", "at": 0.92}],
+        "¡Pum, pum! Aparece Rex. ¡Es enorme! Pipa tiene miedo. Bubu dice: “Tranquilo, yo también "
+        "soy grandote”.",
+        "Las hojas del bosque cantan. ¡Pum, pum! Aparece Rex, un tiranosaurio enorme. A Pipa se "
+        "le erizan las plumas. Pero Rex mira el suelo, tímido. Bubu le dice: “Tranquilo, yo "
+        "también soy grandote”.",
+        "En este bosque, el viento hace cantar a las hojas. ¡Pum, pum! Detrás de un árbol aparece "
+        "Rex, un tiranosaurio enorme. A Pipa se le erizan las plumas. Pero Rex no ruge: mira el "
+        "suelo, muy tímido. Bubu se acerca despacio: “Tranquilo, yo también soy grandote”. Rex "
+        "sonríe."),
+    "pendant": [{"color": "naranja", "at": 0.4}, {"color": "verde", "at": 0.95}],
     "characters": [ch("pipa", 0.2, 0.66, 0.4), ch("fido", 0.32, 0.66, 0.34)],
     "tappables": [
         tap("rex", "art/rex.svg", 0.7, 0.45, 420, "wiggle", "rugido_suave", "Rex es tímido"),
@@ -171,13 +164,15 @@ pages["b3"] = {
 pages["b4"] = {
     "background": "art/bg_bosque.svg",
     "text": T(
-        "Rex sabe dónde está el nido. Rex quiere ir con ellos. Pueden ir con Rex o ir solos.",
-        "Rex dice con voz bajita: “Yo sé dónde está el nido de mamá Ptera”. Fido mueve la cola. "
-        "Pipa piensa. Pueden ir con Rex, o pueden ir solos y después presentarle a Rex a mamá Ptera.",
-        "Rex habla con una voz muy bajita: “Yo sé dónde está el nido de mamá Ptera. Está en la "
-        "montaña”. Fido mueve la cola. Bubu le da una palmadita a Rex. Pipa piensa con calma. Los "
-        "otros dinosaurios no conocen bien a Rex y a veces se asustan cuando lo ven. Pueden ir todos "
-        "juntos con Rex, o pueden ir solos primero y después presentarle a Rex a mamá Ptera."),
+        "Rex dice bajito: “Yo sé dónde está el nido”. Rex quiere ayudar. ¿Van con Rex o van "
+        "solos?",
+        "Rex susurra: “Yo sé dónde está el nido de mamá Ptera”. Fido mueve la cola, zas, zas. "
+        "Pero los otros dinosaurios se asustan con Rex. Pipa piensa. ¿Van con Rex, o solos y "
+        "luego lo presentan?",
+        "Rex habla bajito: “Yo sé dónde está el nido de mamá Ptera. Está en la montaña”. Fido "
+        "mueve la cola, zas, zas. Pero hay un problema: los otros dinosaurios se asustan cuando "
+        "ven a Rex. Pipa piensa con calma. ¿Van todos juntos, o van solos y luego presentan a "
+        "Rex?"),
     "characters": EQUIPO,
     "tappables": [
         tap("rex", "art/rex.svg", 0.72, 0.45, 400, "hop", "rugido_suave", "Rex saluda"),
@@ -186,8 +181,8 @@ pages["b4"] = {
         tap("huevo", "art/huevo.svg", 0.38, 0.6, 140, "grow", "brillo", "El huevo brilla"),
     ],
     "decision": {"options": [
-        {"text": "Ir con Rex", "image": "art/op_rex.svg", "to": "p5_rex"},
-        {"text": "Ir solos y después presentarle a Rex", "image": "art/op_solos.svg", "to": "p5_amigo"},
+        {"text": "Ir todos juntos con Rex", "image": "art/op_rex.svg", "to": "p5_rex"},
+        {"text": "Ir solos y luego presentar a Rex", "image": "art/op_solos.svg", "to": "p5_amigo"},
     ]},
 }
 
@@ -201,49 +196,42 @@ def p5(bg, text, characters, extra_taps):
 
 
 pages["p5_pasos"] = p5("art/bg_cascada.svg", T(
-    "Suben despacio, una piedra por vez. Bubu lleva el huevo. Llegan arriba. "
-    "El colgante está amarillo. Pipa está contenta.",
-    "Pipa dice: “Vamos paso a paso”. Suben una piedra, y después otra, y después otra. Bubu lleva "
-    "el huevo con mucho cuidado. Al final llegan arriba de la cascada. El colgante está amarillo. "
-    "Pipa está contenta.",
-    "Pipa mira la escalera de piedras y dice: “Vamos paso a paso”. Suben una piedra, y después "
-    "otra, y después otra. Cuando se cansan, se sientan un ratito y respiran. Bubu lleva el huevo "
-    "en sus brazos con mucho cuidado. Al final llegan arriba de la cascada. El colgante está "
-    "amarillo. Pipa está contenta."),
+    "¡Hop! Una piedra. ¡Hop! Otra piedra. Bubu cuida el huevo. ¡Llegan arriba! Pipa está feliz.",
+    "“Vamos paso a paso”, dice Pipa. ¡Hop! Una piedra. ¡Hop! Otra. ¡Hop! Y otra más. Bubu abraza "
+    "el huevo para que no se caiga. Uf, cuántas piedras… ¡pero llegan arriba de todo!",
+    "Pipa mira la escalera de piedras y dice: “Vamos paso a paso”. ¡Hop! Una piedra. ¡Hop! Otra. "
+    "¡Hop! Y otra más. Cuando se cansan, se sientan un ratito y respiran hondo. Bubu abraza el "
+    "huevo para que no se caiga. Uf, cuántas piedras… ¡pero llegan arriba de todo!"),
     [ch("pipa", 0.3, 0.6, 0.38), ch("bubu", 0.16, 0.74, 0.38)],
-    [tap("piedra", "art/piedra.svg", 0.45, 0.7, 160, "bounce", "paso", "Un paso"),
+    [tap("piedra", "art/piedra.svg", 0.45, 0.7, 160, "bounce", "paso", "¡Hop! Un paso"),
      tap("huevo", "art/huevo.svg", 0.58, 0.45, 150, "grow", "brillo", "El huevo brilla"),
      tap("fido", "cast:fido", 0.72, 0.62, 280, "hop", "guau", "¡Guau! Fido")])
 pages["p5_pasos"]["next"] = "p6_pasos"
 pages["p5_pasos"]["secret_next"] = "s6"
 
 pages["p5_brachi"] = p5("art/bg_cascada.svg", T(
-    "Pipa le pide ayuda a Brachi. Brachi baja su cuello largo. Todos suben. "
-    "El colgante está amarillo. Pipa está contenta.",
-    "Pipa se acerca a Brachi y dice: “¿Nos ayudás a subir, por favor?”. Brachi dice que sí y baja "
-    "su cuello largo hasta el piso. Todos suben con cuidado. El colgante está amarillo. "
-    "Pipa está contenta.",
-    "Pipa respira hondo, se acerca a Brachi y le dice: “Hola, Brachi. Queremos llevar este huevo "
-    "al nido de arriba. ¿Nos ayudás a subir, por favor?”. Brachi dice que sí. Baja su cuello largo "
-    "hasta el piso y espera. Pipa, Fido y Bubu suben despacio por el cuello y Brachi los levanta "
-    "hasta arriba de la cascada. El colgante está amarillo. Pipa está contenta."),
+    "Pipa le pide ayuda a Brachi. Brachi baja su cuello largo. ¡Todos suben! Pipa está feliz.",
+    "Pipa respira hondo: “Brachi, ¿nos ayudas a subir, por favor?”. “¡Claro que sí!”. Brachi baja "
+    "el cuello hasta el pasto. Todos se suben y… ¡wiii! ¡Arriba, arriba, hasta la cascada!",
+    "Pipa respira hondo y se acerca: “Hola, Brachi. Queremos llevar este huevo al nido. ¿Nos "
+    "ayudas a subir, por favor?”. Brachi sonríe: “¡Claro que sí!”. Baja su cuello larguísimo "
+    "hasta el pasto. Pipa, Fido y Bubu se suben con cuidado y… ¡wiii! ¡Arriba, arriba, hasta la "
+    "cascada!"),
     [ch("pipa", 0.22, 0.66, 0.4), ch("fido", 0.33, 0.66, 0.34)],
     [tap("brachi", "art/brachi.svg", 0.62, 0.42, 380, "float", "hojas", "Gracias, Brachi"),
      tap("huevo", "art/huevo.svg", 0.42, 0.5, 150, "grow", "brillo", "El huevo brilla"),
-     tap("bubu", "cast:bubu", 0.1, 0.62, 200, "hop", "abrazo", "Bubu sube")])
+     tap("bubu", "cast:bubu", 0.1, 0.62, 200, "hop", "abrazo", "¡Arriba, Bubu!")])
 pages["p5_brachi"]["next"] = "p6_brachi"
 pages["p5_brachi"]["secret_next"] = "s6"
 
 pages["p5_rex"] = p5("art/bg_montana.svg", T(
-    "Van con Rex. Los dinosaurios se asustan. Rex saluda despacio. "
-    "El colgante está amarillo. Pipa está contenta.",
-    "Todos caminan con Rex hasta la montaña. Los dinosaurios ven a Rex y se asustan. Rex se agacha "
-    "y saluda despacio. Pipa dice: “Rex es nuestro amigo”. El colgante está amarillo. "
-    "Pipa está contenta.",
-    "Todos caminan con Rex hasta la montaña. Rex da pasos cortos para no hacer ruido. Cuando los "
-    "otros dinosaurios ven a Rex, se esconden detrás de las piedras. Rex se agacha, baja la cabeza "
-    "y saluda despacio. Pipa explica: “Rex es nuestro amigo. Nos mostró el camino”. Los "
-    "dinosaurios salen de a poco. El colgante está amarillo. Pipa está contenta."),
+    "Van con Rex. ¡Ay! Los dinosaurios se esconden. Pipa dice: “Rex es nuestro amigo”. Pipa está "
+    "feliz.",
+    "Rex camina con pasitos cortos, tap, tap, tap. ¡Ay! Los otros dinosaurios se esconden. Rex se "
+    "agacha y saluda bajito. Pipa dice: “¡Es Rex, nuestro amigo!”. Y uno a uno, salen a saludar.",
+    "Rex camina con pasitos cortos, tap, tap, tap. ¡Ay! Los otros dinosaurios corren a esconderse "
+    "detrás de las piedras. Rex se agacha, baja la cabeza y saluda bajito: “Hola…”. Pipa explica: "
+    "“Es Rex, nuestro amigo. Nos mostró el camino”. Y uno a uno, salen a saludar."),
     [ch("pipa", 0.22, 0.66, 0.4), ch("bubu", 0.09, 0.66, 0.38)],
     [tap("rex", "art/rex.svg", 0.62, 0.45, 400, "wiggle", "rugido_suave", "Rex saluda"),
      tap("piedra", "art/piedra.svg", 0.82, 0.6, 150, "bounce", "paso", "Una piedra"),
@@ -252,17 +240,15 @@ pages["p5_rex"]["next"] = "p6_rex"
 pages["p5_rex"]["secret_next"] = "s6"
 
 pages["p5_amigo"] = p5("art/bg_montana.svg", T(
-    "Van solos a la montaña. Rex los espera abajo. Encuentran el nido. "
-    "El colgante está amarillo. Pipa está contenta.",
-    "Pipa, Fido y Bubu suben solos a la montaña. Rex los espera abajo, al lado de un árbol. "
-    "Fido huele y encuentra el nido de mamá Ptera. El colgante está amarillo. Pipa está contenta.",
-    "Pipa, Fido y Bubu suben solos a la montaña. Rex se queda abajo, al lado de un árbol, y dice: "
-    "“Los espero acá”. Fido huele el viento, sigue el olor y encuentra el nido de mamá Ptera "
-    "entre unas rocas. Pipa piensa que después va a presentar a Rex. El colgante está amarillo. "
-    "Pipa está contenta."),
+    "Rex los espera abajo. ¡Snif, snif! Fido encuentra el nido. ¡Lo encontraron! Pipa está feliz.",
+    "Rex se queda abajo: “Los espero aquí”. Pipa, Fido y Bubu suben la montaña. ¡Snif, snif! Fido "
+    "sigue un olor… ¿Será por aquí? ¡Sí! Entre las rocas está el nido.",
+    "Rex se queda abajo, junto a un árbol: “Los espero aquí”. Pipa, Fido y Bubu suben solos la "
+    "montaña. ¡Snif, snif! Fido sigue un olor por aquí, por allá… ¿Será detrás de esa roca? ¡Sí! "
+    "Ahí está el nido de mamá Ptera. Pipa ya sabe qué hará después: presentarle a Rex."),
     [ch("pipa", 0.24, 0.66, 0.4), ch("bubu", 0.11, 0.66, 0.38)],
     [tap("nido", "art/nido.svg", 0.62, 0.5, 260, "grow", "hojas", "El nido"),
-     tap("fido", "cast:fido", 0.4, 0.6, 280, "hop", "olfato", "Fido huele"),
+     tap("fido", "cast:fido", 0.4, 0.6, 280, "hop", "olfato", "¡Snif, snif! Fido huele"),
      tap("rex_lejos", "art/rex.svg", 0.84, 0.6, 180, "wiggle", "rugido_suave", "Rex espera")])
 pages["p5_amigo"]["next"] = "p6_amigo"
 pages["p5_amigo"]["secret_next"] = "s6"
@@ -280,66 +266,60 @@ TAPS_NIDO = [
 ]
 
 pages["p6_pasos"] = p6("paso_a_paso", "Paso a paso se llega lejos", "art/bg_nido.svg", T(
-    "Mamá Ptera los espera. Pipa le da el huevo. ¡Crac! Sale una ptera bebé. "
-    "Paso a paso se llega lejos.",
-    "Arriba de la cascada está mamá Ptera. Pipa le da el huevo. ¡Crac! El huevo se abre y sale una "
-    "ptera bebé. Mamá Ptera dice: “Gracias por subir hasta acá”. Pipa sabe algo nuevo: paso a "
-    "paso se llega lejos.",
-    "Arriba de la cascada, mamá Ptera mira para todos lados. Está buscando su huevo. Pipa se acerca "
-    "y se lo da. ¡Crac! El huevo se abre y sale una ptera bebé que mueve las alas. Mamá Ptera dice: "
-    "“Gracias por subir hasta acá, piedra por piedra”. Pipa mira la escalera larga y piensa en "
-    "todo lo que subieron. Paso a paso se llega lejos."),
+    "Mamá Ptera recibe su huevo. ¡Crac, crac! Sale una ptera bebé. ¡Pío! Paso a paso se llega "
+    "lejos.",
+    "Mamá Ptera abre las alas: “¡Mi huevo!”. Entonces… ¡crac, crac, crac! Sale una ptera bebé: "
+    "“¡Pío!”. Pipa mira la escalera larguísima y sonríe. Paso a paso se llega lejos.",
+    "Mamá Ptera busca y busca su huevo. Pipa se lo da. “¡Mi huevo!”. Entonces… ¡crac, crac, crac! "
+    "Sale una ptera bebé que estira las alas: “¡Pío!”. Mamá Ptera dice: “Gracias por subir, "
+    "piedra por piedra”. Pipa mira la escalera larguísima. Paso a paso se llega lejos."),
     EQUIPO, TAPS_NIDO)
 
 pages["p6_brachi"] = p6("pedir_ayuda", "Pedir ayuda es de valientes", "art/bg_nido.svg", T(
-    "Brachi los deja al lado del nido. Pipa le da el huevo a mamá Ptera. ¡Crac! Sale una ptera "
-    "bebé. Pedir ayuda es de valientes.",
-    "Brachi los deja al lado del nido. Mamá Ptera recibe el huevo. ¡Crac! Sale una ptera bebé. "
-    "Mamá Ptera dice: “Gracias”. Pipa le dice a Brachi: “Gracias por ayudarnos”. "
-    "Pedir ayuda es de valientes.",
-    "Brachi baja la cabeza con cuidado y los deja justo al lado del nido. Mamá Ptera recibe el huevo "
-    "con sus alas. ¡Crac! El huevo se abre y sale una ptera bebé. Mamá Ptera dice: “Gracias”. "
-    "Pipa mira a Brachi y le dice: “Gracias por ayudarnos. Solos no podíamos subir”. "
-    "Brachi está contento. Pedir ayuda es de valientes."),
+    "Brachi los deja junto al nido. ¡Crac, crac! Sale una ptera bebé. Pedir ayuda es de "
+    "valientes.",
+    "Brachi los deja justo al lado del nido. ¡Crac, crac! Sale una ptera bebé: “¡Pío!”. Pipa "
+    "abraza el cuello de Brachi: “Gracias. Solos no podíamos”. Pedir ayuda es de valientes.",
+    "Brachi baja la cabeza y los deja justo al lado del nido. Mamá Ptera recibe el huevo entre "
+    "sus alas. ¡Crac, crac! Sale una ptera bebé: “¡Pío!”. Pipa abraza el cuello de Brachi: "
+    "“Gracias. Solos no podíamos subir”. Brachi mueve la cola, contento. Pedir ayuda es de "
+    "valientes."),
     EQUIPO, TAPS_NIDO[:2] + [tap("brachi", "art/brachi.svg", 0.85, 0.42, 300, "float", "hojas", "Brachi")])
 
 pages["p6_rex"] = p6("rex_gigante_bueno", "Rex, el gigante bueno", "art/bg_nido.svg", T(
-    "Rex lleva el huevo con cuidado. Mamá Ptera dice: “Gracias, Rex”. ¡Crac! Sale una ptera bebé. "
-    "Rex es un gigante bueno.",
-    "Rex lleva el huevo con mucho cuidado hasta el nido. Mamá Ptera se sorprende. Después dice: "
-    "“Gracias, Rex”. ¡Crac! Sale una ptera bebé. Ahora todos saben que Rex es un gigante bueno.",
-    "Rex lleva el huevo entre sus patas cortas, con mucho cuidado, hasta el nido. Mamá Ptera se "
-    "sorprende al ver a un tiranosaurio tan grande. Rex le da el huevo despacio. Mamá Ptera dice: "
-    "“Gracias, Rex”. ¡Crac! El huevo se abre y sale una ptera bebé. Los otros dinosaurios aplauden. "
-    "Ahora todos saben que Rex es un gigante bueno."),
+    "Rex lleva el huevo con cuidado. ¡Crac, crac! Sale una ptera bebé. Rex es un gigante bueno.",
+    "Rex lleva el huevo despacito hasta el nido. Mamá Ptera abre grandes los ojos. ¡Un "
+    "tiranosaurio! Rex dice: “Esto es tuyo”. ¡Crac, crac! Sale una ptera bebé. ¡Rex es un gigante "
+    "bueno!",
+    "Rex lleva el huevo entre sus patitas cortas, despacito, hasta el nido. Mamá Ptera abre "
+    "grandes los ojos. ¡Un tiranosaurio! Pero Rex baja la cabeza y dice: “Esto es tuyo”. ¡Crac, "
+    "crac! Sale una ptera bebé: “¡Pío!”. Todos los dinosaurios aplauden. ¡Rex es un gigante "
+    "bueno!"),
     [ch("pipa", 0.22, 0.66, 0.4), ch("fido", 0.34, 0.66, 0.34)],
     TAPS_NIDO[:2] + [tap("rex", "art/rex.svg", 0.85, 0.48, 360, "hop", "rugido_suave", "Rex, el gigante bueno")])
 
 pages["p6_amigo"] = p6("amigo_nuevo", "Hacer un amigo nuevo", "art/bg_nido.svg", T(
-    "Pipa le da el huevo a mamá Ptera. ¡Crac! Sale una ptera bebé. Después Pipa le presenta a Rex. "
-    "Ahora son amigos.",
-    "Pipa le da el huevo a mamá Ptera. ¡Crac! Sale una ptera bebé. Después Pipa dice: “Te quiero "
-    "presentar a Rex. Él nos ayudó”. Mamá Ptera saluda a Rex. Ahora tienen un amigo nuevo.",
-    "Pipa le da el huevo a mamá Ptera. ¡Crac! El huevo se abre y sale una ptera bebé. Después, "
-    "Pipa le dice a mamá Ptera: “Te quiero presentar a alguien. Se llama Rex. Es grande, pero es "
-    "tímido, y nos mostró el camino”. Rex se acerca despacio. Mamá Ptera lo mira, sonríe y lo "
-    "saluda. Ahora Rex tiene un amigo nuevo, y mamá Ptera también."),
+    "¡Crac, crac! Sale una ptera bebé. Pipa le presenta a Rex a mamá Ptera. ¡Hola, Rex! Ahora son "
+    "amigos.",
+    "Pipa le da el huevo a mamá Ptera. ¡Crac, crac! Sale una ptera bebé. Luego Pipa dice: “Quiero "
+    "presentarte a alguien”. Rex se asoma, tímido. “¡Hola, Rex!”. ¡Un amigo nuevo!",
+    "Pipa le da el huevo a mamá Ptera. ¡Crac, crac! Sale una ptera bebé: “¡Pío!”. Luego Pipa "
+    "dice: “Quiero presentarte a alguien. Es grande, pero es tímido, y nos mostró el camino”. Rex "
+    "se asoma despacito. Mamá Ptera sonríe: “¡Hola, Rex!”. ¡Ahora todos tienen un amigo nuevo!"),
     EQUIPO, TAPS_NIDO[:2] + [tap("rex", "art/rex.svg", 0.85, 0.5, 340, "wiggle", "rugido_suave", "Rex saluda")])
 
 pages["s6"] = {
     "background": "art/bg_cielo.svg",
     "text": T(
-        "Las tres huellas doradas brillan. Sale la ptera bebé. Pipa le enseña a volar. "
-        "¡La ptera bebé vuela! El colgante está amarillo. Pipa está contenta.",
-        "Las tres huellas doradas brillan juntas. ¡Crac! Sale la ptera bebé. Pipa abre sus alas y "
-        "dice: “Mirá, así”. La ptera bebé mueve las alas, una vez, dos veces… ¡y vuela! "
-        "El colgante está amarillo. Pipa está contenta.",
-        "Las tres huellas doradas que encontraron en el camino brillan juntas. ¡Crac! El huevo se "
-        "abre y sale la ptera bebé. Pipa también es un pájaro, así que abre sus alas y dice: "
-        "“Mirá, así: arriba y abajo, despacio”. La ptera bebé mueve las alas una vez, dos veces, "
-        "tres veces… ¡y vuela! Mamá Ptera vuela a su lado. El colgante está amarillo. "
-        "Pipa está contenta."),
-    "pendant": [{"color": "amarillo", "at": 0.9}],
+        "Las huellas doradas brillan. ¡Crac! Sale la ptera bebé. Pipa le enseña a volar. ¡Fiuuu! "
+        "Pipa está feliz.",
+        "¡Las tres huellas doradas brillan juntas! ¡Crac! Sale la ptera bebé. Pipa abre las alas: "
+        "“Mira, así: arriba y abajo”. Un aleteo, dos aleteos… ¡fiuuu! ¡La ptera bebé vuela!",
+        "Las tres huellas doradas del camino brillan juntas. ¡Crac! Sale la ptera bebé. Pipa "
+        "también es un pájaro, así que abre sus alas: “Mira, así: arriba y abajo, despacio”. La "
+        "ptera bebé lo intenta. Un aleteo, dos aleteos, tres aleteos… ¡fiuuu! ¡Vuela! Y mamá "
+        "Ptera vuela a su lado."),
+    "pendant": [{"color": "amarillo", "at": 0.92}],
     "characters": [ch("pipa", 0.25, 0.6, 0.42, "contento"), ch("bubu", 0.1, 0.66, 0.38)],
     "tappables": [
         tap("bebe", "art/ptera_bebe.svg", 0.55, 0.35, 220, "float", "aleteo", "¡Vuela, ptera bebé!"),
@@ -354,16 +334,16 @@ pages["s6"] = {
 pages["p7"] = {
     "background": "art/bg_plaza.svg",
     "text": T(
-        "Vuelven a la plaza. Pipa planta una semilla de luz en el árbol. El colgante está verde. "
-        "Pipa está tranquila. Pipa dice: “Lo distinto no da miedo cuando lo conocés”.",
-        "Pipa, Fido y Bubu vuelven a la plaza por la puerta verde. Pipa planta una semilla de luz en "
-        "el Árbol de las Puertas. El colgante está verde. Pipa está tranquila. Pipa dice: "
-        "“Lo distinto no da miedo cuando lo conocés”.",
-        "Pipa, Fido y Bubu vuelven a la plaza por la puerta verde. La puerta se cierra despacio. "
-        "Pipa saca una semilla de luz de su bolsillo y la planta en el Árbol de las Puertas. "
-        "La semilla brilla entre las hojas. El colgante está verde. Pipa está tranquila. "
-        "Pipa dice: “Lo distinto no da miedo cuando lo conocés”."),
-    "pendant": [{"color": "verde", "at": 0.6}],
+        "Vuelven a la plaza. Pipa planta una semilla de luz. ¡Brilla en el árbol! Pipa está "
+        "tranquila.",
+        "Pipa, Fido y Bubu vuelven a la plaza. Pipa planta una semilla de luz en el Árbol de las "
+        "Puertas, y respira tranquila. “Cuando conoces lo distinto, el miedo se va y llega un "
+        "amigo”.",
+        "Pipa, Fido y Bubu vuelven a la plaza. ¡Clic! La puerta verde se cierra despacio. Pipa "
+        "saca una semilla de luz y la planta en el Árbol de las Puertas. La semilla brilla entre "
+        "las hojas, y Pipa respira tranquila. “Cuando conoces lo distinto, el miedo se va y llega "
+        "un amigo”."),
+    "pendant": [{"color": "verde", "at": 0.65}],
     "characters": EQUIPO,
     "tappables": [
         tap("semilla", "art/semilla.svg", 0.6, 0.3, 160, "grow", "campanita", "Una semilla de luz"),
@@ -378,7 +358,7 @@ STORY = {
     "id": "dino",
     "title": "El huevo que brillaba",
     "cast": ["pipa", "fido", "bubu"],
-    "message": "Lo distinto no da miedo cuando lo conocés.",
+    "message": "Cuando conoces lo distinto, el miedo se va y llega un amigo.",
     "start": "p1",
     "door_color": "#7FC28E",
     "secret": {"requires": ["huella_1", "huella_2", "huella_3"], "page": "s6"},

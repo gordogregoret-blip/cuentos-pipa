@@ -60,16 +60,16 @@ func test_two_prints_are_not_enough() -> void:
 
 
 func test_message_and_endings() -> void:
-	assert_eq(data.message, "Lo distinto no da miedo cuando lo conocés.")
+	assert_eq(data.message, "Cuando conoces lo distinto, el miedo se va y llega un amigo.")
 	assert_eq(data.ending_ids().size(), 5)
 	assert_eq(data.path_length(), 7)
 
 
-func test_every_pendant_change_is_named_in_text() -> void:
+## El color del colgante lo nombra el código (Pendant.phrase), no el texto del cuento.
+func test_pendant_phrase_is_not_in_story_text() -> void:
 	for pid in data.pages:
-		for e in data.page(pid).get("pendant", []):
-			for level in Levels.ALL:
-				assert_string_contains(data.text(pid, level), "El colgante está %s" % e["color"], "%s/%s" % [pid, level])
+		for level in Levels.ALL:
+			assert_false(data.text(pid, level).contains("El colgante está"), "%s/%s" % [pid, level])
 
 
 func test_index_has_two_open_and_six_locked() -> void:
