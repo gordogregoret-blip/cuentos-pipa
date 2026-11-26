@@ -80,7 +80,100 @@ class KokoroEngine(Engine):
         return None
 
 
+NARRATOR_DESIGN = (
+    "Narradora de cuentos infantiles, mujer joven y cálida, español latinoamericano neutro, "
+    "voz sonriente y expresiva, ritmo pausado y claro, con suspenso suave y alegría al contar, "
+    "como una actriz de audiolibros para chicos."
+)
+NARRATOR_REF_TEXT = (
+    "Había una vez, en un pueblo lleno de colores, una pajarita muy curiosa. "
+    "¿Y saben qué encontró una mañana? ¡Un huevo que brillaba!"
+)
+
+
+class QwenEngine(Engine):
+    """Qwen3-TTS (Apache-2.0). Una voz narradora diseñada por descripción y luego
+    clonada para que todas las frases suenen con la misma persona. Los tiempos
+    por palabra salen de alinear el audio con faster-whisper (MIT)."""
+
+    name = "qwen"
+
+    def __init__(self, ref_wav: str | None = None, speed: float = 1.0):
+        import torch
+        from qwen_tts import Qwen3TTSModel  # import tardío: solo en la PC del autor
+        self.torch = torch
+        self.ref = Path(ref_wav) if ref_wav else Path(__file__).with_name("voices") / "narradora.wav"
+        if not self.ref.exists():
+            self._design_reference()
+        self.model = Qwen3TTSModel.from_pretrained(
+            "Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cuda:0", dtype=torch.bfloat16)
+        self._aligner = None
+
+    def _design_reference(self):
+        import soundfile as sf
+        from qwen_tts import Qwen3TTSModel
+        design = Qwen3TTSModel.from_pretrained(
+            "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cuda:0", dtype=self.torch.bfloat16)
+        wavs, sr = design.generate_voice_design(text=NARRATOR_REF_TEXT, language="Spanish",
+                                                instruct=NARRATOR_DESIGN)
+        self.ref.parent.mkdir(parents=True, exist_ok=True)
+        sf.write(str(self.ref), wavs[0], sr)
+        del design
+        self.torch.cuda.empty_cache()
+
+    def synth(self, text, wav_path):
+        import soundfile as sf
+        wavs, sr = self.model.generate_voice_clone(
+            text=text, language="Spanish", ref_audio=str(self.ref), ref_text=NARRATOR_REF_TEXT)
+        sf.write(str(wav_path), wavs[0], sr)
+        return self.align(text, wav_path)
+
+    def align(self, text: str, wav_path: Path) -> list[dict] | None:
+        """Tiempos por palabra del texto original, tomados de whisper y emparejados
+        en orden; si no se pueden emparejar todas, None (se estiman por sílabas)."""
+        if self._aligner is None:
+            from faster_whisper import WhisperModel
+            self._aligner = WhisperModel("small", device="cuda", compute_type="float16")
+        segs, _ = self._aligner.transcribe(str(wav_path), language="es", word_timestamps=True)
+        heard = [w for s in segs for w in (s.words or [])]
+        return match_timings(text.split(), [(w.word, w.start, w.end) for w in heard])
+
+
+def _norm(w: str) -> str:
+    import unicodedata
+    w = unicodedata.normalize("NFD", w.lower())
+    return "".join(c for c in w if c.isalnum())
+
+
+def match_timings(words: list[str], heard: list[tuple[str, float, float]]) -> list[dict] | None:
+    """Empareja las palabras del texto con las oídas (en orden, tolerando que
+    whisper una o parta alguna). Las que no aparezcan toman el hueco entre vecinas."""
+    import difflib
+    a = [_norm(w) for w in words]
+    b = [_norm(h[0]) for h in heard]
+    if not heard:
+        return None
+    times: list[tuple[float, float] | None] = [None] * len(words)
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            _, t0, t1 = heard[blk.b + k]
+            times[blk.a + k] = (t0, t1)
+    if sum(t is not None for t in times) < 0.6 * len(words):
+        return None
+    out, last = [], 0.0
+    for i, w in enumerate(words):
+        if times[i] is None:
+            nxt = next((t[0] for t in times[i + 1:] if t), last + 0.3)
+            times[i] = (last, max(last, nxt))
+        t0, t1 = times[i]
+        out.append({"w": w, "t0": round(t0, 3), "t1": round(t1, 3)})
+        last = t1
+    return out
+
+
 def make(name: str, voice: str | None, speed: float) -> Engine:
+    if name == "qwen":
+        return QwenEngine(voice, speed)
     if name == "placeholder":
         return PlaceholderEngine()
     if name == "piper":

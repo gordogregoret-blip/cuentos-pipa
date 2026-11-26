@@ -93,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--story", help="carpeta del cuento (con story.json)")
     src.add_argument("--ui", help="json {id: frase} de voces de la interfaz; escribe <id>.ogg al lado")
-    ap.add_argument("--engine", choices=["kokoro", "piper", "placeholder"], default="kokoro")
+    ap.add_argument("--engine", choices=["qwen", "kokoro", "piper", "placeholder"], default="qwen")
     ap.add_argument("--voice", help="voz de Kokoro (ef_dora) o ruta al .onnx de Piper")
     ap.add_argument("--speed", type=float, default=0.9, help="velocidad de habla (0.9 = un poco lenta)")
     ap.add_argument("--only", help="solo una página (id)")
