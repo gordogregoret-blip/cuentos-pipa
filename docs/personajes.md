@@ -29,10 +29,10 @@ Pipa aletea, Sofi mueve las orejas, Bubu bosteza, Fido da un saltito, Tati incli
 En modo calma (`Motion.reduced`) no respiran ni hacen gestos propios.
 
 ## El Colgante de los colores
+
 Lo lleva Pipa. Su color muestra cómo se siente ella y Pipa pone la cara de esa emoción. El cuento
 narra la emoción de forma natural; con la opción de adultos "Decir cómo se siente Pipa", al final
 de la página la voz agrega las dos frases literales: "El colgante está azul. Pipa está triste."
-literales: "El colgante está azul. Pipa está triste."
 
 | Color | Emoción |
 |---|---|
