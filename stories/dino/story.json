@@ -589,7 +589,8 @@
         }
       ],
       "next": "p6_pasos",
-      "secret_next": "s6"
+      "secret_next": "s6",
+      "text_position": "top"
     },
     "p5_brachi": {
       "background": "art/bg_cascada.svg",

@@ -28,15 +28,15 @@ func test_text_has_outline_for_legibility() -> void:
 	assert_gt(p.text_label.get_theme_constant("outline_size"), 0, "borde para leerse sobre cualquier fondo")
 
 
-func test_text_sits_on_top_by_default() -> void:
+func test_text_sits_at_bottom_by_default() -> void:
 	p.open(MINI)
-	assert_eq(p.text_panel.anchor_top, 0.0)
-	assert_eq(p.text_panel.anchor_bottom, 0.0)
-
-
-func test_page_can_ask_for_text_at_bottom() -> void:
-	p.open(MINI)
-	p.data.page(p.state.current)["text_position"] = "bottom"
-	p._show_page(&"none")
 	assert_eq(p.text_panel.anchor_top, 1.0)
 	assert_eq(p.text_panel.anchor_bottom, 1.0)
+
+
+func test_page_can_ask_for_text_on_top() -> void:
+	p.open(MINI)
+	p.data.page(p.state.current)["text_position"] = "top"
+	p._show_page(&"none")
+	assert_eq(p.text_panel.anchor_top, 0.0)
+	assert_eq(p.text_panel.anchor_bottom, 0.0)

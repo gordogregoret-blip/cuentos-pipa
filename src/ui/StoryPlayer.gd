@@ -184,7 +184,7 @@ func _show_page(direction: StringName) -> void:
 	decision_cards.close()
 	closing.close()
 	text_panel.visible = Store.setting("subtitles")
-	_place_text(String(state.page().get("text_position", "top")))
+	_place_text(String(state.page().get("text_position", "bottom")))
 	_set_text(-1)
 	_update_controls()
 	if state.kind() == &"closing":
@@ -357,8 +357,8 @@ func _set_text(highlight: int) -> void:
 	text_label.text = " ".join(parts)
 
 
-## Franja de texto entre los botones de las esquinas: arriba (zona del cielo,
-## por defecto) o abajo cuando la ilustración tiene el aire libre ahí.
+## Franja de texto entre los botones de las esquinas: abajo, sobre el pasto donde
+## los personajes no llegan (por defecto), o arriba si la página lo pide.
 const TEXT_HALF_WIDTH := 640.0
 const TEXT_MARGIN_TOP := 112.0
 const TEXT_MARGIN_BOTTOM := 40.0
@@ -369,7 +369,7 @@ func _place_text(where: String) -> void:
 	text_panel.anchor_right = 0.5
 	text_panel.offset_left = -TEXT_HALF_WIDTH
 	text_panel.offset_right = TEXT_HALF_WIDTH
-	if where == "bottom":
+	if where != "top":
 		text_panel.anchor_top = 1.0
 		text_panel.anchor_bottom = 1.0
 		text_panel.offset_top = -TEXT_MARGIN_BOTTOM

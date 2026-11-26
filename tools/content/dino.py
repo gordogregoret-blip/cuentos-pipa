@@ -208,6 +208,7 @@ pages["p5_pasos"] = p5("art/bg_cascada.svg", T(
      tap("fido", "cast:fido", 0.72, 0.62, 280, "hop", "guau", "¡Guau! Fido")])
 pages["p5_pasos"]["next"] = "p6_pasos"
 pages["p5_pasos"]["secret_next"] = "s6"
+pages["p5_pasos"]["text_position"] = "top"  # abajo están Bubu, la piedra y Fido
 
 pages["p5_brachi"] = p5("art/bg_cascada.svg", T(
     "Pipa le pide ayuda a Brachi. Brachi baja su cuello largo. ¡Todos suben! Pipa está feliz.",
