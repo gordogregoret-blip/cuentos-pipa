@@ -18,6 +18,7 @@ import argparse
 import io
 import json
 import random
+import re
 import subprocess
 import sys
 import time
@@ -41,15 +42,30 @@ STYLE = (
 )
 NEGATIVE = (
     "photo, 3d render, realistic, harsh shadows, dark, scary, ugly, deformed, extra limbs, "
-    "text, watermark, signature, blurry, noisy, jpeg artifacts, neon, oversaturated"
+    "text, watermark, signature, blurry, noisy, jpeg artifacts, neon, oversaturated, "
+    "polka dots, floating dots, spots, confetti, bokeh"
 )
 # Pista por tipo de pieza: qué es (ayuda a que la textura tenga sentido).
 HINTS = {
     "pipa": "a small round yellow baby bird character",
     "coneja": "a cute bunny character", "oso": "a cute bear cub character",
     "perro": "a cute puppy character", "gato": "a cute kitten character",
-    "bg_": "a calm open landscape background scene, soft atmospheric perspective, plenty of open sky",
+    "bg_": "a calm open landscape background scene, soft atmospheric perspective, simple uncluttered soft ground in the foreground",
 }
+
+
+# Piezas que son criaturas (ya tienen cara en el vector): se respeta más el contorno.
+CREATURES = {"rex", "brachi", "mama_ptera", "ptera_bebe", "pez", "mariposa", "tina", "coco", "kiko", "op_rex", "op_brachi"}
+NO_FACE = "face, eyes, mouth, beak, nose, character"
+
+
+def settings_for(name: str) -> tuple[float, float, str]:
+    """(denoise, fuerza del contorno, negativo extra) según el tipo de pieza."""
+    if name.startswith("bg_"):
+        return 0.85, 0.45, NO_FACE
+    if name in CREATURES:
+        return 0.55, 0.75, "extra eyes, duplicate face"
+    return 0.65, 0.6, NO_FACE
 
 
 def hint_for(name: str) -> str:
@@ -59,8 +75,27 @@ def hint_for(name: str) -> str:
     return "a cute storybook object"
 
 
+_TAG = re.compile(r"<([a-zA-Z][\w:-]*)(\s[^<>]*?)?(/?)>")
+_ATTR = re.compile(r'\s([\w:-]+)\s*=\s*("[^"]*"|\'[^\']*\')')
+
+
+def _dedupe_attrs(xml: str) -> str:
+    """Algunos SVG de placeholders repiten un atributo (Godot lo tolera, resvg no):
+    se queda el primero."""
+    def fix(m: re.Match) -> str:
+        seen, attrs = set(), []
+        for a in _ATTR.finditer(m.group(2) or ""):
+            if a.group(1) not in seen:
+                seen.add(a.group(1))
+                attrs.append(f" {a.group(1)}={a.group(2)}")
+        return f"<{m.group(1)}{''.join(attrs)}{m.group(3)}>"
+    return _TAG.sub(fix, xml)
+
+
 def rasterize(svg: Path) -> Image.Image:
-    out = subprocess.run([str(RESVG), str(svg), "-c", "--background", "none"], capture_output=True, check=True)
+    xml = _dedupe_attrs(svg.read_text(encoding="utf-8")).encode()
+    out = subprocess.run([str(RESVG), "-", "-c", "--resources-dir", str(svg.parent)],
+                         input=xml, capture_output=True, check=True)
     return Image.open(io.BytesIO(out.stdout)).convert("RGBA")
 
 
@@ -80,11 +115,11 @@ def upload(img: Image.Image, name: str) -> str:
     return _post("/upload/image", body, f"multipart/form-data; boundary={b}")["name"]
 
 
-def workflow(image: str, prompt: str, seed: int, denoise: float, strength: float) -> dict:
+def workflow(image: str, prompt: str, seed: int, denoise: float, strength: float, negative: str = NEGATIVE) -> dict:
     return {
         "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": CKPT}},
         "2": {"class_type": "CLIPTextEncode", "inputs": {"text": prompt, "clip": ["1", 1]}},
-        "3": {"class_type": "CLIPTextEncode", "inputs": {"text": NEGATIVE, "clip": ["1", 1]}},
+        "3": {"class_type": "CLIPTextEncode", "inputs": {"text": negative, "clip": ["1", 1]}},
         "4": {"class_type": "LoadImage", "inputs": {"image": image}},
         "5": {"class_type": "Canny", "inputs": {"image": ["4", 0], "low_threshold": 0.2, "high_threshold": 0.6}},
         "6": {"class_type": "ControlNetLoader", "inputs": {"control_net_name": CNET}},
@@ -131,13 +166,13 @@ def to_canvas(src: Image.Image, target: int = 1024) -> tuple[Image.Image, tuple[
     return canvas, (ox, oy, ox + nw, oy + nh)
 
 
-def paint(svg: Path, seed: int, denoise: float, strength: float) -> Path:
+def paint(svg: Path, seed: int, denoise: float, strength: float, negative: str = NEGATIVE) -> Path:
     src = rasterize(svg)
     is_bg = svg.stem.startswith("bg_")
     canvas, box = to_canvas(src, 1344 if is_bg else 1024)
     name = upload(canvas, f"{svg.stem}.png")
     prompt = f"{hint_for(svg.stem)}, {STYLE}"
-    out = run(workflow(name, prompt, seed, denoise, strength)).crop(box).resize(src.size, Image.LANCZOS)
+    out = run(workflow(name, prompt, seed, denoise, strength, negative)).crop(box).resize(src.size, Image.LANCZOS)
     if is_bg:
         result = out.convert("RGBA")
     else:
@@ -156,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", nargs="*", default=None, help="nombres (sin .svg) a pintar")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--denoise", type=float, default=None, help="0.35 sutil … 0.7 libre")
-    ap.add_argument("--strength", type=float, default=0.75, help="cuánto respeta el contorno")
+    ap.add_argument("--strength", type=float, default=None, help="cuánto respeta el contorno (0.4 libre … 0.8 fiel)")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
     svgs = [p for d in a.dirs for p in sorted(d.glob("*.svg"))]
@@ -167,9 +202,11 @@ def main(argv: list[str] | None = None) -> int:
         if svg.with_suffix(".png").exists() and not a.force:
             continue
         seed = a.seed if a.seed is not None else random.Random(svg.stem).randrange(1 << 31)
-        denoise = a.denoise if a.denoise is not None else (0.62 if svg.stem.startswith("bg_") else 0.5)
+        d0, s0, extra = settings_for(svg.stem)
+        denoise = a.denoise if a.denoise is not None else d0
+        strength = a.strength if a.strength is not None else s0
         t = time.time()
-        dst = paint(svg, seed, denoise, a.strength)
+        dst = paint(svg, seed, denoise, strength, f"{NEGATIVE}, {extra}")
         n += 1
         print(f"  ✓ {dst} ({time.time() - t:.0f}s)", flush=True)
     print(f"{n} pieza(s) pintadas")

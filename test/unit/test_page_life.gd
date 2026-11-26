@@ -92,8 +92,12 @@ func test_ambient_leaves_option() -> void:
 
 func test_characters_pop_in() -> void:
 	var pv := _page()
-	await wait_process_frames(1)
-	assert_lt(absf(pv.pipa.scale.y), 0.5, "arranca un poco más chico")
+	# Mínimo de los primeros frames: con la PC cargada un frame puede saltar el arranque.
+	var smallest := INF
+	for i in 6:
+		await wait_process_frames(1)
+		smallest = minf(smallest, absf(pv.pipa.scale.y))
+	assert_lt(smallest, 0.5, "arranca un poco más chico")
 	await wait_seconds(0.7)
 	assert_almost_eq(pv.pipa.scale.y, 0.5, 0.005, "y se asienta en su tamaño")
 

@@ -226,6 +226,18 @@ func rest_arms() -> void:
 			_parts[arm_name].rotation = _rest_rot[arm_name]
 
 
+## Volumen suave y grano de papel para combinar con los fondos pintados.
+const PAINTED := preload("res://art/shaders/painted.gdshader")
+static var _painted: ShaderMaterial
+
+
+static func _painted_material() -> ShaderMaterial:
+	if _painted == null:
+		_painted = ShaderMaterial.new()
+		_painted.shader = PAINTED
+	return _painted
+
+
 func _build_part(part: Dictionary) -> void:
 	var node: Node2D
 	var tex_path: String = part.get("tex", "")
@@ -236,6 +248,7 @@ func _build_part(part: Dictionary) -> void:
 		sprite.texture = Art.load_tex(tex_path)
 		sprite.centered = false
 		sprite.offset = CharacterDefs.offset_for(tex_path)
+		sprite.material = _painted_material()
 		node = sprite
 	node.name = part["name"]
 	node.position = part.get("pos", Vector2.ZERO)
