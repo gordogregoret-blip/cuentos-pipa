@@ -47,6 +47,8 @@ NEGATIVE = (
 )
 # Pista por tipo de pieza: qué es (ayuda a que la textura tenga sentido).
 HINTS = {
+    "huevo": "a single big smooth glowing egg with a plain empty shell, soft warm glow, nothing inside",
+    "bg_granja_noche": "a peaceful farm landscape at night, deep blue night sky with soft stars, gentle moonlight, calm and cozy",
     "pipa": "a small round yellow baby bird character",
     "coneja": "a cute bunny character", "oso": "a cute bear cub character",
     "perro": "a cute puppy character", "gato": "a cute kitten character",
