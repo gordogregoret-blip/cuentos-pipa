@@ -51,6 +51,7 @@
       "properties": {
         "background": {"type": "string"},
         "text": {"$ref": "#/$defs/levels"},
+        "text_position": {"enum": ["top", "bottom"]},
         "pendant": {
           "type": "array",
           "items": {

@@ -41,25 +41,27 @@ func _ready() -> void:
 	_layer.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_layer)
 
+	# Sin caja: la letra va directo sobre la ilustración, con borde y sombra
+	# suaves para leerse sobre cualquier fondo sin tapar a nadie.
 	text_panel = PanelContainer.new()
 	text_panel.name = "TextPanel"
-	text_panel.anchor_left = 0.5
-	text_panel.anchor_right = 0.5
-	text_panel.anchor_top = 1.0
-	text_panel.anchor_bottom = 1.0
-	text_panel.offset_left = -790
-	text_panel.offset_right = 790
-	text_panel.offset_top = -28
-	text_panel.offset_bottom = -28
-	text_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	text_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	text_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text_label = RichTextLabel.new()
 	text_label.bbcode_enabled = true
 	text_label.fit_content = true
 	text_label.scroll_active = false
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text_label.add_theme_font_size_override("normal_font_size", UiTheme.READ_SIZE)
-	text_label.add_theme_constant_override("line_separation", 10)
+	text_label.add_theme_constant_override("line_separation", 8)
+	text_label.add_theme_color_override("default_color", UiTheme.CREAM)
+	text_label.add_theme_color_override("font_outline_color", UiTheme.INK)
+	text_label.add_theme_constant_override("outline_size", 14)
+	text_label.add_theme_color_override("font_shadow_color", Color(UiTheme.INK, 0.45))
+	text_label.add_theme_constant_override("shadow_offset_x", 0)
+	text_label.add_theme_constant_override("shadow_offset_y", 4)
+	text_label.add_theme_constant_override("shadow_outline_size", 18)
 	text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text_panel.add_child(text_label)
 	add_child(text_panel)
@@ -182,6 +184,7 @@ func _show_page(direction: StringName) -> void:
 	decision_cards.close()
 	closing.close()
 	text_panel.visible = Store.setting("subtitles")
+	_place_text(String(state.page().get("text_position", "top")))
 	_set_text(-1)
 	_update_controls()
 	if state.kind() == &"closing":
@@ -339,6 +342,32 @@ func _set_text(highlight: int) -> void:
 		var w := _words[i].replace("[", "[lb]")
 		parts.append("[color=#%s]%s[/color]" % [UiTheme.HIGHLIGHT.to_html(false), w] if i == highlight else w)
 	text_label.text = " ".join(parts)
+
+
+## Franja de texto entre los botones de las esquinas: arriba (zona del cielo,
+## por defecto) o abajo cuando la ilustración tiene el aire libre ahí.
+const TEXT_HALF_WIDTH := 640.0
+const TEXT_MARGIN_TOP := 112.0
+const TEXT_MARGIN_BOTTOM := 40.0
+
+
+func _place_text(where: String) -> void:
+	text_panel.anchor_left = 0.5
+	text_panel.anchor_right = 0.5
+	text_panel.offset_left = -TEXT_HALF_WIDTH
+	text_panel.offset_right = TEXT_HALF_WIDTH
+	if where == "bottom":
+		text_panel.anchor_top = 1.0
+		text_panel.anchor_bottom = 1.0
+		text_panel.offset_top = -TEXT_MARGIN_BOTTOM
+		text_panel.offset_bottom = -TEXT_MARGIN_BOTTOM
+		text_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	else:
+		text_panel.anchor_top = 0.0
+		text_panel.anchor_bottom = 0.0
+		text_panel.offset_top = TEXT_MARGIN_TOP
+		text_panel.offset_bottom = TEXT_MARGIN_TOP
+		text_panel.grow_vertical = Control.GROW_DIRECTION_END
 
 
 func _highlight(index: int) -> void:
