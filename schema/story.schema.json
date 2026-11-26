@@ -52,6 +52,7 @@
         "background": {"type": "string"},
         "text": {"$ref": "#/$defs/levels"},
         "text_position": {"enum": ["top", "bottom"]},
+        "ambient": {"enum": ["motas", "hojas", "ninguno"]},
         "pendant": {
           "type": "array",
           "items": {

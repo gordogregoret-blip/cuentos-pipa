@@ -26,6 +26,8 @@ const EYE_LOOK_PX := 6.0
 @export var character_id: String = "pipa"
 
 var state: StringName = &"idle"
+## Off when someone else (PageLife) hands out the idle gestures one at a time.
+var auto_quirks := true
 
 var _def: Dictionary
 var _root: Node2D  # everything hangs from here, so breathing/hops never move the node itself
@@ -66,7 +68,7 @@ func _ready() -> void:
 	_quirk_timer.one_shot = true
 	_quirk_timer.timeout.connect(_on_quirk_timer)
 	add_child(_quirk_timer)
-	if Motion.enabled():
+	if Motion.enabled() and auto_quirks:
 		_quirk_timer.start(_rng.randf_range(QUIRK_MIN_S, QUIRK_MAX_S))
 	_apply_state(&"idle")
 	_start_breathing()
@@ -369,6 +371,8 @@ func _add_shadow() -> void:
 
 
 func _on_quirk_timer() -> void:
+	if not auto_quirks:
+		return
 	play_quirk()
 	_quirk_timer.start(_rng.randf_range(QUIRK_MIN_S, QUIRK_MAX_S))
 

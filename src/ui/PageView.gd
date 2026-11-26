@@ -11,6 +11,7 @@ var characters: Dictionary = {}  # id -> nodo (CharacterRig o Sprite2D)
 var tappables: Array = []
 var pipa: CharacterRig
 var pendant: PendantView
+var life: PageLife  # entradas, gestos, reacciones, cámara lenta y ambiente
 
 
 func _init() -> void:
@@ -36,6 +37,9 @@ func build(story: StoryData, pid: String) -> void:
 		_add_character(ch)
 	for def in p.get("tappables", []):
 		_add_tappable(def)
+	life = PageLife.new()
+	life.setup(self, String(p.get("ambient", "motas")))
+	add_child(life)
 	resized.connect(_layout)
 	_layout.call_deferred()
 
