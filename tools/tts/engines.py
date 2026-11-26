@@ -131,12 +131,29 @@ class QwenEngine(Engine):
     def align(self, text: str, wav_path: Path) -> list[dict] | None:
         """Tiempos por palabra del texto original, tomados de whisper y emparejados
         en orden; si no se pueden emparejar todas, None (se estiman por sílabas)."""
-        if self._aligner is None:
-            from faster_whisper import WhisperModel
-            self._aligner = WhisperModel("small", device="cuda", compute_type="float16")
-        segs, _ = self._aligner.transcribe(str(wav_path), language="es", word_timestamps=True)
-        heard = [w for s in segs for w in (s.words or [])]
-        return match_timings(text.split(), [(w.word, w.start, w.end) for w in heard])
+        try:
+            import numpy as np
+            import soundfile as sf
+            from scipy.signal import resample_poly
+            if self._aligner is None:
+                import os
+                # ctranslate2 (faster-whisper) usa las DLL de CUDA que ya trae PyTorch.
+                if hasattr(os, "add_dll_directory"):
+                    os.add_dll_directory(str(Path(self.torch.__file__).parent / "lib"))
+                from faster_whisper import WhisperModel
+                self._aligner = WhisperModel("small", device="cuda", compute_type="float16")
+            # Se le pasa el audio ya cargado (16 kHz mono): evita el decodificador de PyAV.
+            audio, sr = sf.read(str(wav_path), dtype="float32")
+            if audio.ndim > 1:
+                audio = audio.mean(axis=1)
+            if sr != 16000:
+                audio = resample_poly(audio, 16000, sr).astype(np.float32)
+            segs, _ = self._aligner.transcribe(audio, language="es", word_timestamps=True)
+            heard = [w for s in segs for w in (s.words or [])]
+            return match_timings(text.split(), [(w.word, w.start, w.end) for w in heard])
+        except Exception as e:  # sin alineación, tts.py estima los tiempos por sílabas
+            print(f"    (alineación no disponible: {e})", flush=True)
+            return None
 
 
 def _norm(w: str) -> str:
