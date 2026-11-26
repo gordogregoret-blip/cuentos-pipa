@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# AVISO: los .ogg que trae la app (stories/*/sfx/*.ogg y audio/music/plaza.ogg) ya NO salen de
+# este script: vienen de packs CC0 (Kenney y otros autores de OpenGameArt), ver docs/credits.md.
+# Correrlo con --force los pisaría con la versión sintetizada. Se conserva como referencia y para
+# generar efectos provisorios de cuentos nuevos (sin --force solo escribe los que falten).
 """Efectos de sonido y música sintetizados por código (obra propia, dominio público CC0).
 
 Todos son suaves: ataque de al menos 10 ms, sin golpes fuertes, sin sonidos agudos
