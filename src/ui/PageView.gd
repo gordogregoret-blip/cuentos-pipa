@@ -102,4 +102,4 @@ func _tex(rel: String) -> Texture2D:
 	if rel == "":
 		return null
 	var path := data.asset(rel)
-	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return Art.load_tex(path)

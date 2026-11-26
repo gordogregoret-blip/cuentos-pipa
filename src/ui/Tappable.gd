@@ -50,7 +50,7 @@ func setup(d: Dictionary, data: StoryData, page_id: String) -> void:
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var path := data.asset(art)
-		tr.texture = load(path) if ResourceLoader.exists(path) else null
+		tr.texture = Art.load_tex(path)
 		_art = tr
 	add_child(_art)
 	_hint = TextureRect.new()

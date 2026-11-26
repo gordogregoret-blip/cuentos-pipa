@@ -233,7 +233,7 @@ func _build_part(part: Dictionary) -> void:
 		node = Node2D.new()
 	else:
 		var sprite := Sprite2D.new()
-		sprite.texture = load(tex_path)
+		sprite.texture = Art.load_tex(tex_path)
 		sprite.centered = false
 		sprite.offset = CharacterDefs.offset_for(tex_path)
 		node = sprite
@@ -381,7 +381,7 @@ func _set_eyes(tex_path: String) -> void:
 	for eye_name in ["ojo_izq", "ojo_der"]:
 		var eye: Sprite2D = _parts.get(eye_name)
 		if eye:
-			eye.texture = load(tex_path)
+			eye.texture = Art.load_tex(tex_path)
 			eye.offset = CharacterDefs.offset_for(tex_path)
 			eye.scale = Vector2.ONE
 
@@ -391,7 +391,7 @@ func _set_mouth(kind: String) -> void:
 	var tex_path: String = _def.get("mouth", {}).get(kind, "")
 	if mouth == null or tex_path == "":
 		return
-	mouth.texture = load(tex_path)
+	mouth.texture = Art.load_tex(tex_path)
 	mouth.offset = CharacterDefs.offset_for(tex_path)
 
 
