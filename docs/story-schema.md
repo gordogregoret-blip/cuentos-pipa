@@ -35,7 +35,7 @@ El esquema formal es `schema/story.schema.json` (JSON Schema 2020-12). El valida
 | `background` | ruta | Fondo, relativo a la carpeta del cuento. |
 | `text` | `{simple, cuento, aventura}` | Texto de cada nivel. Lenguaje literal. |
 | `pendant` | lista `{color, at}` | Cambios del colgante. `at` = fracción del relato (0 a 1). Colores: `amarillo`, `azul`, `rojo`, `violeta`, `verde`, `naranja`. |
-| `characters` | lista `{id, x, y, scale?, state?, flip?}` | `id` del elenco o ruta a un SVG propio. `x`, `y` en fracción de pantalla (pies). |
+| `characters` | lista `{id, x, y, scale?, state?, flip?}` | `id` del elenco o ruta a un SVG propio. `x`, `y` en fracción de pantalla (pies); `x` puede ir de -1 a 2 para arrancar fuera de cuadro y entrar con un cue. |
 | `tappables` | lista (3 a 5) | Ver abajo. |
 | `next` | id o `null` | Página siguiente. |
 | `decision` | `{options: [2 × {text, image, to}]}` | Dos tarjetas grandes. |
@@ -51,7 +51,7 @@ Cada página tiene **exactamente una** salida: `next`, `decision` o `closing`.
 |---|---|
 | `id` | Único en la página `[a-z0-9_]`. |
 | `art` | Ruta a SVG, o `cast:<id>` para usar un personaje del elenco. |
-| `x`, `y` | Centro, en fracción de pantalla. |
+| `x`, `y` | Centro, en fracción de pantalla (`x` de -1 a 2: puede arrancar fuera de cuadro). |
 | `size` | Lado en px de la base 1920×1080 (mínimo 96 px = zona táctil ≥ 64 dp). |
 | `anim` | `bounce`, `wiggle`, `hop`, `spin`, `grow`, `float` (todas suaves, 150–400 ms). |
 | `sfx` | Efecto .ogg. |

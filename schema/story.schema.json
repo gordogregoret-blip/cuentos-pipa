@@ -44,6 +44,10 @@
     },
     "color": {"enum": ["amarillo", "azul", "rojo", "violeta", "verde", "naranja"]},
     "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "stage_x": {
+      "description": "x de un personaje o tocable: 0..1 es la pantalla; afuera (hasta -1 o 2) arranca fuera de cuadro para entrar con un cue",
+      "type": "number", "minimum": -1, "maximum": 2
+    },
     "cue": {
       "type": "object",
       "required": ["at", "do"],
@@ -98,7 +102,7 @@
             "additionalProperties": false,
             "properties": {
               "id": {"type": "string"},
-              "x": {"$ref": "#/$defs/unit"},
+              "x": {"$ref": "#/$defs/stage_x"},
               "y": {"$ref": "#/$defs/unit"},
               "scale": {"type": "number", "exclusiveMinimum": 0},
               "state": {"type": "string"},
@@ -115,7 +119,7 @@
             "properties": {
               "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
               "art": {"type": "string"},
-              "x": {"$ref": "#/$defs/unit"},
+              "x": {"$ref": "#/$defs/stage_x"},
               "y": {"$ref": "#/$defs/unit"},
               "size": {"type": "number", "minimum": 96},
               "anim": {"enum": ["bounce", "wiggle", "hop", "spin", "grow", "float"]},

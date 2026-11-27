@@ -259,3 +259,24 @@ def test_scale_must_be_positive(story_dir, bad):
     cues = [{"at": 0.5, "do": [{"actor": "sol", "action": "grow", "scale": bad}]}]
     errs = errors_with(story_dir, _set_cues(cues))
     assert any(e.startswith("esquema:") for e in errs)
+
+
+# ------------------------------------------------- entradas desde fuera de cuadro
+
+def _place(kind, x):
+    def mutate(s):
+        s["pages"]["p1"][kind][0]["x"] = x
+    return mutate
+
+
+@pytest.mark.parametrize("kind", ["characters", "tappables"])
+@pytest.mark.parametrize("x", [-0.3, 1.25])
+def test_actor_can_start_off_screen(story_dir, kind, x):
+    assert errors_with(story_dir, _place(kind, x)) == []
+
+
+@pytest.mark.parametrize("kind", ["characters", "tappables"])
+@pytest.mark.parametrize("x", [-1.5, 3])
+def test_actor_too_far_off_screen_fails_schema(story_dir, kind, x):
+    errs = errors_with(story_dir, _place(kind, x))
+    assert any(e.startswith("esquema:") for e in errs)

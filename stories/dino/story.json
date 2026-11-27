@@ -254,19 +254,13 @@
       "characters": [
         {
           "id": "pipa",
-          "x": 0.24,
+          "x": -0.08,
           "y": 0.66,
           "scale": 0.42
         },
         {
-          "id": "fido",
-          "x": 0.37,
-          "y": 0.66,
-          "scale": 0.36
-        },
-        {
           "id": "bubu",
-          "x": 0.11,
+          "x": -0.2,
           "y": 0.66,
           "scale": 0.4
         }
@@ -275,8 +269,8 @@
         {
           "id": "huellas",
           "art": "art/huellas.svg",
-          "x": 0.55,
-          "y": 0.62,
+          "x": 0.68,
+          "y": 0.64,
           "size": 220,
           "anim": "grow",
           "sfx": "sfx/paso.ogg",
@@ -285,7 +279,7 @@
         {
           "id": "helecho",
           "art": "art/helecho.svg",
-          "x": 0.78,
+          "x": 0.8,
           "y": 0.38,
           "size": 240,
           "anim": "wiggle",
@@ -295,8 +289,8 @@
         {
           "id": "huevo",
           "art": "art/huevo.svg",
-          "x": 0.42,
-          "y": 0.42,
+          "x": -0.1,
+          "y": 0.6,
           "size": 150,
           "anim": "grow",
           "sfx": "sfx/brillo.ogg",
@@ -305,12 +299,268 @@
         {
           "id": "nariz",
           "art": "cast:fido",
-          "x": 0.66,
-          "y": 0.3,
+          "x": -0.06,
+          "y": 0.53,
           "size": 280,
           "anim": "hop",
           "sfx": "sfx/olfato.ogg",
           "word": "¡Snif, snif! Fido huele"
+        }
+      ],
+      "cues": [
+        {
+          "on": "del",
+          "at": 0.0,
+          "do": [
+            {
+              "actor": "nariz",
+              "action": "walk_to",
+              "x": 0.57,
+              "time": 1.7
+            },
+            {
+              "actor": "pipa",
+              "action": "walk_to",
+              "x": 0.27,
+              "time": 1.8,
+              "delay": 0.15
+            },
+            {
+              "actor": "bubu",
+              "action": "walk_to",
+              "x": 0.13,
+              "time": 2.0,
+              "delay": 0.3
+            },
+            {
+              "actor": "huevo",
+              "action": "roll_to",
+              "x": 0.4,
+              "time": 1.9,
+              "delay": 0.4
+            }
+          ]
+        },
+        {
+          "on": "hay",
+          "at": 0.1,
+          "do": [
+            {
+              "actor": "helecho",
+              "action": "wobble"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "helecho"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "helecho"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa",
+              "delay": 0.5
+            }
+          ]
+        },
+        {
+          "on": "snif",
+          "at": 0.0,
+          "do": [
+            {
+              "actor": "nariz",
+              "action": "look_at",
+              "target": "huellas"
+            },
+            {
+              "actor": "nariz",
+              "action": "nod",
+              "delay": 0.3
+            },
+            {
+              "actor": "nariz",
+              "action": "nod",
+              "delay": 1.1
+            }
+          ]
+        },
+        {
+          "on": "fido",
+          "at": 0.24,
+          "do": [
+            {
+              "actor": "nariz",
+              "action": "face",
+              "state": "hablar"
+            },
+            {
+              "actor": "nariz",
+              "action": "jump"
+            }
+          ]
+        },
+        {
+          "on": "huellas",
+          "at": 0.33,
+          "do": [
+            {
+              "actor": "huellas",
+              "action": "grow",
+              "scale": 1.25
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "huellas"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "huellas"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa"
+            }
+          ]
+        },
+        {
+          "on": "dinosaurio",
+          "at": 0.4,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "jump"
+            },
+            {
+              "actor": "bubu",
+              "action": "face",
+              "state": "sorpresa"
+            }
+          ]
+        },
+        {
+          "on": "pipa",
+          "at": 0.49,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "hug",
+              "target": "huevo",
+              "time": 0.9
+            },
+            {
+              "actor": "nariz",
+              "action": "look_at",
+              "target": "huevo"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "huevo"
+            }
+          ]
+        },
+        {
+          "on": "huevo",
+          "at": 0.67,
+          "do": [
+            {
+              "actor": "huevo",
+              "action": "glow"
+            },
+            {
+              "actor": "huevo",
+              "action": "bounce",
+              "delay": 0.2
+            }
+          ]
+        },
+        {
+          "on": "mama",
+          "at": 0.75,
+          "do": [
+            {
+              "actor": "bubu",
+              "action": "nod"
+            },
+            {
+              "actor": "bubu",
+              "action": "face",
+              "state": "contento"
+            },
+            {
+              "actor": "nariz",
+              "action": "face",
+              "state": "contento"
+            },
+            {
+              "actor": "nariz",
+              "action": "jump",
+              "delay": 0.2
+            }
+          ]
+        },
+        {
+          "on": "contenta",
+          "at": 0.78,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "jump"
+            },
+            {
+              "actor": "bubu",
+              "action": "jump",
+              "delay": 0.15
+            }
+          ]
+        },
+        {
+          "on": "pero",
+          "at": 1.0,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "pensar"
+            }
+          ]
+        },
+        {
+          "on": "dos",
+          "at": 1.0,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "helecho"
+            },
+            {
+              "actor": "pipa",
+              "action": "turn"
+            }
+          ]
+        },
+        {
+          "on": "donde",
+          "at": 1.0,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "bubu"
+            },
+            {
+              "actor": "pipa",
+              "action": "turn"
+            }
+          ]
         }
       ],
       "decision": {
@@ -347,33 +597,44 @@
       ],
       "characters": [
         {
-          "id": "pipa",
-          "x": 0.22,
-          "y": 0.66,
-          "scale": 0.4
-        },
-        {
           "id": "bubu",
-          "x": 0.09,
+          "x": -0.22,
           "y": 0.66,
           "scale": 0.38
+        },
+        {
+          "id": "pipa",
+          "x": -0.1,
+          "y": 0.66,
+          "scale": 0.4
         }
       ],
       "tappables": [
         {
           "id": "tina",
           "art": "art/tina.svg",
-          "x": 0.55,
-          "y": 0.55,
-          "size": 360,
+          "x": 0.62,
+          "y": 0.52,
+          "size": 400,
           "anim": "hop",
           "sfx": "sfx/paso.ogg",
-          "word": "¡Hola! Soy Tina"
+          "word": "¡Hola! Soy Tina",
+          "hidden": true
+        },
+        {
+          "id": "fido",
+          "art": "cast:fido",
+          "x": -0.05,
+          "y": 0.53,
+          "size": 280,
+          "anim": "hop",
+          "sfx": "sfx/guau.ogg",
+          "word": "¡Guau! Fido"
         },
         {
           "id": "burbuja",
           "art": "art/burbuja.svg",
-          "x": 0.78,
+          "x": 0.44,
           "y": 0.3,
           "size": 140,
           "anim": "float",
@@ -383,33 +644,315 @@
         {
           "id": "pez",
           "art": "art/pez.svg",
-          "x": 0.84,
-          "y": 0.62,
+          "x": 0.46,
+          "y": 0.66,
           "size": 170,
           "anim": "wiggle",
           "sfx": "sfx/agua.ogg",
           "word": "Un pez naranja"
         },
         {
-          "id": "fido",
-          "art": "cast:fido",
-          "x": 0.36,
-          "y": 0.45,
-          "size": 280,
-          "anim": "hop",
-          "sfx": "sfx/guau.ogg",
-          "word": "¡Guau! Fido"
-        },
-        {
           "id": "huella_dorada",
           "art": "art/huella_dorada.svg",
-          "x": 0.66,
-          "y": 0.18,
+          "x": 0.7,
+          "y": 0.16,
           "size": 120,
           "anim": "grow",
           "sfx": "sfx/campanita.ogg",
           "word": "¡Una huella dorada!",
           "flag": "huella_2"
+        }
+      ],
+      "cues": [
+        {
+          "on": "el",
+          "at": 0.0,
+          "do": [
+            {
+              "actor": "fido",
+              "action": "walk_to",
+              "x": 0.35,
+              "time": 1.5
+            },
+            {
+              "actor": "pipa",
+              "action": "walk_to",
+              "x": 0.24,
+              "time": 1.7,
+              "delay": 0.1
+            },
+            {
+              "actor": "bubu",
+              "action": "walk_to",
+              "x": 0.1,
+              "time": 1.9,
+              "delay": 0.25
+            }
+          ]
+        },
+        {
+          "on": "ancho",
+          "at": 0.15,
+          "do": [
+            {
+              "actor": "pez",
+              "action": "bounce"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "pez"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "pez"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "pez"
+            }
+          ]
+        },
+        {
+          "on": "hondo",
+          "at": 0.2,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "esperar"
+            }
+          ]
+        },
+        {
+          "on": "plop",
+          "at": 0.22,
+          "do": [
+            {
+              "actor": "burbuja",
+              "action": "grow",
+              "scale": 1.2
+            },
+            {
+              "actor": "burbuja",
+              "action": "bounce"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "burbuja"
+            }
+          ]
+        },
+        {
+          "on": "plop",
+          "at": 0.26,
+          "do": [
+            {
+              "actor": "burbuja",
+              "action": "bounce"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "burbuja"
+            },
+            {
+              "actor": "fido",
+              "action": "jump"
+            }
+          ]
+        },
+        {
+          "on": "tiemblan",
+          "at": 0.34,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "scared"
+            }
+          ]
+        },
+        {
+          "on": "patas",
+          "at": 0.41,
+          "do": [
+            {
+              "actor": "bubu",
+              "action": "hug",
+              "target": "pipa",
+              "time": 0.9
+            }
+          ]
+        },
+        {
+          "on": "splash",
+          "at": 0.53,
+          "do": [
+            {
+              "actor": "tina",
+              "action": "appear",
+              "time": 0.5
+            },
+            {
+              "actor": "tina",
+              "action": "bounce",
+              "delay": 0.45
+            },
+            {
+              "actor": "pez",
+              "action": "bounce"
+            },
+            {
+              "actor": "pipa",
+              "action": "jump"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "tina"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "tina"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "tina"
+            }
+          ]
+        },
+        {
+          "on": "tina",
+          "at": 0.63,
+          "do": [
+            {
+              "actor": "tina",
+              "action": "wobble"
+            },
+            {
+              "actor": "fido",
+              "action": "wave"
+            }
+          ]
+        },
+        {
+          "on": "subanse",
+          "at": 0.665,
+          "do": [
+            {
+              "actor": "fido",
+              "action": "walk_to",
+              "x": 0.69,
+              "y": 0.34,
+              "time": 1.0
+            },
+            {
+              "actor": "fido",
+              "action": "jump",
+              "delay": 0.3
+            },
+            {
+              "actor": "pipa",
+              "action": "walk_to",
+              "x": 0.61,
+              "y": 0.58,
+              "time": 1.2,
+              "delay": 0.1
+            },
+            {
+              "actor": "pipa",
+              "action": "jump",
+              "delay": 0.5
+            },
+            {
+              "actor": "bubu",
+              "action": "walk_to",
+              "x": 0.55,
+              "y": 0.58,
+              "time": 1.3,
+              "delay": 0.2
+            },
+            {
+              "actor": "bubu",
+              "action": "jump",
+              "delay": 0.7
+            }
+          ]
+        },
+        {
+          "on": "y",
+          "at": 0.84,
+          "do": [
+            {
+              "actor": "tina",
+              "action": "move_to",
+              "x": 0.84,
+              "time": 1.4
+            },
+            {
+              "actor": "fido",
+              "action": "move_to",
+              "x": 0.91,
+              "time": 1.4
+            },
+            {
+              "actor": "pipa",
+              "action": "move_to",
+              "x": 0.83,
+              "time": 1.4
+            },
+            {
+              "actor": "bubu",
+              "action": "move_to",
+              "x": 0.77,
+              "time": 1.4
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "contento"
+            },
+            {
+              "actor": "bubu",
+              "action": "face",
+              "state": "contento"
+            },
+            {
+              "actor": "fido",
+              "action": "face",
+              "state": "contento"
+            }
+          ]
+        },
+        {
+          "on": "felices",
+          "at": 0.93,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "jump"
+            },
+            {
+              "actor": "fido",
+              "action": "jump",
+              "delay": 0.15
+            },
+            {
+              "actor": "bubu",
+              "action": "jump",
+              "delay": 0.3
+            }
+          ]
         }
       ],
       "next": "a4"
@@ -429,30 +972,36 @@
       ],
       "characters": [
         {
+          "id": "bubu",
+          "x": -0.27,
+          "y": 0.58,
+          "scale": 0.38
+        },
+        {
           "id": "pipa",
-          "x": 0.24,
-          "y": 0.66,
-          "scale": 0.42
+          "x": -0.21,
+          "y": 0.58,
+          "scale": 0.4
+        },
+        {
+          "id": "art/tina.svg",
+          "x": -0.2,
+          "y": 0.69,
+          "scale": 0.65
         },
         {
           "id": "fido",
-          "x": 0.37,
-          "y": 0.66,
-          "scale": 0.36
-        },
-        {
-          "id": "bubu",
-          "x": 0.11,
-          "y": 0.66,
-          "scale": 0.4
+          "x": -0.13,
+          "y": 0.47,
+          "scale": 0.34
         }
       ],
       "tappables": [
         {
           "id": "cascada",
           "art": "art/cascada.svg",
-          "x": 0.58,
-          "y": 0.35,
+          "x": 0.65,
+          "y": 0.3,
           "size": 260,
           "anim": "float",
           "sfx": "sfx/agua.ogg",
@@ -461,8 +1010,8 @@
         {
           "id": "piedra",
           "art": "art/piedra.svg",
-          "x": 0.46,
-          "y": 0.6,
+          "x": 0.72,
+          "y": 0.63,
           "size": 160,
           "anim": "bounce",
           "sfx": "sfx/paso.ogg",
@@ -471,7 +1020,7 @@
         {
           "id": "brachi",
           "art": "art/brachi.svg",
-          "x": 0.82,
+          "x": 0.86,
           "y": 0.42,
           "size": 340,
           "anim": "float",
@@ -482,11 +1031,303 @@
           "id": "arcoiris",
           "art": "art/arcoiris.svg",
           "x": 0.42,
-          "y": 0.2,
+          "y": 0.17,
           "size": 200,
           "anim": "grow",
           "sfx": "sfx/campanita.ogg",
           "word": "Un arcoíris"
+        }
+      ],
+      "cues": [
+        {
+          "on": "tina",
+          "at": 0.0,
+          "do": [
+            {
+              "actor": "art/tina.svg",
+              "action": "move_to",
+              "x": 0.45,
+              "time": 2.0
+            },
+            {
+              "actor": "bubu",
+              "action": "move_to",
+              "x": 0.38,
+              "time": 2.0
+            },
+            {
+              "actor": "pipa",
+              "action": "move_to",
+              "x": 0.44,
+              "time": 2.0
+            },
+            {
+              "actor": "fido",
+              "action": "move_to",
+              "x": 0.52,
+              "time": 2.0
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "contento"
+            },
+            {
+              "actor": "fido",
+              "action": "face",
+              "state": "contento"
+            }
+          ]
+        },
+        {
+          "on": "deja",
+          "at": 0.12,
+          "do": [
+            {
+              "actor": "bubu",
+              "action": "walk_to",
+              "x": 0.19,
+              "y": 0.66,
+              "time": 1.0,
+              "delay": 1.3
+            },
+            {
+              "actor": "bubu",
+              "action": "jump",
+              "delay": 1.3
+            },
+            {
+              "actor": "pipa",
+              "action": "walk_to",
+              "x": 0.3,
+              "y": 0.66,
+              "time": 1.0,
+              "delay": 1.45
+            },
+            {
+              "actor": "pipa",
+              "action": "jump",
+              "delay": 1.45
+            },
+            {
+              "actor": "fido",
+              "action": "walk_to",
+              "x": 0.41,
+              "y": 0.66,
+              "time": 1.0,
+              "delay": 1.6
+            },
+            {
+              "actor": "fido",
+              "action": "jump",
+              "delay": 1.6
+            }
+          ]
+        },
+        {
+          "on": "cuanta",
+          "at": 0.33,
+          "do": [
+            {
+              "actor": "cascada",
+              "action": "grow",
+              "scale": 1.12
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "cascada"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "cascada"
+            },
+            {
+              "actor": "art/tina.svg",
+              "action": "move_to",
+              "x": 1.3,
+              "time": 2.0,
+              "delay": 0.7
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "art/tina.svg"
+            },
+            {
+              "actor": "bubu",
+              "action": "wave",
+              "delay": 0.8
+            }
+          ]
+        },
+        {
+          "on": "fido",
+          "at": 0.38,
+          "do": [
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "arcoiris"
+            },
+            {
+              "actor": "fido",
+              "action": "nod"
+            }
+          ]
+        },
+        {
+          "on": "nido",
+          "at": 0.41,
+          "do": [
+            {
+              "actor": "fido",
+              "action": "point_at",
+              "target": "cascada"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "cascada"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "cascada"
+            }
+          ]
+        },
+        {
+          "on": "arriba",
+          "at": 0.48,
+          "do": [
+            {
+              "actor": "cascada",
+              "action": "glow"
+            }
+          ]
+        },
+        {
+          "on": "alla",
+          "at": 0.5,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "arcoiris"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "pensar"
+            }
+          ]
+        },
+        {
+          "on": "todo",
+          "at": 0.55,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "jump"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa"
+            },
+            {
+              "actor": "bubu",
+              "action": "face",
+              "state": "sorpresa"
+            },
+            {
+              "actor": "fido",
+              "action": "face",
+              "state": "sorpresa"
+            },
+            {
+              "actor": "arcoiris",
+              "action": "glow"
+            }
+          ]
+        },
+        {
+          "on": "piedras",
+          "at": 0.9,
+          "do": [
+            {
+              "actor": "piedra",
+              "action": "bounce"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "piedra"
+            },
+            {
+              "actor": "bubu",
+              "action": "point_at",
+              "target": "piedra"
+            }
+          ]
+        },
+        {
+          "on": "escalones",
+          "at": 0.92,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "pensar"
+            }
+          ]
+        },
+        {
+          "on": "brachi",
+          "at": 0.95,
+          "do": [
+            {
+              "actor": "brachi",
+              "action": "bounce"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "brachi"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "brachi"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "brachi"
+            },
+            {
+              "actor": "bubu",
+              "action": "face",
+              "state": "contento"
+            }
+          ]
+        },
+        {
+          "on": "hojas",
+          "at": 0.98,
+          "do": [
+            {
+              "actor": "brachi",
+              "action": "wobble"
+            }
+          ]
         }
       ],
       "decision": {
@@ -523,34 +1364,35 @@
       ],
       "characters": [
         {
-          "id": "pipa",
-          "x": 0.2,
-          "y": 0.66,
-          "scale": 0.4
-        },
-        {
           "id": "fido",
-          "x": 0.32,
+          "x": -0.22,
           "y": 0.66,
           "scale": 0.34
+        },
+        {
+          "id": "pipa",
+          "x": -0.14,
+          "y": 0.66,
+          "scale": 0.4
         }
       ],
       "tappables": [
         {
           "id": "rex",
           "art": "art/rex.svg",
-          "x": 0.7,
+          "x": 0.98,
           "y": 0.45,
           "size": 420,
           "anim": "wiggle",
           "sfx": "sfx/rugido_suave.ogg",
-          "word": "Rex es tímido"
+          "word": "Rex es tímido",
+          "hidden": true
         },
         {
           "id": "bubu",
           "art": "cast:bubu",
-          "x": 0.47,
-          "y": 0.55,
+          "x": -0.08,
+          "y": 0.54,
           "size": 260,
           "anim": "hop",
           "sfx": "sfx/abrazo.ogg",
@@ -578,6 +1420,288 @@
           "flag": "huella_2"
         }
       ],
+      "cues": [
+        {
+          "at": 0.0,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "walk_to",
+              "x": 0.22,
+              "time": 1.6
+            },
+            {
+              "actor": "fido",
+              "action": "walk_to",
+              "x": 0.33,
+              "time": 1.8,
+              "delay": 0.1
+            },
+            {
+              "actor": "bubu",
+              "action": "walk_to",
+              "x": 0.45,
+              "time": 1.8
+            }
+          ]
+        },
+        {
+          "on": "hojas",
+          "at": 0.03,
+          "do": [
+            {
+              "actor": "arbol",
+              "action": "wobble"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "arbol"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "contento"
+            }
+          ]
+        },
+        {
+          "on": "cantan",
+          "at": 0.1,
+          "do": [
+            {
+              "actor": "arbol",
+              "action": "bounce"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "arbol"
+            }
+          ]
+        },
+        {
+          "on": "pum",
+          "at": 0.0,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "bounce"
+            },
+            {
+              "actor": "fido",
+              "action": "bounce",
+              "delay": 0.05
+            },
+            {
+              "actor": "bubu",
+              "action": "bounce",
+              "delay": 0.1
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "rex"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "rex"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "rex"
+            }
+          ]
+        },
+        {
+          "on": "pum",
+          "at": 0.08,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "bounce"
+            },
+            {
+              "actor": "fido",
+              "action": "bounce",
+              "delay": 0.05
+            },
+            {
+              "actor": "bubu",
+              "action": "bounce",
+              "delay": 0.1
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa"
+            }
+          ]
+        },
+        {
+          "on": "aparece",
+          "at": 0.14,
+          "do": [
+            {
+              "actor": "rex",
+              "action": "appear",
+              "time": 0.6
+            },
+            {
+              "actor": "rex",
+              "action": "walk_to",
+              "x": 0.74,
+              "time": 1.2
+            },
+            {
+              "actor": "bubu",
+              "action": "face",
+              "state": "sorpresa"
+            }
+          ]
+        },
+        {
+          "on": "enorme",
+          "at": 0.33,
+          "do": [
+            {
+              "actor": "rex",
+              "action": "grow",
+              "scale": 1.12
+            },
+            {
+              "actor": "fido",
+              "action": "walk_to",
+              "x": 0.17,
+              "time": 0.8
+            },
+            {
+              "actor": "fido",
+              "action": "face",
+              "state": "esperar"
+            }
+          ]
+        },
+        {
+          "on": "pipa",
+          "at": 0.44,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "scared"
+            }
+          ]
+        },
+        {
+          "on": "plumas",
+          "at": 0.52,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "grow",
+              "scale": 1.1
+            }
+          ]
+        },
+        {
+          "on": "suelo",
+          "at": 0.6,
+          "do": [
+            {
+              "actor": "rex",
+              "action": "grow",
+              "scale": 0.95
+            }
+          ]
+        },
+        {
+          "on": "timido",
+          "at": 0.65,
+          "do": [
+            {
+              "actor": "rex",
+              "action": "wobble"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "rex"
+            }
+          ]
+        },
+        {
+          "on": "bubu",
+          "at": 0.62,
+          "do": [
+            {
+              "actor": "bubu",
+              "action": "hug",
+              "target": "rex",
+              "time": 1.5
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "bubu"
+            }
+          ]
+        },
+        {
+          "on": "tranquilo",
+          "at": 0.76,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "grow",
+              "scale": 1.0
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "idle"
+            },
+            {
+              "actor": "fido",
+              "action": "walk_to",
+              "x": 0.33,
+              "time": 1.0
+            },
+            {
+              "actor": "fido",
+              "action": "face",
+              "state": "idle"
+            }
+          ]
+        },
+        {
+          "on": "grandote",
+          "at": 0.94,
+          "do": [
+            {
+              "actor": "bubu",
+              "action": "grow",
+              "scale": 1.15
+            },
+            {
+              "actor": "rex",
+              "action": "bounce",
+              "delay": 0.2
+            }
+          ]
+        },
+        {
+          "on": "sonrie",
+          "at": 1.0,
+          "do": [
+            {
+              "actor": "rex",
+              "action": "bounce"
+            }
+          ]
+        }
+      ],
       "next": "b4"
     },
     "b4": {
@@ -589,30 +1713,30 @@
       },
       "characters": [
         {
-          "id": "pipa",
-          "x": 0.24,
-          "y": 0.66,
-          "scale": 0.42
-        },
-        {
           "id": "fido",
           "x": 0.37,
           "y": 0.66,
-          "scale": 0.36
+          "scale": 0.34
+        },
+        {
+          "id": "pipa",
+          "x": 0.25,
+          "y": 0.66,
+          "scale": 0.4
         },
         {
           "id": "bubu",
-          "x": 0.11,
+          "x": 0.6,
           "y": 0.66,
-          "scale": 0.4
+          "scale": 0.38
         }
       ],
       "tappables": [
         {
           "id": "rex",
           "art": "art/rex.svg",
-          "x": 0.72,
-          "y": 0.45,
+          "x": 0.75,
+          "y": 0.47,
           "size": 400,
           "anim": "hop",
           "sfx": "sfx/rugido_suave.ogg",
@@ -631,8 +1755,8 @@
         {
           "id": "mariposa",
           "art": "art/mariposa.svg",
-          "x": 0.52,
-          "y": 0.5,
+          "x": 0.3,
+          "y": 0.3,
           "size": 130,
           "anim": "float",
           "sfx": "sfx/aleteo.ogg",
@@ -641,12 +1765,251 @@
         {
           "id": "huevo",
           "art": "art/huevo.svg",
-          "x": 0.38,
+          "x": 0.14,
           "y": 0.6,
           "size": 140,
           "anim": "grow",
           "sfx": "sfx/brillo.ogg",
           "word": "El huevo brilla"
+        }
+      ],
+      "cues": [
+        {
+          "on": "rex",
+          "at": 0.0,
+          "do": [
+            {
+              "actor": "rex",
+              "action": "wobble",
+              "delay": 0.3
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "rex"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "rex"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "rex"
+            },
+            {
+              "actor": "mariposa",
+              "action": "fly_to",
+              "x": 0.56,
+              "y": 0.36,
+              "time": 2.0,
+              "delay": 0.5
+            }
+          ]
+        },
+        {
+          "on": "yo",
+          "at": 0.29,
+          "do": [
+            {
+              "actor": "rex",
+              "action": "grow",
+              "scale": 0.95
+            }
+          ]
+        },
+        {
+          "on": "nido",
+          "at": 0.44,
+          "do": [
+            {
+              "actor": "montana",
+              "action": "glow"
+            },
+            {
+              "actor": "montana",
+              "action": "grow",
+              "scale": 1.12
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "montana"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "montana"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "montana"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa"
+            }
+          ]
+        },
+        {
+          "on": "mama",
+          "at": 0.47,
+          "do": [
+            {
+              "actor": "huevo",
+              "action": "glow"
+            },
+            {
+              "actor": "huevo",
+              "action": "bounce"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "huevo"
+            }
+          ]
+        },
+        {
+          "on": "fido",
+          "at": 0.56,
+          "do": [
+            {
+              "actor": "fido",
+              "action": "face",
+              "state": "contento"
+            },
+            {
+              "actor": "fido",
+              "action": "walk_to",
+              "x": 0.46,
+              "time": 0.6
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "rex"
+            }
+          ]
+        },
+        {
+          "on": "zas",
+          "at": 0.58,
+          "do": [
+            {
+              "actor": "fido",
+              "action": "wobble",
+              "time": 1.4,
+              "delay": 0.2
+            },
+            {
+              "actor": "rex",
+              "action": "bounce",
+              "delay": 0.4
+            }
+          ]
+        },
+        {
+          "on": "asustan",
+          "at": 0.72,
+          "do": [
+            {
+              "actor": "rex",
+              "action": "grow",
+              "scale": 0.88
+            },
+            {
+              "actor": "bubu",
+              "action": "walk_to",
+              "x": 0.655,
+              "time": 0.8
+            },
+            {
+              "actor": "bubu",
+              "action": "face",
+              "state": "contento",
+              "delay": 0.85
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "triste"
+            }
+          ]
+        },
+        {
+          "on": "piensa",
+          "at": 0.75,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "pensar"
+            }
+          ]
+        },
+        {
+          "on": "van",
+          "at": 0.77,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "rex"
+            }
+          ]
+        },
+        {
+          "on": "rex",
+          "at": 0.83,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "point_at",
+              "target": "rex"
+            },
+            {
+              "actor": "rex",
+              "action": "grow",
+              "scale": 1.0
+            }
+          ]
+        },
+        {
+          "on": "solos",
+          "at": 0.9,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "point_at",
+              "target": "montana"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "montana"
+            },
+            {
+              "actor": "mariposa",
+              "action": "fly_to",
+              "x": 0.38,
+              "y": 0.38,
+              "time": 1.2
+            }
+          ]
+        },
+        {
+          "on": "presentan",
+          "at": 1.0,
+          "do": [
+            {
+              "actor": "bubu",
+              "action": "nod"
+            }
+          ]
         }
       ],
       "decision": {
