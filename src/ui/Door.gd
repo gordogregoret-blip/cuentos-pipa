@@ -88,6 +88,7 @@ func press() -> void:
 func _layer(path: String) -> TextureRect:
 	var r := TextureRect.new()
 	r.texture = load(path)
+	r.material = CharacterRig.painted_material()
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE

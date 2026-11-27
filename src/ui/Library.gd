@@ -24,7 +24,7 @@ func build(idx: StoryIndex) -> void:
 		c.queue_free()
 	doors.clear()
 	var bg := TextureRect.new()
-	bg.texture = load("res://art/ui/plaza.svg")
+	bg.texture = Art.load_tex("res://art/ui/plaza.svg")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

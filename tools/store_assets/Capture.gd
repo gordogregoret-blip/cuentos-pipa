@@ -33,10 +33,23 @@ func _ready() -> void:
 
 func _run() -> void:
 	var node: Node = CaptureScenes.make(String(_args.get("scene", "story")), _args)
-	get_tree().root.add_child(node)
+	# --size WxH: se renderiza fuera de pantalla a ese tamaño exacto (sirve en
+	# Windows, donde la ventana no puede ser más grande que el monitor).
+	var target: Viewport = get_viewport()
+	if _args.has("size"):
+		var wh := String(_args["size"]).split("x")
+		var sv := SubViewport.new()
+		sv.size = Vector2i(int(wh[0]), int(wh[1]))
+		sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		sv.transparent_bg = false
+		get_tree().root.add_child(sv)
+		sv.add_child(node)
+		target = sv
+	else:
+		get_tree().root.add_child(node)
 	await get_tree().create_timer(float(_args.get("wait", "1.2"))).timeout
 	await RenderingServer.frame_post_draw
-	var img := get_viewport().get_texture().get_image()
+	var img := target.get_texture().get_image()
 	var out := String(_args.get("out", "build/capture.png"))
 	DirAccess.make_dir_recursive_absolute(out.get_base_dir())
 	img.save_png(out)

@@ -47,6 +47,8 @@ NEGATIVE = (
 )
 # Pista por tipo de pieza: qué es (ayuda a que la textura tenga sentido).
 HINTS = {
+    "plaza": "a cozy village square in a meadow, soft grassy hills, gentle sky, open space in the middle, calm and inviting",
+    "arbol": "a big magical storybook tree with a round lush leafy crown and a sturdy trunk",
     "huevo": "a single big smooth glowing egg with a plain empty shell, soft warm glow, nothing inside",
     "bg_granja_noche": "a peaceful farm landscape at night, deep blue night sky with soft stars, gentle moonlight, calm and cozy",
     "pipa": "a small round yellow baby bird character",
@@ -63,7 +65,7 @@ NO_FACE = "face, eyes, mouth, beak, nose, character"
 
 def settings_for(name: str) -> tuple[float, float, str]:
     """(denoise, fuerza del contorno, negativo extra) según el tipo de pieza."""
-    if name.startswith("bg_"):
+    if name.startswith("bg_") or name == "plaza":
         return 0.85, 0.45, NO_FACE
     if name in CREATURES:
         return 0.55, 0.75, "extra eyes, duplicate face"
@@ -168,15 +170,26 @@ def to_canvas(src: Image.Image, target: int = 1024) -> tuple[Image.Image, tuple[
     return canvas, (ox, oy, ox + nw, oy + nh)
 
 
+EDGE = 0.03
+
+
+def trim_paper_edge(img: Image.Image, edge: float = EDGE) -> Image.Image:
+    """SDXL suele dejar un borde de "papel" blanco en los fondos acuarelados:
+    se recorta un margen y se vuelve al tamaño original."""
+    w, h = img.size
+    dx, dy = round(w * edge), round(h * edge)
+    return img.crop((dx, dy, w - dx, h - dy)).resize((w, h), Image.LANCZOS)
+
+
 def paint(svg: Path, seed: int, denoise: float, strength: float, negative: str = NEGATIVE) -> Path:
     src = rasterize(svg)
-    is_bg = svg.stem.startswith("bg_")
+    is_bg = svg.stem.startswith("bg_") or svg.stem == "plaza"
     canvas, box = to_canvas(src, 1344 if is_bg else 1024)
     name = upload(canvas, f"{svg.stem}.png")
     prompt = f"{hint_for(svg.stem)}, {STYLE}"
     out = run(workflow(name, prompt, seed, denoise, strength, negative)).crop(box).resize(src.size, Image.LANCZOS)
     if is_bg:
-        result = out.convert("RGBA")
+        result = trim_paper_edge(out).convert("RGBA")
     else:
         # Misma silueta que el vector (borde apenas suavizado para que no quede dentado).
         alpha = src.getchannel("A").filter(ImageFilter.GaussianBlur(0.6))

@@ -18,7 +18,7 @@ func _init() -> void:
 	size = custom_minimum_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var t := TextureRect.new()
-	t.texture = load("res://art/ui/arbol.svg")
+	t.texture = Art.load_tex("res://art/ui/arbol.svg")
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.set_anchors_preset(Control.PRESET_FULL_RECT)
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
