@@ -59,10 +59,6 @@ static func _pos(actor: Node) -> Vector2:
 	return (actor as Node2D).position
 
 
-static func _prop_owner(actor: Node) -> CanvasItem:
-	return actor as CanvasItem
-
-
 static func _center_global(actor: Node) -> Vector2:
 	if actor is Control:
 		var c := actor as Control
