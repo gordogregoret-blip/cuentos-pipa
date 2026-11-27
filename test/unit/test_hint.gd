@@ -87,3 +87,25 @@ func test_pendant_follows_page() -> void:
 	var p := _player()
 	await _finish_narration(p)
 	assert_eq(p.pendant_color, "amarillo")
+
+
+func test_hint_skips_invisible_tappables() -> void:
+	var p := _player()
+	await _finish_narration(p)
+	p.page_view.tappables[0].visible = false  # escondido hasta su cue appear
+	p.tick_hint(6.0)
+	assert_false(p.page_view.tappables[0].hint_visible(), "Lumi no se posa en lo que no se ve")
+	assert_true(p.page_view.tappables[1].hint_visible())
+
+
+func test_no_hint_when_every_tappable_is_hidden() -> void:
+	var p := _player()
+	await _finish_narration(p)
+	for t in p.page_view.tappables:
+		t.tap()
+	p.page_view.tappables[0].visible = false
+	p.page_view.tappables[1].visible = false
+	p.page_view.tappables[2].visible = false
+	p.tick_hint(6.0)
+	var shown := p.page_view.tappables.filter(func(t: Tappable) -> bool: return t.hint_visible())
+	assert_eq(shown.size(), 0)

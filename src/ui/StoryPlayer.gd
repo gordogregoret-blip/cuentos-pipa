@@ -323,13 +323,15 @@ func tick_hint(dt: float) -> void:
 	if not _narration_done or _transitioning or _held or Audio.paused or page_view == null:
 		return
 	if hint.tick(dt):
+		# Solo lo que se ve: un tocable escondido hasta su cue no recibe a Lumi.
+		var shown := page_view.tappables.filter(func(t: Tappable) -> bool: return t.visible)
 		var pick: Tappable = null
-		for t in page_view.tappables:
+		for t: Tappable in shown:
 			if t.times_tapped == 0 and not t.locked:
 				pick = t
 				break
-		if pick == null and not page_view.tappables.is_empty():
-			pick = page_view.tappables[0]
+		if pick == null and not shown.is_empty():
+			pick = shown[0]
 		if pick:
 			pick.show_hint(true)
 
