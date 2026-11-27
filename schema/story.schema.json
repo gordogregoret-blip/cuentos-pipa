@@ -60,11 +60,14 @@
       "additionalProperties": false,
       "properties": {
         "actor": {"type": "string", "minLength": 1},
-        "action": {"enum": ["walk_to", "jump", "look_at", "face", "roll_to", "appear", "disappear"]},
+        "action": {"enum": ["walk_to", "jump", "look_at", "face", "roll_to", "appear", "disappear",
+          "turn", "point_at", "hug", "fly_to", "scared", "celebrate", "nod", "shake_head", "wave",
+          "move_to", "bounce", "grow", "shrink", "glow", "wobble", "hatch", "open"]},
         "delay": {"type": "number", "minimum": 0},
         "x": {"type": "number"},
         "y": {"type": "number"},
         "time": {"type": "number", "exclusiveMinimum": 0},
+        "scale": {"type": "number", "exclusiveMinimum": 0},
         "target": {"type": "string", "minLength": 1},
         "state": {"enum": ["idle", "hablar", "contento", "triste", "saludar", "comer", "esperar", "caminar", "sorpresa", "pensar", "bailar"]}
       }

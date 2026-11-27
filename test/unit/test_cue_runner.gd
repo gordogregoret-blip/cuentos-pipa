@@ -333,3 +333,33 @@ func test_repeat_resets_gaze() -> void:
 	assert_ne(eye.position, fido._eye_home["ojo_izq"], "miró al sol")
 	p.repeat()
 	assert_eq(eye.position, fido._eye_home["ojo_izq"], "al repetir mira de frente")
+
+
+func test_open_then_repeat_closes_again() -> void:
+	await _open_with([{"at": 0.5, "do": [{"actor": "flor", "action": "open", "time": 0.3}]}])
+	var flor := _tap("flor")
+	var scale0 := flor.scale
+	var pivot0 := flor.pivot_offset
+	_read_rest()
+	assert_almost_eq(flor.scale.x, 0.25 * scale0.x, 0.001, "se abrió")
+	p.repeat()
+	assert_eq(flor.scale, scale0, "al repetir se cierra")
+	assert_eq(flor.pivot_offset, pivot0)
+	_read_rest()
+	assert_almost_eq(flor.scale.x, 0.25 * scale0.x, 0.001, "y se vuelve a abrir")
+
+
+func test_repeat_removes_glow_and_resets_rest() -> void:
+	await _open_with([{"at": 0.5, "do": [
+		{"actor": "sol", "action": "glow"},
+		{"actor": "sol", "action": "grow", "time": 0.3},
+	]}])
+	var sol := _tap("sol")
+	var scale0 := sol.scale
+	_read_rest()
+	assert_not_null(sol.get_node_or_null("Glow"))
+	p.repeat()
+	assert_null(sol.get_node_or_null("Glow"), "al repetir se apaga el aura")
+	assert_eq(sol.scale, scale0)
+	_read_rest()
+	assert_almost_eq(sol.scale, scale0 * 1.25, Vector2(0.001, 0.001), "crece desde el tamaño original, no del agrandado")

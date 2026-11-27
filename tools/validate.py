@@ -83,6 +83,22 @@ def edges(page: dict) -> list[tuple[str, str]]:
     return out
 
 
+MOVE_ACTIONS = {"walk_to", "roll_to", "move_to", "fly_to"}
+TARGET_ACTIONS = {"look_at", "point_at", "hug"}
+
+
+def _missing_params(where: str, act: dict) -> list[str]:
+    """Parámetros sin los que la acción no hace nada."""
+    action = act.get("action")
+    if action in MOVE_ACTIONS and "x" not in act and "y" not in act:
+        return [f"{where} {action} necesita x o y"]
+    if action == "face" and "state" not in act:
+        return [f"{where} face necesita state"]
+    if action in TARGET_ACTIONS and "target" not in act:
+        return [f"{where} {action} necesita target"]
+    return []
+
+
 def _cue_errors(pid: str, page: dict) -> list[str]:
     """Los actores de un cue tienen que ser personajes o tocables de la página, y todo
     tocable escondido (`hidden`) tiene que tener un cue que lo haga aparecer."""
@@ -93,6 +109,7 @@ def _cue_errors(pid: str, page: dict) -> list[str]:
             for key in ("actor", "target"):
                 if key in act and act[key] not in actors:
                     errs.append(f"{pid}: cues[{i}].do[{j}] {key} '{act[key]}' no es personaje ni tocable de la página")
+            errs += _missing_params(f"{pid}: cues[{i}].do[{j}]", act)
     shown = {act["actor"] for cue in page.get("cues", []) for act in cue["do"] if act.get("action") == "appear"}
     for t in page["tappables"]:
         if t.get("hidden") and t["id"] not in shown:

@@ -208,3 +208,54 @@ def test_hidden_tappable_with_appear_cue_passes(story_dir):
 def test_hidden_tappable_without_appear_is_an_error(story_dir):
     errs = errors_with(story_dir, _hide("sol", []))
     assert any("sol" in e and "appear" in e for e in errs)
+
+
+# ------------------------------------------------- vocabulario de acciones
+
+REQUIRED_PARAM_CASES = [
+    ({"action": "walk_to"}, "x o y"),
+    ({"action": "roll_to"}, "x o y"),
+    ({"action": "move_to"}, "x o y"),
+    ({"action": "fly_to"}, "x o y"),
+    ({"action": "face"}, "state"),
+    ({"action": "look_at"}, "target"),
+    ({"action": "point_at"}, "target"),
+    ({"action": "hug"}, "target"),
+]
+
+
+@pytest.mark.parametrize("act,needs", REQUIRED_PARAM_CASES, ids=[c[0]["action"] for c in REQUIRED_PARAM_CASES])
+def test_cue_missing_required_param_is_error(story_dir, act, needs):
+    cues = [{"at": 0.5, "do": [{"actor": "pipa", **act}]}]
+    errs = errors_with(story_dir, _set_cues(cues))
+    assert any(act["action"] in e and needs in e for e in errs), errs
+
+
+def test_new_actions_with_their_params_pass(story_dir):
+    cues = [{"at": 0.3, "do": [
+        {"actor": "pipa", "action": "turn"},
+        {"actor": "pipa", "action": "point_at", "target": "sol"},
+        {"actor": "pipa", "action": "hug", "target": "sol"},
+        {"actor": "pipa", "action": "fly_to", "x": 0.6, "y": 0.3},
+        {"actor": "pipa", "action": "scared"},
+        {"actor": "pipa", "action": "celebrate", "time": 1.5},
+        {"actor": "pipa", "action": "nod"},
+        {"actor": "pipa", "action": "shake_head"},
+        {"actor": "pipa", "action": "wave"},
+        {"actor": "sol", "action": "move_to", "y": 0.4},
+        {"actor": "sol", "action": "bounce"},
+        {"actor": "sol", "action": "grow", "scale": 1.4},
+        {"actor": "sol", "action": "shrink"},
+        {"actor": "sol", "action": "glow"},
+        {"actor": "sol", "action": "wobble"},
+        {"actor": "sol", "action": "hatch"},
+        {"actor": "sol", "action": "open"},
+    ]}]
+    assert errors_with(story_dir, _set_cues(cues)) == []
+
+
+@pytest.mark.parametrize("bad", [0, -1])
+def test_scale_must_be_positive(story_dir, bad):
+    cues = [{"at": 0.5, "do": [{"actor": "sol", "action": "grow", "scale": bad}]}]
+    errs = errors_with(story_dir, _set_cues(cues))
+    assert any(e.startswith("esquema:") for e in errs)

@@ -192,6 +192,8 @@ func _snapshot() -> void:
 		if rig:
 			s["state"] = rig.state
 		_initial[id] = s
+		# El reposo del que parten las acciones (ver Actions: rest_scale, base_scale…).
+		Actions.set_rest(n, s["scale"])
 
 
 func _restore() -> void:
@@ -208,8 +210,11 @@ func _restore() -> void:
 		n.visible = s["visible"]
 		if s.has("pivot_offset"):
 			(n as Control).pivot_offset = s["pivot_offset"]
+		# Sin aura, sin saltos a medio camino y con el reposo de la foto.
+		Actions.reset(n, s["scale"])
 		var rig := _rig_of(n)
-		if rig and s.has("state") and rig.state != s["state"]:
+		if rig and s.has("state"):
+			# Siempre: además de la cara, deja brazos, cuerpo y cabeza en reposo.
 			rig.set_state(s["state"])
 		if rig:
 			rig.look_ahead()  # que no se quede mirando donde estaba el huevo

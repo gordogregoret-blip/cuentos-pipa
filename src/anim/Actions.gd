@@ -1,6 +1,7 @@
 class_name Actions
 extends RefCounted
 ## Acciones base de los cues: caminar, saltar, mirar, cara, rodar, aparecer.
+## Es la entrada única (`run`): el resto del vocabulario vive en ActionsExtra.
 ## Cada una devuelve un Tween creado con `owner` (muere con la página).
 ## En modo calma saltan al estado final con un fundido corto, sin saltos ni giros.
 
@@ -28,7 +29,97 @@ static func run(owner: Node, actor: Node, act: Dictionary, page_size: Vector2, a
 			return _appear(owner, actor, act)
 		"disappear":
 			return _disappear(owner, actor, act)
-	return _nothing(owner)
+	return ActionsExtra.run(owner, actor, act, page_size, actors)
+
+
+## Fija el reposo del que parten las acciones: la escala (la de la foto, que
+## puede no ser la actual si la entrada de la página sigue en curso) y la rotación.
+static func set_rest(actor: Node, rest_scale: Vector2) -> void:
+	actor.set_meta(REST_SCALE, rest_scale)
+	actor.set_meta(BASE_SCALE, rest_scale)
+	actor.set_meta(REST_ROTATION, actor.get("rotation"))
+
+
+## Deshace lo que las acciones dejan fuera de la foto del CueRunner (aura, saltos
+## a medio camino en el dibujo de adentro, la cabeza asintiendo) y vuelve a fijar
+## el reposo. Lo llama CueRunner al repetir, después de restaurar al actor.
+static func reset(actor: Node, rest_scale: Vector2) -> void:
+	set_rest(actor, rest_scale)
+	var glow := actor.get_node_or_null(ActionsExtra.GLOW_NAME)
+	if glow:
+		actor.remove_child(glow)
+		glow.free()  # ya fuera del árbol y nada la usa (su respiración muere con ella)
+	var lift: Array = _lift_of(actor)
+	if lift[0] != actor:
+		(lift[0] as CanvasItem).set("position", Vector2.ZERO)
+	ActionsExtra.reset_head(_rig_of(actor))
+
+
+# --- Reposo -----------------------------------------------------------------
+# Una acción nunca toma como reposo el valor de ese momento (otra acción puede
+# estar a mitad de camino): lo lee de la meta del actor, que fija CueRunner en
+# la foto (o la primera acción que lo toca) y actualizan las acciones que
+# cambian el reposo (turn, grow, shrink, open, roll_to).
+
+const REST_SCALE := &"rest_scale"
+const BASE_SCALE := &"base_scale"
+const REST_ROTATION := &"rest_rotation"
+
+
+static func _rest_scale(actor: Node) -> Vector2:
+	if not actor.has_meta(REST_SCALE):
+		actor.set_meta(REST_SCALE, actor.get("scale"))
+	return actor.get_meta(REST_SCALE)
+
+
+static func _set_rest_scale(actor: Node, s: Vector2) -> void:
+	if not actor.has_meta(BASE_SCALE):
+		actor.set_meta(BASE_SCALE, _rest_scale(actor))
+	actor.set_meta(REST_SCALE, s)
+
+
+## El tamaño original (antes de crecer o achicarse), para que `grow` y `shrink`
+## sean relativos a él y no se acumulen.
+static func _base_scale(actor: Node) -> Vector2:
+	if not actor.has_meta(BASE_SCALE):
+		actor.set_meta(BASE_SCALE, _rest_scale(actor))
+	return actor.get_meta(BASE_SCALE)
+
+
+static func _rest_rotation(actor: Node) -> float:
+	if not actor.has_meta(REST_ROTATION):
+		actor.set_meta(REST_ROTATION, actor.get("rotation"))
+	return actor.get_meta(REST_ROTATION)
+
+
+## Lo que se mueve en un salto, rebote o temblor: el dibujo de adentro (el
+## cuerpo de un rig, el dibujo de un tocable), así el actor puede seguir
+## caminando debajo sin que una acción pise a la otra. Devuelve
+## [nodo, unidades locales por píxel de pantalla]; sin dibujo de adentro, el actor.
+static func _lift_of(actor: Node) -> Array:
+	var inner: CanvasItem = null
+	if actor is CharacterRig:
+		inner = actor.get_node_or_null("Rig") as CanvasItem
+	elif actor is Tappable:
+		inner = (actor as Tappable)._art
+	if inner == null:
+		return [actor, 1.0]
+	var s := _rest_scale(actor)
+	return [inner, 1.0 / maxf(absf(s.y), 0.01)]
+
+
+## Saltitos verticales en el lugar (alturas en px de pantalla), cada uno de
+## `hop_secs`. Mueve el dibujo de adentro y termina exacto donde empezó.
+static func _hops(owner: Node, actor: Node, heights: Array, hop_secs: float) -> Tween:
+	var lift: Array = _lift_of(actor)
+	var node: Node = lift[0]
+	var unit: float = lift[1]
+	var y0: float = _pos(actor).y if node == actor else 0.0
+	var t := owner.create_tween()
+	for h: float in heights:
+		t.tween_property(node, "position:y", y0 - h * unit, hop_secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		t.tween_property(node, "position:y", y0, hop_secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	return t
 
 
 static func _nothing(owner: Node) -> Tween:
@@ -100,15 +191,18 @@ static func _jump(owner: Node, actor: Node, act: Dictionary) -> Tween:
 		return t
 	var secs: float = _secs(act, 0.6)
 	_center_pivot(actor)
-	var y0 := _pos(actor).y
-	var s0: Vector2 = (actor as CanvasItem).get("scale")
+	# Sube el dibujo de adentro: si el actor está caminando, sigue caminando debajo.
+	var lift: Array = _lift_of(actor)
+	var node: Node = lift[0]
+	var y0: float = _pos(actor).y if node == actor else 0.0
+	var s0 := _rest_scale(actor)
 	var up := secs * 0.45
 	var down := secs * 0.45
 	var land := secs * 0.1
 	# Se estira un poco al subir y se aplasta un poco al caer.
-	t.tween_property(actor, "position:y", y0 - JUMP_PX, up).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_property(node, "position:y", y0 - JUMP_PX * float(lift[1]), up).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(actor, "scale", s0 * Vector2(0.94, 1.08), up).set_trans(Tween.TRANS_SINE)
-	t.tween_property(actor, "position:y", y0, down).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_property(node, "position:y", y0, down).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	t.parallel().tween_property(actor, "scale", s0 * Vector2(1.0, 1.0), down).set_trans(Tween.TRANS_SINE)
 	t.tween_property(actor, "scale", s0 * Vector2(1.06, 0.94), land * 0.5).set_trans(Tween.TRANS_SINE)
 	t.tween_property(actor, "scale", s0, land * 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -140,11 +234,13 @@ static func _roll_to(owner: Node, actor: Node, act: Dictionary, page_size: Vecto
 	# Vueltas enteras, para que quede derecho al llegar.
 	var turns := maxf(1.0, roundf(ROLL_TURNS * from.distance_to(dest) / (0.3 * page_size.x)))
 	var dir := 1.0 if dest.x >= from.x else -1.0
-	var r0: float = (actor as CanvasItem).get("rotation")
+	var r0 := _rest_rotation(actor)
+	var r1 := r0 + dir * turns * TAU
+	actor.set_meta(REST_ROTATION, r1)
 	var t := owner.create_tween()
 	t.set_parallel(true)
 	t.tween_property(actor, "position", dest, secs).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	t.tween_property(actor, "rotation", r0 + dir * turns * TAU, secs).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_property(actor, "rotation", r1, secs).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	return t
 
 
@@ -158,7 +254,7 @@ static func _appear(owner: Node, actor: Node, act: Dictionary) -> Tween:
 		t.tween_property(item, "modulate:a", 1.0, FADE)
 		return t
 	_center_pivot(actor)
-	var s0: Vector2 = item.get("scale")
+	var s0 := _rest_scale(actor)
 	item.set("scale", s0 * 0.8)
 	t.set_parallel(true)
 	t.tween_property(item, "modulate:a", 1.0, secs).set_trans(Tween.TRANS_SINE)
