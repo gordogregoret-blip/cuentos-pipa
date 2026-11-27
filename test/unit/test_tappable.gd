@@ -64,3 +64,25 @@ func test_hint_glow() -> void:
 func test_word_vo_path() -> void:
 	var t := _tap(0)
 	assert_eq(t.word_vo, MINI + "/vo/p1_tap_sol.ogg")
+
+
+## La animación del toque mueve el dibujo de adentro, nunca al tocable: así
+## no se pelea con el guion (que mueve, gira y escala al tocable).
+func test_tap_anim_never_touches_the_tappable_itself() -> void:
+	for kind in ["bounce", "wiggle", "hop", "spin", "grow", "float"]:
+		var t := _tap(2)
+		t.position = Vector2(300, 200)
+		t.def = t.def.duplicate()
+		t.def["anim"] = kind
+		assert_true(t.tap())
+		var moved := false
+		for i in 30:
+			await wait_process_frames(1)
+			assert_eq(t.position, Vector2(300, 200), kind + ": no mueve al tocable")
+			assert_eq(t.rotation, 0.0, kind + ": no lo gira")
+			assert_eq(t.scale, Vector2.ONE, kind + ": no lo escala")
+			var art: Control = t._art
+			if art.position != Vector2.ZERO or art.rotation != 0.0 or art.scale != Vector2.ONE:
+				moved = true
+		assert_true(moved, kind + ": se anima el dibujo")
+		assert_eq(t._art.pivot_offset, t._art.size / 2.0, kind + ": desde su centro")

@@ -117,28 +117,32 @@ func _play_anim(kind: String) -> void:
 		return
 	if _anim and _anim.is_valid():
 		_anim.kill()
-	scale = Vector2.ONE
-	rotation = 0.0
+	# Se anima el dibujo de adentro, nunca el tocable: el guion mueve, gira y
+	# escala al tocable, y así un toque no le pisa la posición ni la foto inicial.
+	var art := _art
+	art.pivot_offset = art.size / 2.0
+	art.position = Vector2.ZERO
+	art.scale = Vector2.ONE
+	art.rotation = 0.0
 	var k := 0.5 if Motion.reduced else 1.0
-	var base_y := position.y
 	_anim = create_tween()
 	match kind:
 		"wiggle":
 			for a in [0.14, -0.14, 0.08, 0.0]:
-				_anim.tween_property(self, "rotation", a * k, 0.09).set_trans(Tween.TRANS_SINE)
+				_anim.tween_property(art, "rotation", a * k, 0.09).set_trans(Tween.TRANS_SINE)
 		"hop":
-			_anim.tween_property(self, "position:y", base_y - 50.0 * k, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			_anim.tween_property(self, "position:y", base_y, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			_anim.tween_property(art, "position:y", -50.0 * k, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			_anim.tween_property(art, "position:y", 0.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		"spin":
-			_anim.tween_property(self, "rotation", TAU, 0.6 if k == 1.0 else 0.0).set_trans(Tween.TRANS_SINE)
-			_anim.tween_callback(func() -> void: rotation = 0.0)
+			_anim.tween_property(art, "rotation", TAU, 0.6 if k == 1.0 else 0.0).set_trans(Tween.TRANS_SINE)
+			_anim.tween_callback(func() -> void: art.rotation = 0.0)
 		"grow":
-			_anim.tween_property(self, "scale", Vector2.ONE * (1.0 + 0.18 * k), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-			_anim.tween_property(self, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_SINE)
+			_anim.tween_property(art, "scale", Vector2.ONE * (1.0 + 0.18 * k), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_anim.tween_property(art, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_SINE)
 		"float":
-			_anim.tween_property(self, "position:y", base_y - 40.0 * k, 0.4).set_trans(Tween.TRANS_SINE)
-			_anim.tween_property(self, "position:y", base_y, 0.4).set_trans(Tween.TRANS_SINE)
+			_anim.tween_property(art, "position:y", -40.0 * k, 0.4).set_trans(Tween.TRANS_SINE)
+			_anim.tween_property(art, "position:y", 0.0, 0.4).set_trans(Tween.TRANS_SINE)
 		_:
-			_anim.tween_property(self, "scale", Vector2(1.0 + 0.08 * k, 1.0 - 0.08 * k), 0.1)
-			_anim.tween_property(self, "scale", Vector2(1.0 - 0.05 * k, 1.0 + 0.1 * k), 0.12)
-			_anim.tween_property(self, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_anim.tween_property(art, "scale", Vector2(1.0 + 0.08 * k, 1.0 - 0.08 * k), 0.1)
+			_anim.tween_property(art, "scale", Vector2(1.0 - 0.05 * k, 1.0 + 0.1 * k), 0.12)
+			_anim.tween_property(art, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
