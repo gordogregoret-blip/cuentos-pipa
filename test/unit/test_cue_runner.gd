@@ -188,3 +188,22 @@ func test_page_without_cues_is_unchanged() -> void:
 	_read_rest()
 	assert_eq(p.page_view.cues.fired_count(), 0)
 	assert_true(p.decision_cards.visible, "el flujo sigue igual")
+
+
+func test_hidden_tappable_starts_invisible_untappable_and_appears() -> void:
+	p.open(MINI, {"page": "p1", "history": [], "flags": []})
+	for t: Dictionary in p.data.page("p1")["tappables"]:
+		if t["id"] == "sol":
+			t["hidden"] = true
+	p.data.page("p1")["cues"] = [{"on": "mira", "at": 0.9, "do": [{"actor": "sol", "action": "appear"}]}]
+	p._show_page(&"none")
+	await wait_until(func() -> bool: return not p.is_transitioning() and p.narrator.is_running(), 3.0)
+	var sol := _tap("sol")
+	assert_false(sol.visible, "arranca escondido")
+	assert_false(sol.tap(), "escondido no se puede tocar")
+	assert_eq(sol.times_tapped, 0)
+	_read_rest()
+	assert_true(sol.visible, "aparece con su cue")
+	assert_true(sol.tap(), "y ya se puede tocar")
+	p.repeat()
+	assert_false(_tap("sol").visible, "al repetir vuelve a esconderse")

@@ -83,7 +83,13 @@ static func _walk_to(owner: Node, actor: Node, act: Dictionary, page_size: Vecto
 		if act.has("y"):
 			t.parallel().tween_property(rig, "position:y", dest.y, Motion.duration(secs)).set_trans(Tween.TRANS_SINE)
 		return t
-	return _move(owner, actor, dest, secs)
+	var moving := _move(owner, actor, dest, secs)
+	# Un tocable con forma de personaje (Fido) da pasos mientras va, como un rig.
+	var rig := _rig_of(actor)
+	if rig != null:
+		rig.set_state(&"caminar")
+		moving.tween_callback(rig.set_state.bind(&"idle"))
+	return moving
 
 
 static func _move(owner: Node, actor: Node, dest: Vector2, secs: float) -> Tween:

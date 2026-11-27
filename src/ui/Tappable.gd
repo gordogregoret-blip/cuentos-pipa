@@ -31,6 +31,8 @@ func setup(d: Dictionary, data: StoryData, page_id: String) -> void:
 	size = custom_minimum_size
 	pivot_offset = size / 2.0
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	# Escondido hasta que un cue `appear` lo muestra (oculto no recibe toques).
+	visible = not bool(d.get("hidden", false))
 	var art: String = d["art"]
 	if art.begins_with("cast:"):
 		var holder := Control.new()
@@ -79,7 +81,7 @@ func _gui_input(event: InputEvent) -> void:
 
 ## true si reaccionó.
 func tap() -> bool:
-	if locked:
+	if locked or not visible:
 		return false
 	times_tapped += 1
 	show_hint(false)

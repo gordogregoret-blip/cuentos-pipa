@@ -55,6 +55,18 @@ func test_walk_to_tappable_keeps_center_anchor() -> void:
 	assert_almost_eq(t.position, Vector2(450, 200), Vector2(0.5, 0.5))
 
 
+
+func test_walk_to_tappable_with_rig_walks_then_rests() -> void:
+	var t := Tappable.new()
+	t.size = Vector2(100, 100)
+	var rig := _rig("fido")
+	t.rig = rig
+	host.add_child(t)
+	Actions.run(host, t, {"action": "walk_to", "x": 0.5, "time": 0.3}, PAGE, {})
+	assert_eq(rig.state, &"caminar", "da pasos mientras se mueve")
+	await wait_seconds(0.5)
+	assert_eq(rig.state, &"idle", "y al llegar se queda quieto")
+
 func test_jump_returns_to_ground() -> void:
 	var s := _sprite()
 	var tw := Actions.run(host, s, {"action": "jump", "time": 0.2}, PAGE, {})

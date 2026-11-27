@@ -189,3 +189,22 @@ def test_cue_with_unknown_state_fails_schema(story_dir):
     cues = [{"at": 0.5, "do": [{"actor": "pipa", "action": "face", "state": "volando"}]}]
     errs = errors_with(story_dir, _set_cues(cues))
     assert any(e.startswith("esquema:") for e in errs)
+
+
+def _hide(tap_id, cues):
+    def mutate(s):
+        for t in s["pages"]["p1"]["tappables"]:
+            if t["id"] == tap_id:
+                t["hidden"] = True
+        s["pages"]["p1"]["cues"] = cues
+    return mutate
+
+
+def test_hidden_tappable_with_appear_cue_passes(story_dir):
+    cues = [{"at": 0.5, "do": [{"actor": "sol", "action": "appear"}]}]
+    assert errors_with(story_dir, _hide("sol", cues)) == []
+
+
+def test_hidden_tappable_without_appear_is_an_error(story_dir):
+    errs = errors_with(story_dir, _hide("sol", []))
+    assert any("sol" in e and "appear" in e for e in errs)

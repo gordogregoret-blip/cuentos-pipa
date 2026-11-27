@@ -84,7 +84,8 @@ def edges(page: dict) -> list[tuple[str, str]]:
 
 
 def _cue_errors(pid: str, page: dict) -> list[str]:
-    """Los actores de un cue tienen que ser personajes o tocables de la página."""
+    """Los actores de un cue tienen que ser personajes o tocables de la página, y todo
+    tocable escondido (`hidden`) tiene que tener un cue que lo haga aparecer."""
     actors = {c["id"] for c in page.get("characters", [])} | {t["id"] for t in page["tappables"]}
     errs: list[str] = []
     for i, cue in enumerate(page.get("cues", [])):
@@ -92,6 +93,10 @@ def _cue_errors(pid: str, page: dict) -> list[str]:
             for key in ("actor", "target"):
                 if key in act and act[key] not in actors:
                     errs.append(f"{pid}: cues[{i}].do[{j}] {key} '{act[key]}' no es personaje ni tocable de la página")
+    shown = {act["actor"] for cue in page.get("cues", []) for act in cue["do"] if act.get("action") == "appear"}
+    for t in page["tappables"]:
+        if t.get("hidden") and t["id"] not in shown:
+            errs.append(f"{pid}: el tocable '{t['id']}' arranca escondido y ningún cue lo hace aparecer (appear)")
     return errs
 
 

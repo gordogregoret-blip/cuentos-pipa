@@ -57,6 +57,7 @@ Cada página tiene **exactamente una** salida: `next`, `decision` o `closing`.
 | `sfx` | Efecto .ogg. |
 | `word` | Lo que dice la voz al tocarlo ("¡Guau! Fido"). |
 | `flag` | Marca que activa (`huella_1`…), opcional. |
+| `hidden` | `true`: arranca escondido (no se ve ni se puede tocar) hasta que un cue `appear` lo muestra. Opcional. |
 
 ## Archivos de voz (por convención, no se listan)
 

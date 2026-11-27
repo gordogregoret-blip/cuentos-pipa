@@ -118,7 +118,8 @@
               "anim": {"enum": ["bounce", "wiggle", "hop", "spin", "grow", "float"]},
               "sfx": {"type": "string"},
               "word": {"type": "string", "minLength": 1},
-              "flag": {"$ref": "#/$defs/flag"}
+              "flag": {"$ref": "#/$defs/flag"},
+              "hidden": {"type": "boolean"}
             }
           }
         },
