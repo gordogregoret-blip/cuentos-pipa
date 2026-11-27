@@ -82,7 +82,8 @@ func _card(data: StoryData, opt: Dictionary) -> Button:
 	img.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var path := data.asset(opt["image"])
-	img.texture = load(path) if ResourceLoader.exists(path) else null
+	img.texture = Art.load_tex(path)
+	img.material = CharacterRig.painted_material()
 	var label := Label.new()
 	label.text = opt["text"]
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -92,3 +93,8 @@ func _card(data: StoryData, opt: Dictionary) -> Button:
 	box.add_child(label)
 	b.add_child(box)
 	return b
+
+
+## Imagen de la tarjeta: la versión pintada si existe (ver Art).
+static func image_path(p: String) -> String:
+	return Art.path(p)

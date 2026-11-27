@@ -51,6 +51,7 @@ func setup(d: Dictionary, data: StoryData, page_id: String) -> void:
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var path := data.asset(art)
 		tr.texture = Art.load_tex(path)
+		tr.material = CharacterRig.painted_material()
 		_art = tr
 	add_child(_art)
 	_hint = TextureRect.new()

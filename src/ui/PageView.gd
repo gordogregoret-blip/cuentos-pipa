@@ -61,6 +61,7 @@ func _add_character(ch: Dictionary) -> void:
 	else:
 		var s := Sprite2D.new()
 		s.texture = _tex(id)
+		s.material = CharacterRig.painted_material()
 		s.offset = Vector2(0, -s.texture.get_height() / 2.0) if s.texture else Vector2.ZERO
 		node = s
 	node.name = id.get_file().get_basename()

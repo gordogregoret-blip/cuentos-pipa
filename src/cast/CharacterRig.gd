@@ -231,7 +231,7 @@ const PAINTED := preload("res://art/shaders/painted.gdshader")
 static var _painted: ShaderMaterial
 
 
-static func _painted_material() -> ShaderMaterial:
+static func painted_material() -> ShaderMaterial:
 	if _painted == null:
 		_painted = ShaderMaterial.new()
 		_painted.shader = PAINTED
@@ -248,7 +248,7 @@ func _build_part(part: Dictionary) -> void:
 		sprite.texture = Art.load_tex(tex_path)
 		sprite.centered = false
 		sprite.offset = CharacterDefs.offset_for(tex_path)
-		sprite.material = _painted_material()
+		sprite.material = painted_material()
 		node = sprite
 	node.name = part["name"]
 	node.position = part.get("pos", Vector2.ZERO)
