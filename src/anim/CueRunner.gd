@@ -24,6 +24,10 @@ var _busy: Dictionary = {}
 ## Estado de cada actor antes de la primera actuación: id -> Dictionary
 var _initial: Dictionary = {}
 var _initial_page_size := Vector2.ZERO
+var _scripting := false
+
+## Sale cada vez que se dispara un cue (índice en `cues`).
+signal cue_fired(index: int)
 
 
 func setup(page_view: PageView, page_cues: Array) -> void:
@@ -45,22 +49,36 @@ func start(words: PackedStringArray) -> void:
 	_fired.resize(cues.size())
 	_fired.fill(false)
 	_fired_count = 0
+	_scripting = not cues.is_empty()
+
+
+## true entre start() y finish() en una página con guion: mientras tanto
+## PageLife no mete gestos ni cambia miradas (pisarían la puesta).
+func is_scripting() -> bool:
+	return _scripting
 
 
 ## Llamada en cada palabra (y en cada cuadro) del relato.
+## El orden del guion manda: si toca un cue, antes salen los anteriores que
+## falten (un cue que cayó a `at` puede llegar tarde respecto del siguiente).
 func on_word(index: int, clock: float, duration: float) -> void:
 	var fraction: float = clock / duration if duration > 0.0 else 0.0
+	var upto := -1
 	for i in _anchors.size():
 		if _fired[i]:
 			continue
 		var a: Dictionary = _anchors[i]
 		var due: bool = index >= int(a["word"]) if a.has("word") else fraction >= float(a["at"])
 		if due:
+			upto = i
+	for i in upto + 1:
+		if not _fired[i]:
 			_fire(i)
 
 
 ## El relato terminó: dispara lo que falte y deja a todos en su estado final ya.
 func finish() -> void:
+	_scripting = false
 	for i in _fired.size():
 		if not _fired[i]:
 			_fire(i)
@@ -88,6 +106,7 @@ func fired_count() -> int:
 func _fire(i: int) -> void:
 	_fired[i] = true
 	_fired_count += 1
+	cue_fired.emit(i)
 	var actors := page.actors()
 	for act: Dictionary in cues[i].get("do", []):
 		var actor: Node = actors.get(String(act.get("actor", "")))
@@ -192,6 +211,8 @@ func _restore() -> void:
 		var rig := _rig_of(n)
 		if rig and s.has("state") and rig.state != s["state"]:
 			rig.set_state(s["state"])
+		if rig:
+			rig.look_ahead()  # que no se quede mirando donde estaba el huevo
 	# Si la página cambió de tamaño desde la foto, las posiciones se recalculan.
 	if page.size != _initial_page_size:
 		page._layout()

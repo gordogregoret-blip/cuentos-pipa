@@ -115,7 +115,7 @@ func next_quirk_wait() -> float:
 
 ## Uno (al azar) hace su gesto, si nadie más está haciendo el suyo.
 func quirk_now() -> bool:
-	if not Motion.enabled():
+	if not Motion.enabled() or _scripting():
 		return false
 	if _quirking and is_instance_valid(_quirking) and Time.get_ticks_msec() < _quirk_until_ms:
 		return false
@@ -129,6 +129,12 @@ func quirk_now() -> bool:
 			look_at_pipa()
 			return true
 	return false
+
+
+## Mientras el guion de la página está en escena, PageLife no mete gestos ni
+## cambia miradas: pisaría la puesta (las miradas del guion son instantáneas).
+func _scripting() -> bool:
+	return page != null and page.cues != null and page.cues.is_scripting()
 
 
 ## Mientras el guion lo hace actuar, no se le superpone un gesto.
@@ -146,6 +152,8 @@ func _on_quirk_timer() -> void:
 
 ## Los demás miran a Pipa (a la altura de la cara).
 func look_at_pipa() -> void:
+	if _scripting():
+		return
 	var pipa := page.pipa if page else null
 	if pipa == null or not pipa.is_inside_tree():
 		return
@@ -156,6 +164,8 @@ func look_at_pipa() -> void:
 
 
 func look_at(global_point: Vector2) -> void:
+	if _scripting():
+		return
 	for r in rigs():
 		if r.is_inside_tree():
 			r.look_at_point(global_point)

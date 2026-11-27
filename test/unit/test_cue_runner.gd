@@ -207,3 +207,129 @@ func test_hidden_tappable_starts_invisible_untappable_and_appears() -> void:
 	assert_true(sol.tap(), "y ya se puede tocar")
 	p.repeat()
 	assert_false(_tap("sol").visible, "al repetir vuelve a esconderse")
+
+
+## p1 de Dino en nivel simple: "enorme" no está en el texto y cae a at 0.75,
+## pero "brilla" (que viene después en el guion) se dice antes. El orden del
+## guion manda: al disparar "brilla" se dispara antes "enorme", y Pipa termina
+## sorprendida como dice el relato.
+func test_cues_fire_in_script_order_with_dino_p1_simple() -> void:
+	await _open_with([])
+	var timings: Array = JSON.parse_string(FileAccess.get_file_as_string("res://stories/dino/vo/p1_simple.json"))
+	var story: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://stories/dino/story.json"))
+	var dino_cues: Array = story["pages"]["p1"]["cues"]
+	var words := PackedStringArray()
+	for w: Dictionary in timings:
+		words.append(String(w["w"]))
+	var duration: float = float(timings[-1]["t1"])
+	var cues := CueRunner.new()
+	cues.setup(p.page_view, dino_cues)
+	p.page_view.add_child(cues)
+	var order: Array[int] = []
+	cues.cue_fired.connect(func(i: int) -> void: order.append(i))
+	cues.start(words)
+	var brilla := words.find("brilla!")
+	assert_gt(brilla, 0)
+	for i in words.size():
+		cues.on_word(i, float(timings[i]["t0"]), duration)
+		if i == brilla:
+			assert_eq(_pipa().state, &"sorpresa", "con '¡brilla!' Pipa se sorprende")
+	assert_eq(_pipa().state, &"sorpresa", "y sigue sorprendida mientras dice 'se sorprende mucho'")
+	cues.finish()
+	assert_eq(_pipa().state, &"sorpresa", "y así queda al terminar")
+	var expected: Array[int] = []
+	for i in dino_cues.size():
+		expected.append(i)
+	assert_eq(order, expected, "los cues salen en el orden del guion")
+
+
+func test_firing_a_later_cue_fires_earlier_pending_ones_first() -> void:
+	await _open_with([])
+	var cues := CueRunner.new()
+	cues.setup(p.page_view, [
+		{"at": 0.9, "do": [{"actor": "pipa", "action": "face", "state": "triste"}]},
+		{"on": "b", "at": 0.1, "do": [{"actor": "pipa", "action": "face", "state": "contento"}]},
+	])
+	p.page_view.add_child(cues)
+	var order: Array[int] = []
+	cues.cue_fired.connect(func(i: int) -> void: order.append(i))
+	cues.start(PackedStringArray(["a", "b"]))
+	cues.on_word(1, 0.2, 1.0)
+	assert_eq(order, [0, 1] as Array[int])
+	assert_eq(_pipa().state, &"contento")
+
+
+## Un toque durante (o justo antes de) un salto o una caminata del guion no
+## deja al tocable flotando: termina en el piso, donde dice el guion.
+func test_tap_mid_script_jump_lands_on_ground() -> void:
+	await _open_with([{"at": 0.99, "do": [{"actor": "fido", "action": "jump", "time": 0.6}]}])
+	var fido := _tap("fido")
+	var ground := fido.position
+	assert_true(fido.tap(), "el chico toca a Fido (salta con 'hop')")
+	await wait_seconds(0.1)
+	p.page_view.cues.on_word(0, 0.995, 1.0)  # el guion lo hace saltar en pleno toque
+	await wait_seconds(1.0)
+	assert_almost_eq(fido.position, ground, Vector2(0.5, 0.5), "vuelve al piso")
+
+
+func test_tap_mid_script_walk_ends_at_destination() -> void:
+	await _open_with([{"at": 0.99, "do": [{"actor": "fido", "action": "walk_to", "x": 0.2, "y": 0.6, "time": 0.6}]}])
+	var fido := _tap("fido")
+	fido.def["anim"] = "float"
+	p.page_view.cues.on_word(0, 0.995, 1.0)
+	await wait_seconds(0.3)
+	assert_true(fido.tap(), "toque en plena caminata")
+	await wait_seconds(1.3)
+	assert_almost_eq(fido.position + fido.size / 2.0, Vector2(0.2, 0.6) * p.page_view.size, Vector2(0.5, 0.5),
+		"llega a su destino del guion")
+
+
+func test_tap_before_start_does_not_pollute_snapshot() -> void:
+	await _open_with([{"at": 0.99, "do": [{"actor": "flor", "action": "roll_to", "x": 0.9, "time": 0.3}]}])
+	var flor := _tap("flor")
+	assert_true(flor.tap(), "wiggle")
+	await wait_seconds(0.05)
+	assert_eq(flor.rotation, 0.0, "el toque no gira al tocable")
+	_read_rest()
+	p.repeat()
+	assert_eq(flor.rotation, 0.0, "al repetir queda derecho")
+
+
+## Mientras el guion está en escena, PageLife no mete gestos ni vuelve las
+## miradas a Pipa: eso pisaría la puesta. Al terminar, todo vuelve como siempre.
+func test_page_life_stays_out_while_scripting() -> void:
+	await _open_with([{"at": 0.99, "do": [{"actor": "fido", "action": "look_at", "target": "sol"}]}])
+	var cues := p.page_view.cues
+	var life := p.page_view.life
+	assert_true(cues.is_scripting(), "arrancó el guion")
+	var fido := _tap("fido").rig
+	fido.state = &"idle"
+	for i in 10:
+		assert_false(life.quirk_now(), "sin gestos durante el guion")
+	cues.on_word(0, 0.995, 1.0)
+	var eye: Node2D = fido.get_part("ojo_izq")
+	var gaze := eye.position
+	life.look_at_pipa()
+	life.look_at(Vector2(-5000, -5000))
+	assert_eq(eye.position, gaze, "la mirada del guion no se pisa")
+	_read_rest()
+	assert_false(cues.is_scripting(), "terminó")
+	assert_true(life.quirk_now(), "y vuelven los gestos")
+
+
+func test_page_without_cues_is_never_scripting() -> void:
+	p.open(MINI, {"page": "p2", "history": ["p1"], "flags": []})
+	await wait_until(func() -> bool: return not p.is_transitioning() and p.narrator.is_running(), 3.0)
+	assert_false(p.page_view.cues.is_scripting())
+	_tap("fido").rig.state = &"idle"
+	assert_true(p.page_view.life.quirk_now(), "sin guion, gestos como siempre")
+
+
+func test_repeat_resets_gaze() -> void:
+	await _open_with([{"at": 0.5, "do": [{"actor": "fido", "action": "look_at", "target": "sol"}]}])
+	var fido := _tap("fido").rig
+	_read_rest()
+	var eye: Node2D = fido.get_part("ojo_izq")
+	assert_ne(eye.position, fido._eye_home["ojo_izq"], "miró al sol")
+	p.repeat()
+	assert_eq(eye.position, fido._eye_home["ojo_izq"], "al repetir mira de frente")
