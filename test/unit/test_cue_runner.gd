@@ -411,3 +411,31 @@ func test_cast_tappable_shadow_stays_on_ground_during_jump() -> void:
 	assert_lt(top, -40.0, "el cuerpo sube unos 70 px de pantalla")
 	await wait_seconds(0.6)
 	assert_almost_eq(body.position, Vector2.ZERO, Vector2(0.001, 0.001), "y aterriza")
+
+
+## En una página de decisión las tarjetas salen recién cuando el guion terminó:
+## nadie sigue caminando ni hay cues pendientes debajo de las tarjetas.
+func test_decision_cards_wait_for_script() -> void:
+	await _open_with([
+		{"at": 0.0, "do": [{"actor": "pipa", "action": "walk_to", "x": 0.8, "time": 2.0, "delay": 1.0}]},
+		{"at": 0.99, "do": [{"actor": "sol", "action": "disappear"}]},
+	], "p2")
+	assert_eq(p.state.kind(), &"decision")
+	var cues := p.page_view.cues
+	var seen := {}
+	p.decision_cards.visibility_changed.connect(func() -> void:
+		if p.decision_cards.visible and seen.is_empty():
+			seen["scripting"] = cues.is_scripting()
+			seen["fired"] = cues.fired_count()
+			seen["busy"] = cues.is_busy(_pipa())
+			seen["x"] = _pipa().position.x
+			seen["sol"] = _tap("sol").visible)
+	assert_false(p.decision_cards.visible, "sin tarjetas mientras se narra")
+	_read_rest()
+	assert_true(p.decision_cards.visible, "al terminar el relato salen las tarjetas")
+	assert_false(seen.is_empty(), "se vieron aparecer")
+	assert_false(seen["scripting"], "el guion ya terminó")
+	assert_eq(seen["fired"], 2, "todos los cues salieron antes")
+	assert_false(seen["busy"], "nadie sigue actuando")
+	assert_almost_eq(float(seen["x"]), 0.8 * p.page_view.size.x, 0.5, "Pipa ya llegó")
+	assert_false(seen["sol"], "y el último cue ya se completó")

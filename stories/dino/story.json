@@ -93,7 +93,7 @@
       "cues": [
         {
           "on": "juegan",
-          "at": 0.05,
+          "at": 0.0,
           "do": [
             {
               "actor": "bubu",
@@ -108,7 +108,7 @@
         },
         {
           "on": "clic",
-          "at": 0.25,
+          "at": 0.0,
           "do": [
             {
               "actor": "pipa",
@@ -133,8 +133,18 @@
           ]
         },
         {
+          "on": "abre",
+          "at": 0.26,
+          "do": [
+            {
+              "actor": "puerta",
+              "action": "open"
+            }
+          ]
+        },
+        {
           "on": "rodando",
-          "at": 0.4,
+          "at": 0.43,
           "do": [
             {
               "actor": "huevo",
@@ -144,7 +154,7 @@
         },
         {
           "on": "pum",
-          "at": 0.45,
+          "at": 0.44,
           "do": [
             {
               "actor": "huevo",
@@ -157,7 +167,7 @@
         },
         {
           "on": "pies",
-          "at": 0.62,
+          "at": 0.49,
           "do": [
             {
               "actor": "pipa",
@@ -171,8 +181,8 @@
           ]
         },
         {
-          "on": "enorme",
-          "at": 0.75,
+          "on": "huevo",
+          "at": 0.51,
           "do": [
             {
               "actor": "pipa",
@@ -203,8 +213,17 @@
         },
         {
           "on": "brilla",
-          "at": 0.92,
+          "at": 0.67,
           "do": [
+            {
+              "actor": "huevo",
+              "action": "glow"
+            },
+            {
+              "actor": "huevo",
+              "action": "grow",
+              "scale": 1.15
+            },
             {
               "actor": "pipa",
               "action": "face",

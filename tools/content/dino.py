@@ -76,22 +76,31 @@ pages["p1"] = {
         tap("fido", "cast:fido", 0.86, 0.6, 260, "hop", "guau", "¡Guau! Fido"),
         huella("huella_1", 0.6, 0.22),
     ],
-    # Puesta (nivel cuento): cada acción cae sobre la palabra que la nombra.
+    # Puesta: cada acción cae sobre la palabra que la nombra. Las anclas que el
+    # nivel simple no dice ("juegan", "pum", "pies") caen por `at` en su lugar del
+    # relato simple (duración 7.85 s: "rodando" 3.38, "un" 3.82, "huevo" 4.0).
     "cues": [
-        cue("juegan", 0.05, do("bubu", "jump"), do("fido", "jump", delay=0.2)),
-        cue("clic", 0.25,
+        # Simple arranca con "¡Clic!": saltan a la vez que miran la puerta.
+        cue("juegan", 0.0, do("bubu", "jump"), do("fido", "jump", delay=0.2)),
+        cue("clic", 0.0,
             do("pipa", "look_at", target="puerta"), do("bubu", "look_at", target="puerta"),
             do("fido", "look_at", target="puerta"), do("pipa", "face", state="sorpresa")),
-        cue("rodando", 0.4, do("huevo", "appear")),
-        # Llega justo con "frena" (1.8 s después del primer "pum").
-        cue("pum", 0.45, do("huevo", "roll_to", x=0.46, y=0.62, time=1.8)),
-        cue("pies", 0.62, do("pipa", "jump"), do("pipa", "look_at", target="huevo")),
-        # Pipa, contenta con el huevo; así la sorpresa de "¡brilla!" se vuelve a notar.
-        cue("enorme", 0.75,
+        cue("abre", 0.26, do("puerta", "open")),
+        cue("rodando", 0.43, do("huevo", "appear")),
+        # Cuento: llega justo con "frena" (1.8 s después del primer "pum").
+        # Simple: sale tras "rodando" y frena con "¡Y brilla!".
+        cue("pum", 0.44, do("huevo", "roll_to", x=0.46, y=0.62, time=1.8)),
+        cue("pies", 0.49, do("pipa", "jump"), do("pipa", "look_at", target="huevo")),
+        # "huevo" está en los tres niveles ("un huevo enorme", "un huevo grande",
+        # "¡es un huevo!"). Pipa, contenta con el huevo; así la sorpresa de
+        # "¡brilla!" se vuelve a notar.
+        cue("huevo", 0.51,
             do("pipa", "face", state="contento"),
             do("bubu", "look_at", target="huevo"), do("fido", "look_at", target="huevo"),
             do("bubu", "walk_to", x=0.23), do("fido", "walk_to", x=0.58)),
-        cue("brilla", 0.92, do("pipa", "face", state="sorpresa"), do("bubu", "jump")),
+        cue("brilla", 0.67,
+            do("huevo", "glow"), do("huevo", "grow", scale=1.15),
+            do("pipa", "face", state="sorpresa"), do("bubu", "jump")),
     ],
     "next": "p2",
 }
