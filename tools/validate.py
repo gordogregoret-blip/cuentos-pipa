@@ -83,6 +83,18 @@ def edges(page: dict) -> list[tuple[str, str]]:
     return out
 
 
+def _cue_errors(pid: str, page: dict) -> list[str]:
+    """Los actores de un cue tienen que ser personajes o tocables de la página."""
+    actors = {c["id"] for c in page.get("characters", [])} | {t["id"] for t in page["tappables"]}
+    errs: list[str] = []
+    for i, cue in enumerate(page.get("cues", [])):
+        for j, act in enumerate(cue["do"]):
+            for key in ("actor", "target"):
+                if key in act and act[key] not in actors:
+                    errs.append(f"{pid}: cues[{i}].do[{j}] {key} '{act[key]}' no es personaje ni tocable de la página")
+    return errs
+
+
 def _graph_errors(story: dict) -> list[str]:
     errs: list[str] = []
     pages: dict = story["pages"]
@@ -104,6 +116,7 @@ def _graph_errors(story: dict) -> list[str]:
         ids = [t["id"] for t in page["tappables"]]
         if len(ids) != len(set(ids)):
             errs.append(f"{pid}: hay tocables con el mismo id")
+        errs += _cue_errors(pid, page)
         for dest, _ in edges(page):
             if dest not in pages:
                 errs.append(f"{pid}: apunta a '{dest}', que no existe")

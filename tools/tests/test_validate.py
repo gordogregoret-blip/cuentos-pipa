@@ -144,3 +144,48 @@ def test_check_trees_detects_stale(story_dir, tmp_path):
     assert validate.main([str(story_dir.parent), "--trees", str(trees), "--check-trees"]) == 0
     (trees / "mini.md").write_text("viejo", encoding="utf-8")
     assert validate.main([str(story_dir.parent), "--trees", str(trees), "--check-trees"]) == 1
+
+
+# ---------------------------------------------------------------- cues
+
+def _set_cues(cues):
+    def mutate(s):
+        s["pages"]["p1"]["cues"] = cues
+    return mutate
+
+
+def test_cue_with_unknown_actor_is_an_error(story_dir):
+    cues = [{"at": 0.5, "do": [{"actor": "nadie", "action": "jump"}]}]
+    errs = errors_with(story_dir, _set_cues(cues))
+    assert any("nadie" in e for e in errs)
+
+
+def test_cue_without_at_fails_schema(story_dir):
+    cues = [{"on": "plaza", "do": [{"actor": "pipa", "action": "jump"}]}]
+    errs = errors_with(story_dir, _set_cues(cues))
+    assert any(e.startswith("esquema:") for e in errs)
+
+
+def test_cue_with_unknown_action_fails_schema(story_dir):
+    cues = [{"at": 0.5, "do": [{"actor": "pipa", "action": "volar_al_espacio"}]}]
+    errs = errors_with(story_dir, _set_cues(cues))
+    assert any(e.startswith("esquema:") for e in errs)
+
+
+def test_valid_cue_passes(story_dir):
+    cues = [{"on": "plaza", "at": 0.5, "do": [{"actor": "pipa", "action": "jump"}]}]
+    assert errors_with(story_dir, _set_cues(cues)) == []
+
+
+def test_cue_can_target_a_tappable_and_use_params(story_dir):
+    cues = [{"at": 0.2, "do": [
+        {"actor": "sol", "action": "roll_to", "x": 0.4, "y": 0.5, "time": 1.0, "delay": 0.2},
+        {"actor": "pipa", "action": "face", "target": "sol", "state": "sorpresa"},
+    ]}]
+    assert errors_with(story_dir, _set_cues(cues)) == []
+
+
+def test_cue_with_unknown_state_fails_schema(story_dir):
+    cues = [{"at": 0.5, "do": [{"actor": "pipa", "action": "face", "state": "volando"}]}]
+    errs = errors_with(story_dir, _set_cues(cues))
+    assert any(e.startswith("esquema:") for e in errs)
