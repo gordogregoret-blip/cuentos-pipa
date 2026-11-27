@@ -12,6 +12,7 @@ var tappables: Array = []
 var pipa: CharacterRig
 var pendant: PendantView
 var life: PageLife  # entradas, gestos, reacciones, cámara lenta y ambiente
+var cues: CueRunner  # el guion de acciones sincronizado con el relato
 
 
 func _init() -> void:
@@ -37,11 +38,24 @@ func build(story: StoryData, pid: String) -> void:
 		_add_character(ch)
 	for def in p.get("tappables", []):
 		_add_tappable(def)
+	cues = CueRunner.new()
+	cues.setup(self, p.get("cues", []))
+	add_child(cues)
 	life = PageLife.new()
 	life.setup(self, String(p.get("ambient", "motas")))
 	add_child(life)
 	resized.connect(_layout)
 	_layout.call_deferred()
+
+
+## Quién puede actuar en el guion: personajes y tocables, por id.
+func actors() -> Dictionary:
+	var out := characters.duplicate()
+	for t: Tappable in tappables:
+		var id := String(t.def["id"])
+		if not out.has(id):
+			out[id] = t
+	return out
 
 
 func _add_character(ch: Dictionary) -> void:

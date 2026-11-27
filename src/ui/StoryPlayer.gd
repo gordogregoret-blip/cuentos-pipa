@@ -243,13 +243,16 @@ func _start_narration() -> void:
 	var level := Store.level()
 	_narration_done = false
 	_set_text(-1)
-	narrator.narrate(data.text(state.current, level), data.vo_path(state.current, level), data.timings_path(state.current, level))
+	var text := data.text(state.current, level)
+	page_view.cues.start(text.split(" ", false))
+	narrator.narrate(text, data.vo_path(state.current, level), data.timings_path(state.current, level))
 	if page_view.pipa:
 		page_view.pipa.talk_for(narrator.duration)
 
 
 func _on_narration_finished() -> void:
 	_narration_done = true
+	page_view.cues.finish()
 	_set_taps_locked(false)
 	_apply_pendant(1.0)
 	_say_emotion()
@@ -283,7 +286,8 @@ func _other_path() -> void:
 		_show_page(&"back")
 
 
-func _on_word(_i: int) -> void:
+func _on_word(i: int) -> void:
+	page_view.cues.on_word(i, narrator.clock, narrator.duration)
 	if narrator.duration > 0.0:
 		_apply_pendant(narrator.clock / narrator.duration)
 
@@ -309,6 +313,9 @@ func _apply_pendant(fraction: float) -> void:
 
 func _process(delta: float) -> void:
 	tick_hint(delta)
+	# Los cues por `at` siguen al reloj aunque no empiece una palabra nueva.
+	if narrator.is_running() and page_view and not _transitioning:
+		page_view.cues.on_word(narrator.current_word(), narrator.clock, narrator.duration)
 
 
 ## Pista de Lumi: 6 s sin tocar nada después del relato.

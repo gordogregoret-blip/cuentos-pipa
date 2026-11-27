@@ -99,6 +99,7 @@ func _pop_in() -> void:
 	for n in page.characters.values():
 		var node := n as Node2D
 		var target := node.scale
+		node.set_meta("rest_scale", target)
 		node.scale = target * POP_FROM
 		var t := create_tween()
 		t.tween_interval(POP_STAGGER * i)
@@ -119,7 +120,7 @@ func quirk_now() -> bool:
 	if _quirking and is_instance_valid(_quirking) and Time.get_ticks_msec() < _quirk_until_ms:
 		return false
 	var pool := rigs().filter(func(r: CharacterRig) -> bool:
-		return r.is_inside_tree() and r.state == &"idle" and not r.is_talking())
+		return r.is_inside_tree() and r.state == &"idle" and not r.is_talking() and not _acting(r))
 	pool.shuffle()
 	for r: CharacterRig in pool:
 		if r.play_quirk():
@@ -128,6 +129,11 @@ func quirk_now() -> bool:
 			look_at_pipa()
 			return true
 	return false
+
+
+## Mientras el guion lo hace actuar, no se le superpone un gesto.
+func _acting(r: CharacterRig) -> bool:
+	return page.cues != null and page.cues.is_busy(r)
 
 
 func _on_quirk_timer() -> void:
