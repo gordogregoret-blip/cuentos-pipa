@@ -540,3 +540,14 @@ func test_rig_shadow_stays_on_ground_during_jump() -> void:
 		assert_eq(shadow.global_position, ground, "la sombra queda en el piso")
 	assert_lt(top, -40.0, "mientras el cuerpo sube")
 	assert_false(shadow.get_parent() == _lift(rig), "la sombra no cuelga de la capa del guion")
+
+
+func test_rig_walk_to_keeps_face_set_mid_walk() -> void:
+	var r := _rig()
+	r.walk_to(300.0, 0.3)
+	r.set_state(&"contento")
+	await wait_seconds(0.5)
+	assert_eq(r.state, &"contento", "el fin de la caminata no pisa la cara")
+	r.walk_to(100.0, 0.3)
+	await wait_seconds(0.5)
+	assert_eq(r.state, &"idle", "una caminata sola termina en idle")

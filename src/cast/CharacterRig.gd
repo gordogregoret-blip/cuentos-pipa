@@ -134,8 +134,15 @@ func walk_to(x: float, seconds: float) -> Tween:
 	set_state(&"caminar")
 	var t := create_tween()
 	t.tween_property(self, "position:x", x, Motion.duration(seconds)).set_trans(Tween.TRANS_SINE)
-	t.tween_callback(set_state.bind(&"idle"))
+	t.tween_callback(_back_to_idle_from.bind(&"caminar"))
 	return t
+
+
+## Back to idle only if nobody changed the state meanwhile (a face asked
+## mid-walk wins over the end of the walk).
+func _back_to_idle_from(from: StringName) -> void:
+	if state == from:
+		set_state(&"idle")
 
 
 ## The character's own idle gesture (CharacterDefs "quirk"). False when it

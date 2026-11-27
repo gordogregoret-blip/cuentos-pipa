@@ -178,7 +178,7 @@ static func _walk_to(owner: Node, actor: Node, act: Dictionary, page_size: Vecto
 	var rig := _rig_of(actor)
 	if rig != null:
 		rig.set_state(&"caminar")
-		moving.tween_callback(rig.set_state.bind(&"idle"))
+		moving.tween_callback(ActionsExtra._back_from.bind(rig, &"caminar", &"idle"))
 	return moving
 
 

@@ -439,3 +439,21 @@ func test_decision_cards_wait_for_script() -> void:
 	assert_false(seen["busy"], "nadie sigue actuando")
 	assert_almost_eq(float(seen["x"]), 0.8 * p.page_view.size.x, 0.5, "Pipa ya llegó")
 	assert_false(seen["sol"], "y el último cue ya se completó")
+
+
+## Una cara pedida por el guion en medio de una caminata no la pisa el fin de
+## la caminata; una caminata sola sí termina en idle.
+func test_face_mid_walk_survives_walk_end() -> void:
+	await _open_with([
+		{"at": 0.0, "do": [{"actor": "pipa", "action": "walk_to", "x": 0.8, "time": 2.0}]},
+		{"at": 0.5, "do": [{"actor": "pipa", "action": "face", "state": "contento"}]},
+		{"at": 0.6, "do": [{"actor": "fido", "action": "walk_to", "x": 0.3, "time": 2.0}]},
+	])
+	var cues := p.page_view.cues
+	cues.on_word(0, 0.0, 1.0)
+	assert_eq(_pipa().state, &"caminar")
+	cues.on_word(0, 0.55, 1.0)
+	assert_eq(_pipa().state, &"contento")
+	cues.finish()
+	assert_eq(_pipa().state, &"contento", "la caminata no pisa la cara pedida")
+	assert_eq(_tap("fido").rig.state, &"idle", "caminar solo termina en idle")
