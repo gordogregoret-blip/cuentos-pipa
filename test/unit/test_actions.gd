@@ -138,3 +138,37 @@ func test_calm_mode_snaps() -> void:
 	await wait_seconds(Actions.FADE + 0.1)
 	assert_almost_eq(r.position, Vector2(500, 300), Vector2(0.5, 0.5))
 	assert_eq(r.rotation, 0.0, "en calma no gira")
+
+
+func test_roll_to_ends_upright_in_whole_turns() -> void:
+	var s := _sprite()
+	Actions.run(host, s, {"action": "roll_to", "x": 0.37, "y": 0.5, "time": 0.25}, PAGE, {})
+	await wait_seconds(0.5)
+	var turns := s.rotation / TAU
+	assert_almost_eq(turns, roundf(turns), 0.001)
+	assert_ne(s.rotation, 0.0)
+
+
+func test_disappear_hides_node_after_fade() -> void:
+	var s := _sprite()
+	Actions.run(host, s, {"action": "disappear", "time": 0.25}, PAGE, {})
+	assert_true(s.visible)
+	await wait_seconds(0.5)
+	assert_false(s.visible)
+
+
+func test_roll_tappable_keeps_center_and_pivot() -> void:
+	var t := Tappable.new()
+	t.size = Vector2(100, 100)
+	host.add_child(t)
+	Actions.run(host, t, {"action": "roll_to", "x": 0.5, "y": 0.5, "time": 0.25}, PAGE, {})
+	await wait_seconds(0.5)
+	assert_eq(t.pivot_offset, Vector2(50, 50))
+	assert_almost_eq(t.position + t.size / 2.0, Vector2(500, 250), Vector2(0.5, 0.5))
+
+
+func test_time_is_clamped() -> void:
+	var s := _sprite()
+	Actions.run(host, s, {"action": "walk_to", "x": 0.5, "time": 0.01}, PAGE, {})
+	await wait_seconds(0.1)
+	assert_ne(s.position.x, 500.0, "no llega instantáneo: mínimo 0.25 s")

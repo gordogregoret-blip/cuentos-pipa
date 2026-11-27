@@ -75,7 +75,7 @@ static func _rig_of(actor: Node) -> CharacterRig:
 
 
 static func _walk_to(owner: Node, actor: Node, act: Dictionary, page_size: Vector2) -> Tween:
-	var secs: float = float(act.get("time", 1.0))
+	var secs: float = _secs(act, 1.0)
 	var dest := _dest(actor, act, page_size)
 	if actor is CharacterRig:
 		var rig := actor as CharacterRig
@@ -97,7 +97,8 @@ static func _jump(owner: Node, actor: Node, act: Dictionary) -> Tween:
 	if Motion.reduced:
 		t.tween_interval(0.0)
 		return t
-	var secs: float = clampf(float(act.get("time", 0.6)), 0.25, 2.0)
+	var secs: float = _secs(act, 0.6)
+	_center_pivot(actor)
 	var y0 := _pos(actor).y
 	var s0: Vector2 = (actor as CanvasItem).get("scale")
 	var up := secs * 0.45
@@ -129,12 +130,14 @@ static func _face(owner: Node, actor: Node, act: Dictionary) -> Tween:
 
 
 static func _roll_to(owner: Node, actor: Node, act: Dictionary, page_size: Vector2) -> Tween:
-	var secs: float = float(act.get("time", 1.0))
+	var secs: float = _secs(act, 1.0)
 	var dest := _dest(actor, act, page_size)
 	if Motion.reduced:
 		return _move(owner, actor, dest, secs)
 	var from := _pos(actor)
-	var turns := ROLL_TURNS * from.distance_to(dest) / (0.3 * page_size.x)
+	_center_pivot(actor)
+	# Vueltas enteras, para que quede derecho al llegar.
+	var turns := maxf(1.0, roundf(ROLL_TURNS * from.distance_to(dest) / (0.3 * page_size.x)))
 	var dir := 1.0 if dest.x >= from.x else -1.0
 	var r0: float = (actor as CanvasItem).get("rotation")
 	var t := owner.create_tween()
@@ -146,13 +149,14 @@ static func _roll_to(owner: Node, actor: Node, act: Dictionary, page_size: Vecto
 
 static func _appear(owner: Node, actor: Node, act: Dictionary) -> Tween:
 	var item := actor as CanvasItem
-	var secs: float = float(act.get("time", 0.5))
+	var secs: float = _secs(act, 0.5)
 	item.visible = true
 	item.modulate.a = 0.0
 	var t := owner.create_tween()
 	if Motion.reduced:
 		t.tween_property(item, "modulate:a", 1.0, FADE)
 		return t
+	_center_pivot(actor)
 	var s0: Vector2 = item.get("scale")
 	item.set("scale", s0 * 0.8)
 	t.set_parallel(true)
@@ -162,7 +166,19 @@ static func _appear(owner: Node, actor: Node, act: Dictionary) -> Tween:
 
 
 static func _disappear(owner: Node, actor: Node, act: Dictionary) -> Tween:
-	var secs: float = FADE if Motion.reduced else float(act.get("time", 0.5))
+	var secs: float = FADE if Motion.reduced else _secs(act, 0.5)
 	var t := owner.create_tween()
 	t.tween_property(actor, "modulate:a", 0.0, secs).set_trans(Tween.TRANS_SINE)
+	t.tween_callback(func() -> void: (actor as CanvasItem).visible = false)
 	return t
+
+
+static func _secs(act: Dictionary, fallback: float) -> float:
+	return clampf(float(act.get("time", fallback)), 0.25, 2.0)
+
+
+## Un Control gira y se escala desde su centro, no desde la esquina.
+static func _center_pivot(actor: Node) -> void:
+	if actor is Control:
+		var c := actor as Control
+		c.pivot_offset = c.size / 2.0
