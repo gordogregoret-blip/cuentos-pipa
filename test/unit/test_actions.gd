@@ -184,3 +184,17 @@ func test_time_is_clamped() -> void:
 	Actions.run(host, s, {"action": "walk_to", "x": 0.5, "time": 0.01}, PAGE, {})
 	await wait_seconds(0.1)
 	assert_ne(s.position.x, 500.0, "no llega instantáneo: mínimo 0.25 s")
+
+
+## Un rig que camina en x e y va en diagonal (no en "L") y da pasos todo el camino.
+func test_walk_to_rig_moves_x_and_y_together() -> void:
+	var rig := _rig()  # en (100, 400)
+	var t := Actions.run(host, rig, {"action": "walk_to", "x": 0.8, "y": 0.2, "time": 1.0}, PAGE, {})
+	t.pause()
+	t.custom_step(0.5)
+	assert_between(rig.position.x, 150.0, 750.0, "a mitad de camino en x")
+	assert_between(rig.position.y, 125.0, 375.0, "y también a mitad en y")
+	assert_eq(rig.state, &"caminar", "da pasos mientras va")
+	t.custom_step(0.6)
+	assert_almost_eq(rig.position, Vector2(800, 100), Vector2(0.5, 0.5), "llega")
+	assert_eq(rig.state, &"idle", "y se queda quieto")

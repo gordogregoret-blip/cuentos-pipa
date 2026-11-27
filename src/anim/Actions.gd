@@ -77,14 +77,9 @@ static func _rig_of(actor: Node) -> CharacterRig:
 static func _walk_to(owner: Node, actor: Node, act: Dictionary, page_size: Vector2) -> Tween:
 	var secs: float = _secs(act, 1.0)
 	var dest := _dest(actor, act, page_size)
-	if actor is CharacterRig:
-		var rig := actor as CharacterRig
-		var t := rig.walk_to(dest.x, secs)
-		if act.has("y"):
-			t.parallel().tween_property(rig, "position:y", dest.y, Motion.duration(secs)).set_trans(Tween.TRANS_SINE)
-		return t
+	# x e y a la vez (en diagonal, no en "L"); un rig, o un tocable con forma de
+	# personaje (Fido), da pasos todo el camino y al llegar se queda quieto.
 	var moving := _move(owner, actor, dest, secs)
-	# Un tocable con forma de personaje (Fido) da pasos mientras va, como un rig.
 	var rig := _rig_of(actor)
 	if rig != null:
 		rig.set_state(&"caminar")
