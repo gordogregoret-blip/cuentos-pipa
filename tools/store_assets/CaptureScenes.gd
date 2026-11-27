@@ -15,6 +15,7 @@ static func make(kind: String, args: Dictionary) -> Node:
 					resume = {"page": args["page"], "history": _history(args), "flags": []}
 				(p as StoryPlayer).open(story_dir, resume)
 				if kind == "closing":
+					(p as StoryPlayer).text_panel.visible = false
 					(p as StoryPlayer).closing.show_closing((p as StoryPlayer).data)
 				if args.has("hint"):
 					(p as StoryPlayer).page_view.tappables[int(args["hint"])].show_hint(true)
@@ -44,7 +45,7 @@ static func _feature() -> Control:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.theme = UiTheme.build(false)
 	var bg := TextureRect.new()
-	bg.texture = load("res://art/ui/plaza.svg")
+	bg.texture = Art.load_tex("res://art/ui/plaza.svg")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
