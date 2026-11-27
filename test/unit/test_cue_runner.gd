@@ -360,6 +360,54 @@ func test_repeat_removes_glow_and_resets_rest() -> void:
 	assert_not_null(sol.get_node_or_null("Glow"))
 	p.repeat()
 	assert_null(sol.get_node_or_null("Glow"), "al repetir se apaga el aura")
+	await wait_process_frames(1)  # queue_free: el aura vieja se libera al final del cuadro
 	assert_eq(sol.scale, scale0)
 	_read_rest()
 	assert_almost_eq(sol.scale, scale0 * 1.25, Vector2(0.001, 0.001), "crece desde el tamaño original, no del agrandado")
+
+
+## Un toque del chico en pleno rebote del guion: el toque anima el dibujo, el
+## guion su propia capa; el rebote termina y el tocable queda en reposo.
+func test_tap_during_script_bounce_completes_and_rests() -> void:
+	await _open_with([{"at": 0.99, "do": [{"actor": "sol", "action": "bounce", "time": 0.8}]}])
+	var sol := _tap("sol")
+	sol.def["anim"] = "hop"
+	var ground := sol.position
+	p.page_view.cues.on_word(0, 0.995, 1.0)
+	var lift := sol.script_lift() as Control
+	assert_not_null(lift)
+	await wait_seconds(0.08)
+	assert_true(sol.tap(), "toque en pleno rebote")
+	var ups := 0
+	var was_up := false
+	for i in 40:
+		await wait_seconds(0.02)
+		var up := lift.position.y < -5.0
+		if up and not was_up:
+			ups += 1
+		was_up = up
+	assert_gte(ups, 2, "el rebote del guion sigue: dos saltitos")
+	await wait_seconds(0.8)
+	assert_eq(sol.position, ground, "en su lugar")
+	assert_almost_eq(lift.position, Vector2.ZERO, Vector2(0.001, 0.001), "capa del guion en reposo")
+	assert_almost_eq(sol._art.position, Vector2.ZERO, Vector2(0.001, 0.001), "dibujo en reposo")
+	assert_false(p.page_view.cues.is_busy(sol))
+
+
+## Fido (tocable con forma de personaje) salta con el cuerpo: su sombra queda abajo.
+func test_cast_tappable_shadow_stays_on_ground_during_jump() -> void:
+	await _open_with([{"at": 0.99, "do": [{"actor": "fido", "action": "jump", "time": 0.6}]}])
+	var fido := _tap("fido")
+	var shadow := fido.rig.get_node("Sombra") as Node2D
+	var ground := shadow.global_position
+	var body := fido.script_lift() as Node2D
+	assert_eq(body, fido.rig.script_lift(), "levanta el cuerpo de su rig")
+	p.page_view.cues.on_word(0, 0.995, 1.0)
+	var top := 0.0
+	for i in 12:
+		await wait_seconds(0.03)
+		top = minf(top, (body.get_global_transform() * Vector2.ZERO).y - (fido.rig.get_global_transform() * Vector2.ZERO).y)
+		assert_almost_eq(shadow.global_position, ground, Vector2(0.01, 0.01), "la sombra queda en el piso")
+	assert_lt(top, -40.0, "el cuerpo sube unos 70 px de pantalla")
+	await wait_seconds(0.6)
+	assert_almost_eq(body.position, Vector2.ZERO, Vector2(0.001, 0.001), "y aterriza")

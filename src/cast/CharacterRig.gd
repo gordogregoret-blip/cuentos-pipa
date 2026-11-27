@@ -31,6 +31,10 @@ var auto_quirks := true
 
 var _def: Dictionary
 var _root: Node2D  # everything hangs from here, so breathing/hops never move the node itself
+## Between the node and `_root`: only the cue script moves it (jumps, bounces,
+## shakes). The rig never animates it, so its own steps and hops can't trample
+## the script, and the shadow (outside it) stays on the ground.
+var _script_lift: Node2D
 var _parts: Dictionary = {}
 var _rest_rot: Dictionary = {}
 var _eye_home: Dictionary = {}
@@ -50,9 +54,12 @@ func _ready() -> void:
 	_rng.randomize()
 	_def = CharacterDefs.get_def(character_id)
 	_add_shadow()
+	_script_lift = Node2D.new()
+	_script_lift.name = "ScriptLift"
+	add_child(_script_lift)
 	_root = Node2D.new()
 	_root.name = "Rig"
-	add_child(_root)
+	_script_lift.add_child(_root)
 	for part in _def.get("parts", []):
 		_build_part(part)
 	_talk_timer = Timer.new()
@@ -76,6 +83,11 @@ func _ready() -> void:
 
 func get_part(part_name: String) -> Node2D:
 	return _parts.get(part_name)
+
+
+## The body, without the shadow, for the cue script to lift (see `_script_lift`).
+func script_lift() -> Node2D:
+	return _script_lift
 
 
 func is_breathing() -> bool:

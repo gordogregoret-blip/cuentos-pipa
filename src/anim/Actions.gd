@@ -48,10 +48,11 @@ static func reset(actor: Node, rest_scale: Vector2) -> void:
 	var glow := actor.get_node_or_null(ActionsExtra.GLOW_NAME)
 	if glow:
 		actor.remove_child(glow)
-		glow.free()  # ya fuera del árbol y nada la usa (su respiración muere con ella)
+		glow.queue_free()  # su respiración muere con ella
 	var lift: Array = _lift_of(actor)
 	if lift[0] != actor:
 		(lift[0] as CanvasItem).set("position", Vector2.ZERO)
+		(lift[0] as CanvasItem).set("scale", Vector2.ONE)
 	ActionsExtra.reset_head(_rig_of(actor))
 
 
@@ -92,20 +93,23 @@ static func _rest_rotation(actor: Node) -> float:
 	return actor.get_meta(REST_ROTATION)
 
 
-## Lo que se mueve en un salto, rebote o temblor: el dibujo de adentro (el
-## cuerpo de un rig, el dibujo de un tocable), así el actor puede seguir
-## caminando debajo sin que una acción pise a la otra. Devuelve
-## [nodo, unidades locales por píxel de pantalla]; sin dibujo de adentro, el actor.
+## Lo que se mueve en un salto, rebote o temblor: la capa `script_lift()` del
+## actor, que solo anima el guion (ni el rig con sus pasos y saltitos, ni el
+## toque). Así el actor puede seguir caminando debajo sin que una acción pise a
+## la otra, y la sombra queda en el piso. Devuelve [nodo, unidades locales por
+## píxel de pantalla]; sin esa capa (un Sprite2D suelto), el actor mismo.
 static func _lift_of(actor: Node) -> Array:
 	var inner: CanvasItem = null
+	var unit := 1.0
 	if actor is CharacterRig:
-		inner = actor.get_node_or_null("Rig") as CanvasItem
+		inner = (actor as CharacterRig).script_lift()
 	elif actor is Tappable:
-		inner = (actor as Tappable)._art
+		inner = (actor as Tappable).script_lift()
+		unit = (actor as Tappable).script_lift_unit()
 	if inner == null:
 		return [actor, 1.0]
 	var s := _rest_scale(actor)
-	return [inner, 1.0 / maxf(absf(s.y), 0.01)]
+	return [inner, unit / maxf(absf(s.y), 0.01)]
 
 
 ## Saltitos verticales en el lugar (alturas en px de pantalla), cada uno de
@@ -190,22 +194,29 @@ static func _jump(owner: Node, actor: Node, act: Dictionary) -> Tween:
 		t.tween_interval(0.0)
 		return t
 	var secs: float = _secs(act, 0.6)
-	_center_pivot(actor)
-	# Sube el dibujo de adentro: si el actor está caminando, sigue caminando debajo.
+	# Sube (y se estira) la capa del guion: si el actor está caminando, sigue
+	# caminando debajo, y la sombra queda en el piso.
 	var lift: Array = _lift_of(actor)
 	var node: Node = lift[0]
 	var y0: float = _pos(actor).y if node == actor else 0.0
-	var s0 := _rest_scale(actor)
+	# La capa vale 1 en reposo; sin capa, se estira el actor desde su reposo.
+	var s0 := _rest_scale(actor) if node == actor else Vector2.ONE
+	var squash: Node = node
+	if node == actor:
+		_center_pivot(actor)
+	elif node is Control:
+		var c := node as Control
+		c.pivot_offset = Vector2(c.size.x / 2.0, c.size.y)  # se aplasta contra el piso
 	var up := secs * 0.45
 	var down := secs * 0.45
 	var land := secs * 0.1
 	# Se estira un poco al subir y se aplasta un poco al caer.
 	t.tween_property(node, "position:y", y0 - JUMP_PX * float(lift[1]), up).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	t.parallel().tween_property(actor, "scale", s0 * Vector2(0.94, 1.08), up).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(squash, "scale", s0 * Vector2(0.94, 1.08), up).set_trans(Tween.TRANS_SINE)
 	t.tween_property(node, "position:y", y0, down).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	t.parallel().tween_property(actor, "scale", s0 * Vector2(1.0, 1.0), down).set_trans(Tween.TRANS_SINE)
-	t.tween_property(actor, "scale", s0 * Vector2(1.06, 0.94), land * 0.5).set_trans(Tween.TRANS_SINE)
-	t.tween_property(actor, "scale", s0, land * 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(squash, "scale", s0 * Vector2(1.0, 1.0), down).set_trans(Tween.TRANS_SINE)
+	t.tween_property(squash, "scale", s0 * Vector2(1.06, 0.94), land * 0.5).set_trans(Tween.TRANS_SINE)
+	t.tween_property(squash, "scale", s0, land * 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	return t
 
 

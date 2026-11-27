@@ -16,6 +16,9 @@ var sfx: String
 var times_tapped: int = 0
 
 var _art: Control
+## Entre el tocable y `_art`: solo lo mueve el guion (saltos, rebotes, temblores).
+## El toque anima `_art`, adentro, así uno no le pisa la animación al otro.
+var _script_lift: Control
 var _hint: TextureRect
 var _hint_tween: Tween
 var _anim: Tween
@@ -66,6 +69,32 @@ func setup(d: Dictionary, data: StoryData, page_id: String) -> void:
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint.visible = false
 	add_child(_hint)
+
+
+## Lo que levanta el guion al saltar, rebotar o temblar (null si no hay dibujo).
+## Con forma de personaje es el cuerpo de su rig: la sombra queda en el piso.
+## Si no, una capa propia alrededor del dibujo, que se arma la primera vez.
+func script_lift() -> CanvasItem:
+	if rig:
+		return rig.script_lift()
+	if _script_lift == null and _art != null and _art.get_parent() == self:
+		_script_lift = Control.new()
+		_script_lift.name = "ScriptLift"
+		_script_lift.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var i := _art.get_index()
+		remove_child(_art)
+		_script_lift.add_child(_art)
+		add_child(_script_lift)
+		move_child(_script_lift, i)
+		_script_lift.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return _script_lift
+
+
+## Unidades locales de `script_lift()` por píxel del tocable.
+func script_lift_unit() -> float:
+	if rig:
+		return 1.0 / maxf(absf(rig.scale.y), 0.01)
+	return 1.0
 
 
 func place_in(page_size: Vector2) -> void:

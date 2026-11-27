@@ -215,8 +215,8 @@ func _tappable(pos := Vector2(200, 100)) -> Tappable:
 	return t
 
 
-func _root_of(rig: CharacterRig) -> Node2D:
-	return rig.get_node("Rig") as Node2D
+func _lift(rig: CharacterRig) -> Node2D:
+	return rig.script_lift()
 
 
 func test_turn_flips_scale_x() -> void:
@@ -323,7 +323,7 @@ func test_scared_returns_to_rest() -> void:
 	var rig := _rig()
 	Actions.run(host, rig, {"action": "scared"}, PAGE, {})
 	assert_eq(rig.state, &"esperar")
-	var root := _root_of(rig)
+	var root := _lift(rig)
 	var max_dx := 0.0
 	for i in 20:
 		await wait_seconds(0.03)
@@ -343,7 +343,7 @@ func test_scared_calm_does_not_shake() -> void:
 	assert_eq(rig.state, &"esperar")
 	for i in 10:
 		await wait_process_frames(1)
-		assert_eq(_root_of(rig).position.x, 0.0, "en calma no tiembla")
+		assert_eq(_lift(rig).position.x, 0.0, "en calma no tiembla")
 
 
 func test_two_cues_same_actor_end_at_rest() -> void:
@@ -354,11 +354,11 @@ func test_two_cues_same_actor_end_at_rest() -> void:
 	var top := 0.0
 	for i in 10:
 		await wait_seconds(0.03)
-		top = minf(top, _root_of(rig).position.y)
+		top = minf(top, _lift(rig).position.y)
 	assert_lt(top * rig.scale.y, -40.0, "salta aunque esté caminando")
 	await wait_seconds(1.0)
 	assert_almost_eq(rig.position, Vector2(800, 400), Vector2(0.5, 0.5), "llega a destino")
-	assert_almost_eq(_root_of(rig).position.y, 0.0, 0.001, "y en el piso")
+	assert_almost_eq(_lift(rig).position.y, 0.0, 0.001, "y en el piso")
 	assert_almost_eq(rig.scale, Vector2.ONE, Vector2(0.001, 0.001))
 
 
@@ -369,7 +369,7 @@ func test_two_cues_same_tappable_end_at_rest() -> void:
 	Actions.run(host, t, {"action": "jump", "time": 0.6}, PAGE, {})
 	await wait_seconds(1.0)
 	assert_almost_eq(t.position, Vector2(450, 200), Vector2(0.5, 0.5), "llega a destino")
-	assert_almost_eq(t._art.position, Vector2.ZERO, Vector2(0.001, 0.001), "y en el piso")
+	assert_almost_eq((t.script_lift() as Control).position, Vector2.ZERO, Vector2(0.001, 0.001), "y en el piso")
 
 
 func test_celebrate_dances_then_idles() -> void:
@@ -431,7 +431,7 @@ func test_move_to_moves_without_walking() -> void:
 
 func test_bounce_twice_in_place() -> void:
 	var t := _tappable()
-	var art: Control = t._art
+	var art := t.script_lift() as Control
 	Actions.run(host, t, {"action": "bounce"}, PAGE, {})
 	var ups := 0
 	var was_up := false
@@ -507,3 +507,36 @@ func test_calm_mode_skips_shakes_and_bounces() -> void:
 		assert_eq(s.rotation, 0.0)
 		assert_eq(s.position, Vector2(100, 100))
 		assert_eq(s.scale, Vector2.ONE)
+
+
+# --- Capa propia del guion (review ronda 1) -----------------------------------
+
+## Un cue con `do: [jump, walk_to]`: empezar a caminar (estado caminar, que
+## reinicia el cuerpo del rig) no le borra el salto.
+func test_jump_then_walk_in_same_cue_keeps_the_jump() -> void:
+	var rig := _rig()  # en (100, 400)
+	Actions.run(host, rig, {"action": "jump", "time": 0.5}, PAGE, {})
+	Actions.run(host, rig, {"action": "walk_to", "x": 0.8, "time": 0.8}, PAGE, {})
+	var top := 0.0
+	for i in 15:
+		await wait_seconds(0.03)
+		top = minf(top, _lift(rig).position.y)
+	assert_lt(top * rig.scale.y, -40.0, "el salto llega a su altura")
+	await wait_seconds(1.0)
+	assert_almost_eq(rig.position, Vector2(800, 400), Vector2(0.5, 0.5), "termina en el destino")
+	assert_almost_eq(_lift(rig).position.y, 0.0, 0.001, "y en el piso")
+
+
+## La sombra no salta: el guion levanta el cuerpo, no al rig entero.
+func test_rig_shadow_stays_on_ground_during_jump() -> void:
+	var rig := _rig()
+	var shadow := rig.get_node("Sombra") as Node2D
+	var ground := shadow.global_position
+	Actions.run(host, rig, {"action": "jump", "time": 0.5}, PAGE, {})
+	var top := 0.0
+	for i in 10:
+		await wait_seconds(0.03)
+		top = minf(top, _lift(rig).position.y)
+		assert_eq(shadow.global_position, ground, "la sombra queda en el piso")
+	assert_lt(top, -40.0, "mientras el cuerpo sube")
+	assert_false(shadow.get_parent() == _lift(rig), "la sombra no cuelga de la capa del guion")
