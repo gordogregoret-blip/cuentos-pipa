@@ -35,29 +35,18 @@
       "characters": [
         {
           "id": "pipa",
-          "x": 0.3,
+          "x": 0.34,
           "y": 0.66,
-          "scale": 0.45,
-          "state": "sorpresa"
+          "scale": 0.45
         },
         {
           "id": "bubu",
-          "x": 0.13,
+          "x": 0.1,
           "y": 0.66,
           "scale": 0.42
         }
       ],
       "tappables": [
-        {
-          "id": "huevo",
-          "art": "art/huevo.svg",
-          "x": 0.5,
-          "y": 0.6,
-          "size": 200,
-          "anim": "grow",
-          "sfx": "sfx/brillo.ogg",
-          "word": "¡Brilla! El huevo"
-        },
         {
           "id": "puerta",
           "art": "art/puerta_verde.svg",
@@ -67,6 +56,17 @@
           "anim": "wiggle",
           "sfx": "sfx/puerta.ogg",
           "word": "La puerta verde"
+        },
+        {
+          "id": "huevo",
+          "art": "art/huevo.svg",
+          "x": 0.72,
+          "y": 0.5,
+          "size": 200,
+          "anim": "grow",
+          "sfx": "sfx/brillo.ogg",
+          "word": "¡Brilla! El huevo",
+          "hidden": true
         },
         {
           "id": "fido",
@@ -88,6 +88,133 @@
           "sfx": "sfx/campanita.ogg",
           "word": "¡Una huella dorada!",
           "flag": "huella_1"
+        }
+      ],
+      "cues": [
+        {
+          "on": "juegan",
+          "at": 0.05,
+          "do": [
+            {
+              "actor": "bubu",
+              "action": "jump"
+            },
+            {
+              "actor": "fido",
+              "action": "jump",
+              "delay": 0.2
+            }
+          ]
+        },
+        {
+          "on": "clic",
+          "at": 0.25,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "puerta"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "puerta"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "puerta"
+            },
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa"
+            }
+          ]
+        },
+        {
+          "on": "rodando",
+          "at": 0.4,
+          "do": [
+            {
+              "actor": "huevo",
+              "action": "appear"
+            }
+          ]
+        },
+        {
+          "on": "pum",
+          "at": 0.45,
+          "do": [
+            {
+              "actor": "huevo",
+              "action": "roll_to",
+              "x": 0.46,
+              "y": 0.62,
+              "time": 1.8
+            }
+          ]
+        },
+        {
+          "on": "pies",
+          "at": 0.62,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "jump"
+            },
+            {
+              "actor": "pipa",
+              "action": "look_at",
+              "target": "huevo"
+            }
+          ]
+        },
+        {
+          "on": "enorme",
+          "at": 0.75,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "contento"
+            },
+            {
+              "actor": "bubu",
+              "action": "look_at",
+              "target": "huevo"
+            },
+            {
+              "actor": "fido",
+              "action": "look_at",
+              "target": "huevo"
+            },
+            {
+              "actor": "bubu",
+              "action": "walk_to",
+              "x": 0.23
+            },
+            {
+              "actor": "fido",
+              "action": "walk_to",
+              "x": 0.58
+            }
+          ]
+        },
+        {
+          "on": "brilla",
+          "at": 0.92,
+          "do": [
+            {
+              "actor": "pipa",
+              "action": "face",
+              "state": "sorpresa"
+            },
+            {
+              "actor": "bubu",
+              "action": "jump"
+            }
+          ]
         }
       ],
       "next": "p2"

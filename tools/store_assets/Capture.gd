@@ -3,6 +3,12 @@ extends Node
 ## xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1920x1080 \
 ##     res://tools/store_assets/Capture.tscn -- --scene story --story res://stories/dino \
 ##     --page p1 --out build/store/p1.png [--wait 1.5] [--level simple] [--age 6]
+## --at 1,3,5: además de la final, una captura a cada segundo de la lista
+##     (build/store/p1_1.png, build/store/p1_3.png…), para revisar un guion animado.
+## --movie true: no guarda PNG; corre `--wait` segundos y sale. Para grabar con
+##     Movie Maker: godot … --write-movie p1.avi --fixed-fps 30 res://…/Capture.tscn
+##     -- --scene story --page p1 --level cuento --wait 15 --movie true
+##     (Movie Maker graba la ventana principal: sin --size, con --resolution).
 
 var _args := {}
 
@@ -47,11 +53,33 @@ func _run() -> void:
 		target = sv
 	else:
 		get_tree().root.add_child(node)
-	await get_tree().create_timer(float(_args.get("wait", "1.2"))).timeout
+	var out := String(_args.get("out", "build/capture.png"))
+	var wait := float(_args.get("wait", "1.2"))
+	var elapsed := 0.0
+	for s in _stills():
+		if s >= wait:
+			break
+		await get_tree().create_timer(s - elapsed).timeout
+		elapsed = s
+		await _save(target, "%s_%s.%s" % [out.get_basename(), String.num(s), out.get_extension()])
+	await get_tree().create_timer(maxf(0.0, wait - elapsed)).timeout
+	if _args.get("movie", "false") != "true":
+		await _save(target, out)
+	get_tree().quit()
+
+
+## Segundos de `--at`, ordenados.
+func _stills() -> Array[float]:
+	var out: Array[float] = []
+	for part in String(_args.get("at", "")).split(",", false):
+		out.append(float(part))
+	out.sort()
+	return out
+
+
+func _save(target: Viewport, path: String) -> void:
 	await RenderingServer.frame_post_draw
 	var img := target.get_texture().get_image()
-	var out := String(_args.get("out", "build/capture.png"))
-	DirAccess.make_dir_recursive_absolute(out.get_base_dir())
-	img.save_png(out)
-	print("captura: ", out, " ", img.get_size())
-	get_tree().quit()
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	img.save_png(path)
+	print("captura: ", path, " ", img.get_size())

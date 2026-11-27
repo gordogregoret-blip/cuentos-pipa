@@ -18,7 +18,7 @@ shot() {  # shot <WxH> <out.png> <args...>
 
 SCENES=(
   "01_plaza|--scene library --seeds 3 --endings paso_a_paso,rex_gigante_bueno --wait 2"
-  "02_huevo|--scene story --page p1 --wait 2.4 --level cuento"
+  "02_huevo|--scene story --page p1 --wait 13.5 --level cuento"
   "03_rex|--scene story --page b3 --step 3 --wait 3 --level cuento"
   "04_decision|--scene story --page p2 --step 2 --cards 1 --wait 2.2 --level cuento"
   "05_lumi|--scene story --page a3 --step 3 --hint 1 --wait 2.4 --level simple"

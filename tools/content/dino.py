@@ -17,11 +17,23 @@ def T(simple, cuento, aventura):
     return {"simple": simple, "cuento": cuento, "aventura": aventura}
 
 
-def tap(id, art, x, y, size, anim, sfx, word, flag=None):
+def tap(id, art, x, y, size, anim, sfx, word, flag=None, hidden=False):
     d = {"id": id, "art": art, "x": x, "y": y, "size": size, "anim": anim, "sfx": f"sfx/{sfx}.ogg", "word": word}
     if flag:
         d["flag"] = flag
+    if hidden:
+        d["hidden"] = True
     return d
+
+
+def do(actor, action, **params):
+    """Una acción del guion de la página (ver `cues` en docs/story-schema.md)."""
+    return {"actor": actor, "action": action, **params}
+
+
+def cue(on, at, *acts):
+    """Cue: cuando el relato dice `on` (o, si no la dice, al llegar a `at`) pasan `acts`."""
+    return {"on": on, "at": at, "do": list(acts)}
 
 
 def ch(id, x, y, scale=0.42, state=None, flip=False):
@@ -54,12 +66,32 @@ pages["p1"] = {
         "pum, pum, pum, y frena a los pies de Pipa. ¿Una pelota? No… ¡es un huevo! Y de pronto… "
         "¡brilla!"),
     "pendant": [{"color": "violeta", "at": 0.92}],
-    "characters": [ch("pipa", 0.3, 0.66, 0.45, "sorpresa"), ch("bubu", 0.13, 0.66, 0.42)],
+    # Pipa arranca tranquila (la sorpresa llega con el "¡Clic!") y más al centro, para
+    # que Bubu pueda acercarse sin taparla.
+    "characters": [ch("pipa", 0.34, 0.66, 0.45), ch("bubu", 0.1, 0.66, 0.42)],
     "tappables": [
-        tap("huevo", "art/huevo.svg", 0.5, 0.6, 200, "grow", "brillo", "¡Brilla! El huevo"),
+        # La puerta va antes que el huevo: el huevo sale por delante de ella.
         tap("puerta", "art/puerta_verde.svg", 0.72, 0.4, 260, "wiggle", "puerta", "La puerta verde"),
+        tap("huevo", "art/huevo.svg", 0.72, 0.5, 200, "grow", "brillo", "¡Brilla! El huevo", hidden=True),
         tap("fido", "cast:fido", 0.86, 0.6, 260, "hop", "guau", "¡Guau! Fido"),
         huella("huella_1", 0.6, 0.22),
+    ],
+    # Puesta (nivel cuento): cada acción cae sobre la palabra que la nombra.
+    "cues": [
+        cue("juegan", 0.05, do("bubu", "jump"), do("fido", "jump", delay=0.2)),
+        cue("clic", 0.25,
+            do("pipa", "look_at", target="puerta"), do("bubu", "look_at", target="puerta"),
+            do("fido", "look_at", target="puerta"), do("pipa", "face", state="sorpresa")),
+        cue("rodando", 0.4, do("huevo", "appear")),
+        # Llega justo con "frena" (1.8 s después del primer "pum").
+        cue("pum", 0.45, do("huevo", "roll_to", x=0.46, y=0.62, time=1.8)),
+        cue("pies", 0.62, do("pipa", "jump"), do("pipa", "look_at", target="huevo")),
+        # Pipa, contenta con el huevo; así la sorpresa de "¡brilla!" se vuelve a notar.
+        cue("enorme", 0.75,
+            do("pipa", "face", state="contento"),
+            do("bubu", "look_at", target="huevo"), do("fido", "look_at", target="huevo"),
+            do("bubu", "walk_to", x=0.23), do("fido", "walk_to", x=0.58)),
+        cue("brilla", 0.92, do("pipa", "face", state="sorpresa"), do("bubu", "jump")),
     ],
     "next": "p2",
 }
