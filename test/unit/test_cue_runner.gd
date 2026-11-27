@@ -457,3 +457,26 @@ func test_face_mid_walk_survives_walk_end() -> void:
 	cues.finish()
 	assert_eq(_pipa().state, &"contento", "la caminata no pisa la cara pedida")
 	assert_eq(_tap("fido").rig.state, &"idle", "caminar solo termina en idle")
+
+
+## Una cara pedida en pleno vuelo no la pisa el aterrizaje; un vuelo solo
+## termina en idle.
+func test_face_mid_flight_survives_landing() -> void:
+	await _open_with([
+		{"at": 0.0, "do": [{"actor": "pipa", "action": "fly_to", "x": 0.7, "y": 0.4, "time": 2.0}]},
+		{"at": 0.5, "do": [{"actor": "pipa", "action": "face", "state": "sorpresa"}]},
+	])
+	var cues := p.page_view.cues
+	cues.on_word(0, 0.0, 1.0)
+	cues.on_word(0, 0.55, 1.0)
+	assert_eq(_pipa().state, &"sorpresa")
+	cues.finish()
+	assert_eq(_pipa().state, &"sorpresa", "el aterrizaje no pisa la cara pedida")
+
+
+func test_plain_fly_ends_idle() -> void:
+	await _open_with([{"at": 0.0, "do": [{"actor": "pipa", "action": "fly_to", "x": 0.7, "time": 2.0}]}])
+	var cues := p.page_view.cues
+	cues.on_word(0, 0.0, 1.0)
+	cues.finish()
+	assert_eq(_pipa().state, &"idle", "un vuelo solo termina en idle")

@@ -291,7 +291,8 @@ static func _fly_to(owner: Node, actor: Node, act: Dictionary, page_size: Vector
 		actor.set("position", dest)
 		if rig != null and is_instance_valid(rig):
 			rig.rest_arms()
-			rig.set_state(&"idle"))
+			# Vuela en idle: si alguien le pidió otra cara en el aire, la deja.
+			_back_from(rig, &"idle", &"idle"))
 	return t
 
 
