@@ -30,6 +30,12 @@ func _ready() -> void:
 	for key in ["calm", "easy_font"]:
 		if _args.has(key):
 			Store.data["settings"][key] = _args[key] == "true"
+	# La app pausa el relato al perder el foco (bien en el celular). La ventana
+	# de captura suele abrirse sin foco y el relato quedaría quieto: acá no se pausa.
+	Audio.paused_changed.connect(func(is_paused: bool) -> void:
+		if is_paused:
+			Audio.resume_all.call_deferred())
+	Audio.resume_all()
 	# Si algo falla y _run no llega a quit(), igual se cierra.
 	get_tree().create_timer(float(_args.get("wait", "1.2")) + 20.0).timeout.connect(func() -> void:
 		push_error("captura: tiempo agotado")
