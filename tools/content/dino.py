@@ -478,13 +478,45 @@ pages["p5_pasos"] = p5("art/bg_cascada.svg", T(
     "Pipa mira la escalera de piedras y dice: “Vamos paso a paso”. ¡Hop! Una piedra. ¡Hop! Otra. "
     "¡Hop! Y otra más. Cuando se cansan, se sientan un ratito y respiran hondo. Bubu abraza el "
     "huevo para que no se caiga. Uf, cuántas piedras… ¡pero llegan arriba de todo!"),
-    [ch("pipa", 0.3, 0.6, 0.38), ch("bubu", 0.16, 0.74, 0.38)],
-    [tap("piedra", "art/piedra.svg", 0.45, 0.7, 160, "bounce", "paso", "¡Hop! Un paso"),
-     tap("huevo", "art/huevo.svg", 0.58, 0.45, 150, "grow", "brillo", "El huevo brilla"),
-     tap("fido", "cast:fido", 0.72, 0.62, 280, "hop", "guau", "¡Guau! Fido")])
+    # En este fondo el pasto arranca en 0.72 (el texto va arriba): suben en
+    # diagonal por la ladera, de abajo a la izquierda hacia Fido, que los espera
+    # arriba. La piedra es el primer escalón. Bubu se queda con el huevo y sube al final.
+    [ch("pipa", 0.3, 0.95, 0.38), ch("bubu", 0.15, 0.96, 0.36)],
+    [tap("piedra", "art/piedra.svg", 0.4, 0.91, 170, "bounce", "paso", "¡Hop! Un paso"),
+     tap("huevo", "art/huevo.svg", 0.23, 0.9, 110, "grow", "brillo", "El huevo brilla"),
+     tap("fido", "cast:fido", 0.82, fido_y(240, 0.76), 240, "hop", "guau", "¡Guau! Fido")])
 pages["p5_pasos"]["next"] = "p6_pasos"
 pages["p5_pasos"]["secret_next"] = "s6"
 pages["p5_pasos"]["text_position"] = "top"  # abajo están Bubu, la piedra y Fido
+# Simple (8.4 s) arranca con "¡Hop!" y no dice "uf", "caiga" ni el tercer
+# "¡Hop!": caen por `at` entre "Otra piedra" y "Bubu", y antes de "¡Llegan!".
+pages["p5_pasos"]["cues"] = [
+    cue("vamos", 0.0, do("pipa", "look_at", target="piedra"), do("pipa", "face", state="pensar"),
+        do("bubu", "look_at", target="piedra")),
+    cue("dice", 0.0, do("pipa", "face", state="hablar"), do("bubu", "nod")),
+    # Los tres "¡Hop!": un salto por escalón, cada uno más arriba.
+    cue("hop", 0.02, do("pipa", "walk_to", x=0.4, y=0.88, time=0.6), do("pipa", "jump"),
+        do("piedra", "bounce", delay=0.5)),
+    cue("piedra", 0.17, do("fido", "jump"), do("fido", "face", state="contento")),
+    cue("hop", 0.29, do("pipa", "walk_to", x=0.53, y=0.83, time=0.6), do("pipa", "jump")),
+    cue("otra", 0.42, do("fido", "wave"), do("bubu", "look_at", target="pipa")),
+    cue("hop", 0.5, do("pipa", "walk_to", x=0.66, y=0.78, time=0.6), do("pipa", "jump"),
+        do("pipa", "face", state="contento")),
+    # "Bubu abraza el huevo para que no se caiga": se le arrima y el huevo se tambalea.
+    cue("bubu", 0.56, do("bubu", "hug", target="huevo", time=0.8),
+        do("pipa", "look_at", target="bubu")),
+    cue("huevo", 0.66, do("huevo", "glow")),
+    cue("caiga", 0.7, do("huevo", "wobble"), do("bubu", "face", state="sorpresa")),
+    # "Uf, cuántas piedras…": Bubu sube con el huevo, de a saltitos.
+    cue("uf", 0.74,
+        do("bubu", "walk_to", x=0.53, y=0.84, time=1.4), do("bubu", "jump", delay=0.1),
+        do("bubu", "jump", delay=0.8), do("bubu", "face", state="esperar"),
+        do("huevo", "move_to", x=0.59, y=0.79, time=1.4)),
+    cue("llegan", 0.76, do("fido", "jump"), do("pipa", "look_at", target="fido")),
+    cue("todo", 0.8, do("pipa", "celebrate"), do("fido", "celebrate"),
+        do("bubu", "face", state="contento", delay=0.6), do("huevo", "bounce", delay=0.6)),
+    cue("feliz", 0.96, do("pipa", "face", state="contento")),
+]
 
 pages["p5_brachi"] = p5("art/bg_cascada.svg", T(
     "Pipa le pide ayuda a Brachi. Brachi baja su cuello largo. ¡Todos suben! Pipa está feliz.",
@@ -494,12 +526,50 @@ pages["p5_brachi"] = p5("art/bg_cascada.svg", T(
     "ayudas a subir, por favor?”. Brachi sonríe: “¡Claro que sí!”. Baja su cuello larguísimo "
     "hasta el pasto. Pipa, Fido y Bubu se suben con cuidado y… ¡wiii! ¡Arriba, arriba, hasta la "
     "cascada!"),
-    [ch("pipa", 0.22, 0.66, 0.4), ch("fido", 0.33, 0.66, 0.34)],
-    [tap("brachi", "art/brachi.svg", 0.62, 0.42, 380, "float", "hojas", "Gracias, Brachi"),
-     tap("huevo", "art/huevo.svg", 0.42, 0.5, 150, "grow", "brillo", "El huevo brilla"),
-     tap("bubu", "cast:bubu", 0.1, 0.62, 200, "hop", "abrazo", "¡Arriba, Bubu!")])
+    # Brachi es grande (más alto que la pantalla a la mitad) y pisa el pasto en
+    # 0.76. Los personajes van detrás de los tocables: al subirse a su lomo el
+    # cuerpo les tapa las patas (como Tina en a3). El huevo va después de Brachi
+    # para que quede a la vista arriba.
+    [ch("pipa", 0.22, 0.76, 0.4), ch("fido", 0.33, 0.76, 0.34)],
+    [tap("brachi", "art/brachi.svg", 0.72, 0.46, 640, "float", "hojas", "Gracias, Brachi"),
+     tap("huevo", "art/huevo.svg", 0.43, 0.7, 120, "grow", "brillo", "El huevo brilla"),
+     tap("bubu", "cast:bubu", 0.1, fido_y(220, 0.76), 220, "hop", "abrazo", "¡Arriba, Bubu!")])
 pages["p5_brachi"]["next"] = "p6_brachi"
 pages["p5_brachi"]["secret_next"] = "s6"
+# Simple (7.3 s) no dice "respira", "favor", "claro", "pasto", "wiii", "arriba"
+# ni "cascada": caen por `at` en su lugar ("Brachi." 0.27, "baja" 0.48,
+# "suben" 0.76, "Pipa está feliz" 0.88).
+pages["p5_brachi"]["cues"] = [
+    # "Pipa respira hondo": se infla y se desinfla mirando a Brachi.
+    cue("respira", 0.0, do("pipa", "look_at", target="brachi"),
+        do("pipa", "grow", scale=1.08, time=0.8), do("pipa", "grow", scale=1.0, time=0.8, delay=0.9)),
+    cue("brachi", 0.16, do("pipa", "walk_to", x=0.52, time=1.2), do("pipa", "face", state="hablar"),
+        do("fido", "look_at", target="brachi"), do("bubu", "look_at", target="brachi")),
+    cue("favor", 0.3, do("brachi", "wobble")),
+    cue("claro", 0.36, do("brachi", "bounce"), do("pipa", "face", state="contento"),
+        do("fido", "jump", delay=0.2)),
+    # "Brachi baja el cuello hasta el pasto": se agacha sin despegarse del suelo.
+    cue("baja", 0.48, do("brachi", "shrink", scale=0.88, time=1.2),
+        do("brachi", "move_to", y=0.5, time=1.2)),
+    cue("pasto", 0.58, do("pipa", "face", state="sorpresa"), do("bubu", "face", state="sorpresa")),
+    # "Todos se suben": saltan al lomo; el huevo, con Pipa.
+    cue("todos", 0.73,
+        do("pipa", "walk_to", x=0.675, y=0.64, time=0.7), do("pipa", "jump", delay=0.2),
+        do("fido", "walk_to", x=0.72, y=0.64, time=0.7, delay=0.1), do("fido", "jump", delay=0.3),
+        do("bubu", "walk_to", x=0.63, y=fido_y(220, 0.64), time=0.7, delay=0.2),
+        do("bubu", "jump", delay=0.4),
+        do("huevo", "move_to", x=0.7, y=0.55, time=0.7, delay=0.1)),
+    # "¡wiii! ¡Arriba, arriba!": Brachi se levanta con los tres encima.
+    cue("wiii", 0.86,
+        do("brachi", "grow", scale=1.0, time=0.8), do("brachi", "move_to", y=0.46, time=0.8),
+        do("pipa", "move_to", y=0.61, time=0.8), do("fido", "move_to", y=0.61, time=0.8),
+        do("bubu", "move_to", y=fido_y(220, 0.61), time=0.8), do("huevo", "move_to", y=0.52, time=0.8),
+        do("pipa", "jump"), do("fido", "jump", delay=0.1), do("bubu", "jump", delay=0.2),
+        do("pipa", "face", state="contento"), do("fido", "face", state="contento"),
+        do("bubu", "face", state="contento")),
+    cue("cascada", 0.97, do("pipa", "celebrate"), do("fido", "jump"), do("bubu", "jump", delay=0.15),
+        do("huevo", "glow")),
+]
 
 pages["p5_rex"] = p5("art/bg_montana.svg", T(
     "Van con Rex. ¡Ay! Los dinosaurios se esconden. Pipa dice: “Rex es nuestro amigo”. Pipa está "
@@ -509,12 +579,46 @@ pages["p5_rex"] = p5("art/bg_montana.svg", T(
     "Rex camina con pasitos cortos, tap, tap, tap. ¡Ay! Los otros dinosaurios corren a esconderse "
     "detrás de las piedras. Rex se agacha, baja la cabeza y saluda bajito: “Hola…”. Pipa explica: "
     "“Es Rex, nuestro amigo. Nos mostró el camino”. Y uno a uno, salen a saludar."),
-    [ch("pipa", 0.22, 0.66, 0.4), ch("bubu", 0.09, 0.66, 0.38)],
-    [tap("rex", "art/rex.svg", 0.62, 0.45, 400, "wiggle", "rugido_suave", "Rex saluda"),
-     tap("piedra", "art/piedra.svg", 0.82, 0.6, 150, "bounce", "paso", "Una piedra"),
-     tap("fido", "cast:fido", 0.36, 0.62, 280, "hop", "guau", "¡Guau! Fido")])
+    # Llegan todos desde la izquierda, Rex adelante. Los otros dinosaurios (Tina
+    # y Brachi, dibujos sin toque) están a la derecha: Tina se esconde detrás de
+    # la piedra (los personajes van detrás de los tocables) y Brachi se va.
+    [ch("bubu", -0.3, 0.66, 0.38), ch("pipa", -0.18, 0.66, 0.4),
+     ch(TINA, 0.68, 0.66, 0.36), ch("art/brachi.svg", 0.9, 0.66, 0.4)],
+    [tap("rex", "art/rex.svg", -0.08, 0.47, 380, "wiggle", "rugido_suave", "Rex saluda"),
+     tap("piedra", "art/piedra.svg", 0.82, 0.62, 220, "bounce", "paso", "Una piedra"),
+     tap("fido", "cast:fido", -0.3, fido_y(260), 260, "hop", "guau", "¡Guau! Fido")])
 pages["p5_rex"]["next"] = "p6_rex"
 pages["p5_rex"]["secret_next"] = "s6"
+# Simple (8.7 s) arranca con "Van con Rex": la entrada va por `at` 0. No dice
+# "tap", "agacha", "saluda", "uno", "salen" ni "saludar": Rex se agacha junto a
+# "Pipa dice" y los otros salen a saludar con "Pipa está feliz".
+pages["p5_rex"]["cues"] = [
+    cue(None, 0.0,
+        do("rex", "walk_to", x=0.5, time=2.6),
+        do("fido", "walk_to", x=0.33, time=2.4, delay=0.3),
+        do("pipa", "walk_to", x=0.22, time=2.4, delay=0.4),
+        do("bubu", "walk_to", x=0.1, time=2.4, delay=0.5)),
+    # "tap, tap, tap": pasitos cortos.
+    cue("tap", 0.1, do("rex", "bounce")),
+    # "¡Ay! Los otros dinosaurios se esconden": Tina detrás de la piedra, Brachi se va.
+    cue("ay", 0.23,
+        do(TINA, "move_to", x=0.83, time=0.8), do("art/brachi.svg", "move_to", x=1.25, time=1.4),
+        do("pipa", "face", state="sorpresa"), do("pipa", "look_at", target="piedra"),
+        do("fido", "look_at", target="piedra")),
+    cue("esconden", 0.43, do("rex", "wobble"), do("pipa", "look_at", target="rex"),
+        do("bubu", "face", state="triste")),
+    # "Rex se agacha y saluda bajito".
+    cue("agacha", 0.53, do("rex", "shrink", scale=0.88, time=0.8)),
+    cue("saluda", 0.58, do("rex", "wobble")),
+    # "Pipa dice: ¡Es Rex, nuestro amigo!".
+    cue("pipa", 0.49, do("pipa", "walk_to", x=0.6, time=1.2), do("pipa", "face", state="hablar")),
+    cue("amigo", 0.78, do("pipa", "point_at", target="rex"), do("rex", "grow", scale=1.0),
+        do("bubu", "face", state="contento"), do("fido", "jump")),
+    # "Y uno a uno, salen a saludar".
+    cue("uno", 0.88, do(TINA, "move_to", x=0.73, time=1.0), do("pipa", "face", state="contento")),
+    cue("salen", 0.92, do("art/brachi.svg", "move_to", x=0.92, time=1.2), do(TINA, "bounce", delay=0.6)),
+    cue("saludar", 0.97, do("rex", "bounce"), do("fido", "wave"), do("bubu", "jump")),
+]
 
 pages["p5_amigo"] = p5("art/bg_montana.svg", T(
     "Rex los espera abajo. ¡Snif, snif! Fido encuentra el nido. ¡Lo encontraron! Pipa está feliz.",
@@ -523,12 +627,42 @@ pages["p5_amigo"] = p5("art/bg_montana.svg", T(
     "Rex se queda abajo, junto a un árbol: “Los espero aquí”. Pipa, Fido y Bubu suben solos la "
     "montaña. ¡Snif, snif! Fido sigue un olor por aquí, por allá… ¿Será detrás de esa roca? ¡Sí! "
     "Ahí está el nido de mamá Ptera. Pipa ya sabe qué hará después: presentarle a Rex."),
-    [ch("pipa", 0.24, 0.66, 0.4), ch("bubu", 0.11, 0.66, 0.38)],
-    [tap("nido", "art/nido.svg", 0.62, 0.5, 260, "grow", "hojas", "El nido"),
-     tap("fido", "cast:fido", 0.4, 0.6, 280, "hop", "olfato", "¡Snif, snif! Fido huele"),
-     tap("rex_lejos", "art/rex.svg", 0.84, 0.6, 180, "wiggle", "rugido_suave", "Rex espera")])
+    # Arrancan abajo a la izquierda, junto a Rex; suben hacia la derecha y Rex
+    # se queda. El nido está escondido entre las rocas hasta el "¡Sí!".
+    [ch("pipa", 0.27, 0.74, 0.4), ch("bubu", 0.16, 0.76, 0.38)],
+    [tap("nido", "art/nido.svg", 0.78, 0.6, 240, "grow", "hojas", "El nido", hidden=True),
+     tap("fido", "cast:fido", 0.37, fido_y(260, 0.74), 260, "hop", "olfato", "¡Snif, snif! Fido huele"),
+     tap("rex_lejos", "art/rex.svg", 0.06, 0.63, 200, "wiggle", "rugido_suave", "Rex espera")])
 pages["p5_amigo"]["next"] = "p6_amigo"
 pages["p5_amigo"]["secret_next"] = "s6"
+# Simple (8.6 s) no dice "espero", "suben", "sigue", "será", "sí" ni "rocas":
+# caen por `at` entre "espera abajo" y "¡Lo encontraron!".
+pages["p5_amigo"]["cues"] = [
+    cue("rex", 0.0, do("rex_lejos", "wobble"),
+        do("pipa", "look_at", target="rex_lejos"), do("bubu", "look_at", target="rex_lejos"),
+        do("fido", "look_at", target="rex_lejos")),
+    # "Los espero aquí": Rex se queda; ellos lo saludan.
+    cue("espero", 0.12, do("rex_lejos", "bounce"), do("pipa", "wave"), do("bubu", "wave", delay=0.2)),
+    # "Pipa, Fido y Bubu suben la montaña".
+    cue("suben", 0.18,
+        do("fido", "walk_to", x=0.52, y=fido_y(260, 0.62), time=2.2),
+        do("pipa", "walk_to", x=0.42, y=0.62, time=2.3, delay=0.1),
+        do("bubu", "walk_to", x=0.31, y=0.63, time=2.4, delay=0.2)),
+    # "¡Snif, snif!": Fido baja la nariz dos veces.
+    cue("snif", 0.21, do("fido", "nod", delay=0.4), do("fido", "nod", delay=1.2)),
+    cue("sigue", 0.56, do("fido", "walk_to", x=0.62, time=0.9), do("pipa", "look_at", target="fido")),
+    # "¿Será por aquí?": mira para atrás y vuelve.
+    cue("sera", 0.62, do("fido", "turn"), do("pipa", "face", state="pensar")),
+    # "¡Sí! Entre las rocas está el nido".
+    cue("si", 0.66, do("fido", "turn"), do("fido", "jump", delay=0.25),
+        do("nido", "appear"), do("nido", "glow", delay=0.4),
+        do("pipa", "face", state="sorpresa"), do("pipa", "look_at", target="nido"),
+        do("bubu", "look_at", target="nido")),
+    cue("rocas", 0.76, do("pipa", "walk_to", x=0.51, time=0.9), do("bubu", "walk_to", x=0.41, time=1.0),
+        do("pipa", "face", state="contento", delay=0.9), do("bubu", "face", state="contento", delay=0.9)),
+    cue("encontraron", 0.92, do("pipa", "jump"), do("bubu", "jump", delay=0.15),
+        do("fido", "jump", delay=0.3)),
+]
 
 
 def p6(ending_id, title, bg, text, characters, taps):
@@ -536,11 +670,31 @@ def p6(ending_id, title, bg, text, characters, taps):
             "ending": {"id": ending_id, "title": title}, "next": "p7"}
 
 
-TAPS_NIDO = [
-    tap("mama", "art/mama_ptera.svg", 0.62, 0.38, 360, "float", "aleteo", "Mamá Ptera"),
-    tap("bebe", "art/ptera_bebe.svg", 0.5, 0.6, 170, "hop", "pio", "¡Pío! La ptera bebé"),
-    tap("nido", "art/nido.svg", 0.78, 0.6, 200, "grow", "hojas", "El nido"),
-]
+def nido_taps(nx, mama_x, mama_y, huevo_x=None, huevo_y=None, mama_size=330):
+    """Huevo, nido, ptera bebé (escondida hasta el "¡crac!") y mamá Ptera.
+    El huevo va antes que el nido: el borde del nido le tapa la base. Sin
+    `huevo_x` el huevo arranca adentro del nido. La voz del huevo ("El huevo
+    brilla") es la misma de las P5 (vo/<página>_tap_huevo.ogg, copiada)."""
+    hx = nx if huevo_x is None else huevo_x
+    hy = 0.56 if huevo_y is None else huevo_y
+    return [
+        tap("huevo", "art/huevo.svg", hx, hy, 120, "grow", "brillo", "El huevo brilla"),
+        tap("nido", "art/nido.svg", nx, 0.63, 220, "grow", "hojas", "El nido"),
+        tap("bebe", "art/ptera_bebe.svg", nx, 0.54, 160, "hop", "pio", "¡Pío! La ptera bebé", hidden=True),
+        tap("mama", "art/mama_ptera.svg", mama_x, mama_y, mama_size, "float", "aleteo", "Mamá Ptera"),
+    ]
+
+
+def crac(crac2_at):
+    """"¡Crac, crac!": el huevo se rompe (el segundo "crac" lo sacude otra vez)."""
+    return [cue("crac", 0.0, do("huevo", "hatch")), cue("crac", crac2_at, do("huevo", "wobble"))]
+
+
+def sale(at, *more):
+    """"Sale una ptera bebé": el huevo se va y aparece la bebé."""
+    return cue("sale", at, do("huevo", "disappear", time=0.3), do("bebe", "appear"),
+               do("bebe", "bounce", delay=0.5), *more)
+
 
 pages["p6_pasos"] = p6("paso_a_paso", "Paso a paso se llega lejos", "art/bg_nido.svg", T(
     "Mamá Ptera recibe su huevo. ¡Crac, crac! Sale una ptera bebé. ¡Pío! Paso a paso se llega "
@@ -550,7 +704,30 @@ pages["p6_pasos"] = p6("paso_a_paso", "Paso a paso se llega lejos", "art/bg_nido
     "Mamá Ptera busca y busca su huevo. Pipa se lo da. “¡Mi huevo!”. Entonces… ¡crac, crac, crac! "
     "Sale una ptera bebé que estira las alas: “¡Pío!”. Mamá Ptera dice: “Gracias por subir, "
     "piedra por piedra”. Pipa mira la escalera larguísima. Paso a paso se llega lejos."),
-    EQUIPO, TAPS_NIDO)
+    # Mamá Ptera llega volando desde arriba a la derecha; el huevo, en el suelo
+    # junto a Fido, va al nido con "huevo".
+    EQUIPO, nido_taps(0.74, 1.2, 0.12, huevo_x=0.47, huevo_y=0.6))
+# Simple (8.8 s) no dice "abre", "mira" ni "sonríe": caen por `at` (abrir las
+# alas con "recibe"; Pipa mira atrás entre "¡Pío!" y "Paso a paso").
+pages["p6_pasos"]["cues"] = [
+    cue("mama", 0.0, do("mama", "fly_to", x=0.56, y=0.3, time=1.8),
+        do("pipa", "look_at", target="mama"), do("fido", "look_at", target="mama"),
+        do("bubu", "look_at", target="mama")),
+    cue("abre", 0.19, do("mama", "grow", scale=1.15, time=0.6), do("pipa", "face", state="sorpresa")),
+    cue("huevo", 0.26, do("huevo", "move_to", x=0.74, y=0.56, time=0.6), do("pipa", "point_at", target="nido"),
+        do("mama", "bounce", delay=0.9), do("fido", "look_at", target="nido"),
+        do("bubu", "look_at", target="nido")),
+    *crac(0.45),
+    sale(0.53, do("mama", "grow", scale=1.0), do("fido", "face", state="sorpresa"),
+         do("bubu", "face", state="sorpresa")),
+    cue("pio", 0.73, do("bebe", "jump"), do("pipa", "face", state="contento"),
+        do("fido", "jump", delay=0.2), do("bubu", "face", state="contento")),
+    # "Pipa mira la escalera larguísima y sonríe": mira para atrás y vuelve.
+    cue("mira", 0.78, do("pipa", "turn"), do("pipa", "face", state="pensar")),
+    cue("sonrie", 0.82, do("pipa", "turn"), do("pipa", "face", state="contento")),
+    cue("paso", 0.84, do("bubu", "nod"), do("fido", "nod", delay=0.2)),
+    cue("lejos", 0.96, do("pipa", "jump"), do("bebe", "bounce"), do("mama", "bounce", delay=0.2)),
+]
 
 pages["p6_brachi"] = p6("pedir_ayuda", "Pedir ayuda es de valientes", "art/bg_nido.svg", T(
     "Brachi los deja junto al nido. ¡Crac, crac! Sale una ptera bebé. Pedir ayuda es de "
@@ -561,7 +738,36 @@ pages["p6_brachi"] = p6("pedir_ayuda", "Pedir ayuda es de valientes", "art/bg_ni
     "sus alas. ¡Crac, crac! Sale una ptera bebé: “¡Pío!”. Pipa abraza el cuello de Brachi: "
     "“Gracias. Solos no podíamos subir”. Brachi mueve la cola, contento. Pedir ayuda es de "
     "valientes."),
-    EQUIPO, TAPS_NIDO[:2] + [tap("brachi", "art/brachi.svg", 0.85, 0.42, 300, "float", "hojas", "Brachi")])
+    # Llegan en el lomo de Brachi (su cuerpo les tapa las patas) y se bajan.
+    [ch("bubu", 0.79, 0.56, 0.36), ch("pipa", 0.84, 0.56, 0.38), ch("fido", 0.89, 0.56, 0.32)],
+    nido_taps(0.62, 0.4, 0.28) + [tap("brachi", "art/brachi.svg", 0.85, 0.4, 560, "float", "hojas", "Brachi")])
+# Simple (7.6 s) no dice "pío", "abraza", "gracias" ni "solos": el abrazo y el
+# "gracias" caen por `at` antes de "Pedir ayuda".
+pages["p6_brachi"]["cues"] = [
+    cue("brachi", 0.0, do("brachi", "shrink", scale=0.92, time=0.8),
+        do("pipa", "face", state="contento"), do("bubu", "face", state="contento")),
+    # "los deja": se bajan de un salto hacia la izquierda.
+    cue("deja", 0.13,
+        do("bubu", "walk_to", x=0.12, y=0.66, time=1.4), do("bubu", "jump"),
+        do("pipa", "walk_to", x=0.25, y=0.66, time=1.4, delay=0.15), do("pipa", "jump", delay=0.15),
+        do("fido", "walk_to", x=0.37, y=0.66, time=1.4, delay=0.3), do("fido", "jump", delay=0.3)),
+    cue("nido", 0.23, do("nido", "bounce"), do("mama", "bounce", delay=0.3),
+        do("pipa", "look_at", target="nido", delay=1.6), do("fido", "look_at", target="nido", delay=1.7),
+        do("bubu", "look_at", target="nido", delay=1.5)),
+    *crac(0.45),
+    sale(0.54, do("pipa", "face", state="sorpresa"), do("fido", "face", state="sorpresa")),
+    cue("pio", 0.66, do("bebe", "jump"), do("fido", "jump", delay=0.2), do("fido", "face", state="contento")),
+    # "Pipa abraza el cuello de Brachi: Gracias. Solos no podíamos": se le arrima
+    # (sin `hug`: Brachi es grande y la taparía con el cuerpo).
+    cue("abraza", 0.7, do("pipa", "walk_to", x=0.7, time=1.2), do("pipa", "face", state="contento", delay=1.2),
+        do("brachi", "grow", scale=1.0)),
+    cue("gracias", 0.74, do("brachi", "bounce")),
+    cue("solos", 0.76, do("pipa", "shake_head")),
+    # "Pedir ayuda es de valientes" (aventura: "Brachi mueve la cola, contento").
+    cue("pedir", 0.78, do("brachi", "wobble"), do("bubu", "nod")),
+    cue("valientes", 0.94, do("bubu", "jump"), do("fido", "jump", delay=0.15),
+        do("bebe", "bounce"), do("mama", "bounce", delay=0.2)),
+]
 
 pages["p6_rex"] = p6("rex_gigante_bueno", "Rex, el gigante bueno", "art/bg_nido.svg", T(
     "Rex lleva el huevo con cuidado. ¡Crac, crac! Sale una ptera bebé. Rex es un gigante bueno.",
@@ -572,8 +778,30 @@ pages["p6_rex"] = p6("rex_gigante_bueno", "Rex, el gigante bueno", "art/bg_nido.
     "grandes los ojos. ¡Un tiranosaurio! Pero Rex baja la cabeza y dice: “Esto es tuyo”. ¡Crac, "
     "crac! Sale una ptera bebé: “¡Pío!”. Todos los dinosaurios aplauden. ¡Rex es un gigante "
     "bueno!"),
-    [ch("pipa", 0.22, 0.66, 0.4), ch("fido", 0.34, 0.66, 0.34)],
-    TAPS_NIDO[:2] + [tap("rex", "art/rex.svg", 0.85, 0.48, 360, "hop", "rugido_suave", "Rex, el gigante bueno")])
+    # Rex trae el huevo en las manos (el huevo va después de Rex: se dibuja
+    # encima) hasta el nido; mamá Ptera espera arriba a la derecha.
+    [ch("pipa", 0.2, 0.66, 0.4), ch("fido", 0.32, 0.66, 0.34)],
+    [tap("nido", "art/nido.svg", 0.82, 0.63, 220, "grow", "hojas", "El nido"),
+     tap("bebe", "art/ptera_bebe.svg", 0.82, 0.54, 160, "hop", "pio", "¡Pío! La ptera bebé", hidden=True),
+     tap("mama", "art/mama_ptera.svg", 0.84, 0.24, 290, "float", "aleteo", "Mamá Ptera"),
+     tap("rex", "art/rex.svg", 0.47, 0.48, 360, "hop", "rugido_suave", "Rex, el gigante bueno"),
+     tap("huevo", "art/huevo.svg", 0.54, 0.52, 110, "grow", "brillo", "El huevo brilla")])
+# Simple (8.1 s) dice "Rex lleva el huevo con cuidado. ¡Crac, crac!": no dice
+# "mamá", "tiranosaurio", "dice" ni "tuyo", que caen juntos antes del "¡Crac!".
+pages["p6_rex"]["cues"] = [
+    cue("rex", 0.0, do("rex", "walk_to", x=0.66, time=1.8), do("huevo", "move_to", x=0.73, time=1.8),
+        do("pipa", "look_at", target="rex"), do("fido", "look_at", target="rex")),
+    cue("nido", 0.24, do("huevo", "move_to", x=0.82, y=0.55, time=0.4)),
+    cue("mama", 0.25, do("mama", "grow", scale=1.15, time=0.5)),
+    cue("tiranosaurio", 0.26, do("mama", "scared"), do("pipa", "face", state="sorpresa")),
+    cue("dice", 0.27, do("rex", "shrink", scale=0.9, time=0.6)),
+    cue("tuyo", 0.28, do("huevo", "glow")),
+    *crac(0.5),
+    sale(0.63, do("mama", "grow", scale=1.0), do("rex", "grow", scale=1.0)),
+    cue("rex", 0.85, do("rex", "bounce"), do("bebe", "jump"), do("pipa", "face", state="contento"),
+        do("fido", "jump"), do("fido", "face", state="contento")),
+    cue("bueno", 0.97, do("pipa", "celebrate"), do("mama", "bounce")),
+]
 
 pages["p6_amigo"] = p6("amigo_nuevo", "Hacer un amigo nuevo", "art/bg_nido.svg", T(
     "¡Crac, crac! Sale una ptera bebé. Pipa le presenta a Rex a mamá Ptera. ¡Hola, Rex! Ahora son "
@@ -583,7 +811,27 @@ pages["p6_amigo"] = p6("amigo_nuevo", "Hacer un amigo nuevo", "art/bg_nido.svg",
     "Pipa le da el huevo a mamá Ptera. ¡Crac, crac! Sale una ptera bebé: “¡Pío!”. Luego Pipa "
     "dice: “Quiero presentarte a alguien. Es grande, pero es tímido, y nos mostró el camino”. Rex "
     "se asoma despacito. Mamá Ptera sonríe: “¡Hola, Rex!”. ¡Ahora todos tienen un amigo nuevo!"),
-    EQUIPO, TAPS_NIDO[:2] + [tap("rex", "art/rex.svg", 0.85, 0.5, 340, "wiggle", "rugido_suave", "Rex saluda")])
+    # El huevo ya está en el nido (simple arranca con "¡Crac!"). Rex espera fuera
+    # de cuadro a la derecha y se asoma cuando Pipa lo presenta.
+    EQUIPO, nido_taps(0.6, 0.44, 0.28) + [tap("rex", "art/rex.svg", 1.12, 0.5, 340, "wiggle", "rugido_suave", "Rex saluda")])
+# Simple (7.8 s) arranca con "¡Crac, crac!" y no dice "da", "alguien", "tímido"
+# ni "amigo" (dice "amigos"): caen por `at` en su lugar.
+pages["p6_amigo"]["cues"] = [
+    cue("da", 0.0, do("pipa", "walk_to", x=0.5, time=1.0), do("pipa", "point_at", target="huevo", delay=1.0),
+        do("mama", "bounce", delay=0.8)),
+    *crac(0.15),
+    sale(0.2, do("pipa", "look_at", target="bebe"), do("fido", "look_at", target="bebe"),
+         do("bubu", "look_at", target="bebe"), do("pipa", "face", state="sorpresa")),
+    cue("pipa", 0.42, do("pipa", "face", state="hablar"), do("pipa", "look_at", target="mama")),
+    cue("alguien", 0.55, do("pipa", "point_at", target="rex")),
+    # "Rex se asoma, tímido".
+    cue("rex", 0.57, do("rex", "walk_to", x=0.86, time=1.6), do("fido", "look_at", target="rex"),
+        do("bubu", "look_at", target="rex")),
+    cue("timido", 0.62, do("rex", "wobble", delay=0.6)),
+    cue("hola", 0.79, do("mama", "bounce"), do("bebe", "jump"), do("rex", "bounce", delay=0.3),
+        do("pipa", "face", state="contento"), do("bubu", "face", state="contento")),
+    cue("amigo", 0.92, do("pipa", "celebrate"), do("fido", "jump"), do("bubu", "jump", delay=0.15)),
+]
 
 pages["s6"] = {
     "background": "art/bg_cielo.svg",
@@ -597,12 +845,37 @@ pages["s6"] = {
         "ptera bebé lo intenta. Un aleteo, dos aleteos, tres aleteos… ¡fiuuu! ¡Vuela! Y mamá "
         "Ptera vuela a su lado."),
     "pendant": [{"color": "amarillo", "at": 0.92}],
-    "characters": [ch("pipa", 0.25, 0.6, 0.42, "contento"), ch("bubu", 0.1, 0.66, 0.38)],
+    "characters": [ch("pipa", 0.25, 0.66, 0.42, "contento"), ch("bubu", 0.1, 0.66, 0.38)],
+    # El huevo en el suelo, entre Pipa y Fido; la bebé sale de ahí y vuela.
     "tappables": [
-        tap("bebe", "art/ptera_bebe.svg", 0.55, 0.35, 220, "float", "aleteo", "¡Vuela, ptera bebé!"),
-        tap("mama", "art/mama_ptera.svg", 0.78, 0.28, 300, "float", "aleteo", "Mamá Ptera"),
-        tap("nube", "art/nube.svg", 0.4, 0.15, 220, "float", "viento", "Una nube"),
-        tap("fido", "cast:fido", 0.6, 0.6, 280, "hop", "guau", "¡Guau! Fido"),
+        tap("huevo", "art/huevo.svg", 0.44, 0.6, 130, "grow", "brillo", "El huevo brilla"),
+        tap("bebe", "art/ptera_bebe.svg", 0.44, 0.56, 200, "float", "aleteo", "¡Vuela, ptera bebé!", hidden=True),
+        tap("mama", "art/mama_ptera.svg", 0.8, 0.28, 300, "float", "aleteo", "Mamá Ptera"),
+        tap("nube", "art/nube.svg", 0.36, 0.15, 220, "float", "viento", "Una nube"),
+        tap("fido", "cast:fido", 0.62, fido_y(260), 260, "hop", "guau", "¡Guau! Fido"),
+    ],
+    # Simple (8.3 s) no dice "abre", "arriba", "abajo", "aleteo(s)" ni "vuela":
+    # la clase de vuelo cae por `at` en "Pipa le enseña a volar".
+    "cues": [
+        cue("huellas", 0.07, do("huevo", "glow"), do("pipa", "look_at", target="huevo"),
+            do("bubu", "look_at", target="huevo"), do("fido", "look_at", target="huevo")),
+        cue("brillan", 0.17, do("huevo", "grow", scale=1.1), do("pipa", "face", state="sorpresa")),
+        cue("crac", 0.24, do("huevo", "hatch")),
+        sale(0.41, do("pipa", "face", state="contento")),
+        cue("pipa", 0.56, do("pipa", "walk_to", x=0.33, time=0.8)),
+        # "Pipa abre las alas: Mira, así: arriba y abajo".
+        cue("abre", 0.64, do("pipa", "wave")),
+        cue("arriba", 0.68, do("pipa", "jump")),
+        cue("abajo", 0.72, do("pipa", "wave"), do("bebe", "look_at", target="pipa")),
+        cue("aleteo", 0.75, do("bebe", "jump")),
+        cue("aleteos", 0.77, do("bebe", "jump")),
+        # "¡fiuuu! ¡La ptera bebé vuela!" (aventura: "Y mamá Ptera vuela a su lado").
+        cue("fiuuu", 0.79, do("bebe", "fly_to", x=0.52, y=0.32, time=1.0),
+            do("pipa", "face", state="sorpresa"), do("fido", "look_at", target="bebe"),
+            do("bubu", "look_at", target="bebe")),
+        cue("vuela", 0.96, do("bebe", "fly_to", x=0.64, y=0.24, time=1.2),
+            do("mama", "fly_to", x=0.8, y=0.2, time=1.4, delay=0.2),
+            do("pipa", "celebrate"), do("bubu", "jump"), do("fido", "jump", delay=0.15)),
     ],
     "ending": {"id": "secreto_volar", "title": "La ptera bebé aprende a volar", "secret": True},
     "next": "p7",
@@ -621,11 +894,32 @@ pages["p7"] = {
         "las hojas, y Pipa respira tranquila. “Cuando conoces lo distinto, el miedo se va y llega "
         "un amigo”."),
     "pendant": [{"color": "verde", "at": 0.65}],
-    "characters": EQUIPO,
+    # Vuelven por la izquierda; Pipa trae la semilla en la mano.
+    "characters": [ch("pipa", -0.1, 0.66), ch("fido", 0.02, 0.66, 0.36), ch("bubu", -0.24, 0.66, 0.4)],
     "tappables": [
-        tap("semilla", "art/semilla.svg", 0.6, 0.3, 160, "grow", "campanita", "Una semilla de luz"),
+        tap("semilla", "art/semilla.svg", -0.06, 0.5, 120, "grow", "campanita", "Una semilla de luz"),
         tap("puerta", "art/puerta_verde.svg", 0.78, 0.42, 240, "wiggle", "puerta", "La puerta verde"),
         tap("arbol", "art/arbol_plaza.svg", 0.5, 0.42, 260, "wiggle", "hojas", "El Árbol de las Puertas"),
+    ],
+    # Simple (7 s) no dice "respira", "clic", "distinto" ni "llega": caen por
+    # `at` con "Pipa está tranquila". El "¡Clic!" de la puerta solo lo dice aventura.
+    "cues": [
+        cue(None, 0.0,
+            do("fido", "walk_to", x=0.37, time=2.0), do("pipa", "walk_to", x=0.24, time=2.0),
+            do("bubu", "walk_to", x=0.11, time=2.0), do("semilla", "move_to", x=0.28, time=2.0),
+            do("pipa", "face", state="contento")),
+        cue("clic", 0.15, do("puerta", "wobble"), do("bubu", "look_at", target="puerta")),
+        # "Pipa planta una semilla de luz en el Árbol": la lleva hasta las hojas.
+        cue("planta", 0.33, do("pipa", "walk_to", x=0.4, time=1.0), do("pipa", "look_at", target="arbol"),
+            do("fido", "walk_to", x=0.27, time=1.0),
+            do("semilla", "move_to", x=0.49, y=0.3, time=1.4, delay=0.3),
+            do("fido", "look_at", target="arbol"), do("bubu", "look_at", target="arbol")),
+        cue("luz", 0.5, do("semilla", "glow")),
+        cue("arbol", 0.73, do("arbol", "glow"), do("arbol", "wobble"), do("semilla", "grow", scale=1.2)),
+        cue("respira", 0.84, do("pipa", "grow", scale=1.08, time=0.8),
+            do("pipa", "grow", scale=1.0, time=0.8, delay=0.9)),
+        cue("distinto", 0.95, do("bubu", "nod"), do("fido", "nod", delay=0.2)),
+        cue("llega", 0.97, do("pipa", "jump"), do("fido", "jump", delay=0.15), do("bubu", "jump", delay=0.3)),
     ],
     "closing": True,
 }
