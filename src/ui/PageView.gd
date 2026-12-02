@@ -35,6 +35,7 @@ func build(story: StoryData, pid: String) -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.texture = _tex(p.get("background", ""))
+	bg.material = ambient_material(data.asset(p.get("background", ""))) if p.get("background", "") != "" else null
 	add_child(bg)
 	_apply_scene_tint(bg.texture)
 	for ch in p.get("characters", []):
@@ -139,6 +140,22 @@ static func scene_tint_of(tex: Texture2D) -> Color:
 		for x in 16:
 			sum += img.get_pixel(x, y)
 	return Color(sum.r / 256.0, sum.g / 256.0, sum.b / 256.0, 1.0)
+
+
+const AMBIENT := preload("res://art/shaders/ambient.gdshader")
+
+
+## Agua y pasto con movimiento leve si el fondo trae máscara (<fondo>_amb.png);
+## con Motion.reduced queda quieto (strength 0).
+static func ambient_material(bg_path: String) -> ShaderMaterial:
+	var mask := Art.load_tex(bg_path.get_basename() + "_amb.png")
+	if mask == null:
+		return null
+	var m := ShaderMaterial.new()
+	m.shader = AMBIENT
+	m.set_shader_parameter("mask", mask)
+	m.set_shader_parameter("strength", 0.0 if Motion.reduced else 1.0)
+	return m
 
 
 ## Global para painted/bend/ambient (painted_inc.gdshaderinc).

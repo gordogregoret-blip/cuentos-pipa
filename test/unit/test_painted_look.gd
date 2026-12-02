@@ -73,3 +73,33 @@ func test_shadow_is_soft_gradient() -> void:
 		assert_not_null(g)
 		if g:
 			assert_eq(g.fill, GradientTexture2D.FILL_RADIAL)
+
+
+## Ambiente: agua y pasto se mueven apenas en los fondos que traen máscara
+## (<fondo>_amb.png: R = agua, G = pasto).
+const RIO := "res://test/fixtures/stories/mini/art/rio.svg"
+
+
+func test_ambient_only_with_mask() -> void:
+	var m := PageView.ambient_material(RIO)
+	assert_true(m is ShaderMaterial, "fondo con máscara")
+	if m:
+		assert_eq(m.shader.resource_path, "res://art/shaders/ambient.gdshader")
+		assert_not_null(m.get_shader_parameter("mask"))
+	assert_null(PageView.ambient_material("res://test/fixtures/stories/mini/art/fondo.svg"))
+	var pv := PageView.new()
+	add_child_autofree(pv)
+	pv.build(StoryData.load_from(MINI), "p1")
+	assert_null((pv.get_node("Fondo") as TextureRect).material, "sin máscara, sin material")
+
+
+func test_ambient_off_in_calm() -> void:
+	Motion.reduced = true
+	var m := PageView.ambient_material(RIO)
+	Motion.reduced = false
+	assert_not_null(m)
+	if m:
+		assert_eq(m.get_shader_parameter("strength"), 0.0)
+	var on := PageView.ambient_material(RIO)
+	if on:
+		assert_eq(on.get_shader_parameter("strength"), 1.0)
