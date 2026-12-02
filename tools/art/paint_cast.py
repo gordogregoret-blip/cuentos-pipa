@@ -46,6 +46,21 @@ PROMPTS = {
             "round belly, short arms, pointy ears",
     "coneja": "a cute round chubby bunny character standing upright on two legs like a plush toy, front view, "
               "round belly, short arms, long ears",
+    # Criaturas de los cuentos (tools/art/creatures.py): peluches para chicos chicos.
+    "rex": "a cute round chubby baby t-rex dinosaur character standing upright like a soft plush toy for "
+           "toddlers, green with a cream belly, tiny arms, short thick tail, kind face, front view",
+    "brachi": "a cute chubby baby brachiosaurus dinosaur like a soft plush toy for toddlers, light blue with a "
+              "pale belly, long neck, small round head, four short legs, short tail, side view",
+    "tina": "a cute chubby baby triceratops dinosaur like a soft plush toy for toddlers, peach orange body, round "
+            "pink frill, three small cream horns, four short legs, short tail, side view",
+    "mama_ptera": "a cute round chubby mother pterodactyl character like a soft plush toy for toddlers, lilac "
+                  "purple with a cream belly, wide rounded wings spread open, short crest, front view",
+    "ptera_bebe": "a tiny cute round chubby baby pterodactyl like a soft plush toy for toddlers, soft pink with a "
+                  "cream belly, small rounded wings spread open, short crest, front view",
+    "coco": "a cute round chubby yellow duckling character like a soft plush toy for toddlers, small wings at "
+            "its sides, little orange feet, front view",
+    "kiko": "a cute round chubby rooster character like a soft plush toy for toddlers, cream feathers, small red "
+            "comb, green tail feathers, small wings, little orange feet, front view",
 }
 STYLE = ("full body, standing, traditional watercolor illustration from a classic children's picture book, "
          "visible soft brush strokes, wet-on-wet watercolor washes, pigment granulation, colored pencil "

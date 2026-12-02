@@ -1,0 +1,32 @@
+{
+  "cast": {
+    "brachi": {
+      "denoise": 0.75,
+      "seed": 3
+    },
+    "coco": {
+      "denoise": 0.75,
+      "seed": 7
+    },
+    "kiko": {
+      "denoise": 0.75,
+      "seed": 11
+    },
+    "mama_ptera": {
+      "denoise": 0.75,
+      "seed": 11
+    },
+    "ptera_bebe": {
+      "denoise": 0.75,
+      "seed": 7
+    },
+    "rex": {
+      "denoise": 0.75,
+      "seed": 3
+    },
+    "tina": {
+      "denoise": 0.75,
+      "seed": 3
+    }
+  }
+}
