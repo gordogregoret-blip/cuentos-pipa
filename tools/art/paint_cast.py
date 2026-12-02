@@ -163,7 +163,7 @@ def _skin_fill(pa: np.ndarray, known: np.ndarray, hole: np.ndarray, base: np.nda
     return base * (1 - soft) + smooth * soft
 
 
-def cut(painted: Image.Image, layers: list, size: tuple[int, int], face_px: int, write: bool) -> None:
+def cut(painted: Image.Image, layers: list, size: tuple[int, int], face_px: int) -> dict[str, Image.Image]:
     W, H = size
     alphas = [np.asarray(l[5].getchannel("A"), dtype=np.float32) / 255 for l in layers]
     face = np.zeros((H, W), np.uint8)
@@ -178,6 +178,15 @@ def cut(painted: Image.Image, layers: list, size: tuple[int, int], face_px: int,
                 m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
             face |= m
     pa = np.asarray(painted.convert("RGB"))
+    pieces: dict[str, Image.Image] = {}
+    whole_vec = np.zeros(pa.shape, np.float32)
+    whole_vis = np.zeros(pa.shape[:2], bool)
+    for (pn, stem, im, world, kind, layer), al in zip(layers, alphas):
+        if kind != "face":
+            v = np.asarray(layer.convert("RGB"), np.float32)
+            whole_vec = np.where((al > 0.5)[..., None], v, whole_vec)
+            whole_vis |= al > 0.5
+    anchor = _gain(pa.astype(np.float32), whole_vec, whole_vis & (face == 0))
     done = set()
     for i, (pn, stem, im, world, kind, layer) in enumerate(layers):
         if kind == "face" or stem in done:
@@ -189,11 +198,7 @@ def cut(painted: Image.Image, layers: list, size: tuple[int, int], face_px: int,
             if layers[j][4] != "face":
                 above |= alphas[j] > 0.5
         hole = (mine & above) | (mine & (face > 0) if pn == "cabeza_sprite" else np.zeros_like(mine))
-        # Lo tapado se inventa desde lo visible de la MISMA pieza.
-        known = mine & ~hole
-        src = pa.copy()
-        src[~known] = 0
-        fill = cv2.inpaint(src, (~known).astype(np.uint8) * 255, 7, cv2.INPAINT_TELEA)
+        known, fill = _repaint_piece(pa, np.asarray(layer.convert("RGB"), np.float32), mine & ~hole, anchor)
         if pn == "cabeza_sprite":
             # La cara: promedio suave de la piel de alrededor (sin vetas).
             fh = mine & (face > 0)
@@ -202,12 +207,46 @@ def cut(painted: Image.Image, layers: list, size: tuple[int, int], face_px: int,
             for ci in range(1, n):  # cada ojo y la boca por separado
                 comp = lab == ci
                 out = _skin_fill(pa, known, comp, out)
-            fill = out.astype(np.uint8)
+            fill = np.clip(out, 0, 255).astype(np.uint8)
         piece = Image.fromarray(fill).transform(im.size, Image.AFFINE, world, Image.BICUBIC).convert("RGBA")
         piece.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(0.6)))
-        piece.save(OUT / f"{stem}.png")
-        if write:
-            piece.save(CAST / f"{stem}.png")
+        pieces[stem] = piece
+    return pieces
+
+
+def _gain(paf: np.ndarray, vec: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    """Tono de la pintura respecto del dibujo (por canal), sin contar el papel."""
+    m = mask & ~((paf.min(axis=2) > 225) & (vec.min(axis=2) < 200))
+    if m.sum() < 30:
+        return np.ones(3, np.float32)
+    return np.clip(np.median(paf[m] / np.maximum(vec[m], 8.0), axis=0), 0.5, 1.5)
+
+
+def _repaint_piece(pa: np.ndarray, vec: np.ndarray, visible: np.ndarray,
+                   anchor: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Lo que la IA pintó parecido al dibujo se queda; lo tapado, o lo que dejó
+    en papel o de otro color, sale del color del dibujo corregido por el tono de
+    la pintura de esa pieza, con la textura de la pintura encima."""
+    paf = pa.astype(np.float32)
+    # El tono de la pieza no se aleja mucho del de todo el personaje: una pieza
+    # que la IA casi no pintó (brazo lavado) no arrastra su color.
+    lo, hi = (anchor * 0.88, anchor * 1.14) if anchor is not None else (0.5, 1.5)
+    gain = np.clip(_gain(paf, vec, visible), lo, hi)
+    agree = visible & (np.abs(paf - vec * gain).sum(axis=2) < 90)
+    gain = np.clip(_gain(paf, vec, agree), lo, hi)
+    # Grano de acuarela sin bordes (los bordes serían de la pieza de adelante).
+    detail = np.clip(paf - cv2.GaussianBlur(paf, (0, 0), 5), -10, 10)
+    recolor = np.clip(vec * gain + detail, 0, 255)
+    # Si la pieza quedó bien pintada en buena parte, lo tapado se continúa desde
+    # su propia pintura; si casi no se pintó, manda el color del dibujo.
+    trust = float(np.clip(agree.sum() / max(visible.sum(), 1) * 2.0, 0.0, 1.0))
+    if trust > 0:
+        src = pa.copy()
+        src[~agree] = 0
+        telea = cv2.inpaint(src, (~agree).astype(np.uint8) * 255, 7, cv2.INPAINT_TELEA).astype(np.float32)
+        recolor = telea * trust + recolor * (1 - trust)
+    keep = cv2.GaussianBlur(agree.astype(np.float32), (0, 0), 2)[..., None] * agree[..., None]
+    return agree, (paf * keep + recolor * (1 - keep)).astype(np.uint8)
 
 
 def main() -> None:
@@ -251,7 +290,10 @@ def main() -> None:
             whole = painted.copy()
             whole.putalpha(comp.getchannel("A"))
             whole.save(OUT / f"{name}_painted{args.tag}.png")
-        cut(painted, layers, (W, H), args.face, args.write)
+        for stem, piece in cut(painted, layers, (W, H), args.face).items():
+            piece.save(OUT / f"{stem}.png")
+            if args.write:
+                piece.save(CAST / f"{stem}.png")
         print(name, "ok", W, H)
 
 
