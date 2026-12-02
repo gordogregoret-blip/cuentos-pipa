@@ -12,6 +12,8 @@ var tappables: Array = []
 var pipa: CharacterRig
 var pendant: PendantView
 var life: PageLife  # entradas, gestos, reacciones, cámara lenta y ambiente
+const TINT_AMOUNT := 0.35
+var scene_tint: Color = Color.WHITE  # color medio del fondo, global de los shaders pintados
 var cues: CueRunner  # el guion de acciones sincronizado con el relato
 
 
@@ -34,6 +36,7 @@ func build(story: StoryData, pid: String) -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.texture = _tex(p.get("background", ""))
 	add_child(bg)
+	_apply_scene_tint(bg.texture)
 	for ch in p.get("characters", []):
 		_add_character(ch)
 	for def in p.get("tappables", []):
@@ -118,3 +121,28 @@ func _tex(rel: String) -> Texture2D:
 		return null
 	var path := data.asset(rel)
 	return Art.load_tex(path)
+
+
+## Color medio del fondo: la luz de la escena que toman personajes y objetos.
+static func scene_tint_of(tex: Texture2D) -> Color:
+	if tex == null:
+		return Color.WHITE
+	var img := tex.get_image()
+	if img == null:
+		return Color.WHITE
+	img = img.duplicate()
+	if img.is_compressed():
+		img.decompress()
+	img.resize(16, 16, Image.INTERPOLATE_BILINEAR)
+	var sum := Color(0, 0, 0, 0)
+	for y in 16:
+		for x in 16:
+			sum += img.get_pixel(x, y)
+	return Color(sum.r / 256.0, sum.g / 256.0, sum.b / 256.0, 1.0)
+
+
+## Global para painted/bend/ambient (painted_inc.gdshaderinc).
+func _apply_scene_tint(tex: Texture2D) -> void:
+	scene_tint = scene_tint_of(tex)
+	RenderingServer.global_shader_parameter_set(&"scene_tint", scene_tint)
+	RenderingServer.global_shader_parameter_set(&"tint_amount", TINT_AMOUNT)

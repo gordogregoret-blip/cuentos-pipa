@@ -15,7 +15,6 @@ const STATES: Array[StringName] = [&"idle", &"hablar", &"contento", &"triste", &
 const QUIRKS: Array[String] = ["aletear", "orejas", "bostezo", "saltito", "curioso"]
 const QUIRK_MIN_S := 6.0
 const QUIRK_MAX_S := 12.0
-const SHADOW_COLOR := Color(0.29, 0.18, 0.13, 0.16)
 const STEP_SECONDS := 0.2
 const SURPRISE_EYES := 1.28
 const BREATH_SECONDS := 2.2
@@ -390,16 +389,32 @@ func _gesture_for(seconds: float) -> void:
 
 
 func _add_shadow() -> void:
+	# Sombra de contacto difusa (no un óvalo duro): más oscura bajo los pies.
 	var size: Vector2 = _def.get("shadow", Vector2(300, 40))
-	var shadow := Polygon2D.new()
+	var shadow := Sprite2D.new()
 	shadow.name = "Sombra"
-	var pts := PackedVector2Array()
-	for i in 28:
-		var a := TAU * float(i) / 28.0
-		pts.append(Vector2(cos(a) * size.x / 2.0, sin(a) * size.y / 2.0 + 18.0))
-	shadow.polygon = pts
-	shadow.color = SHADOW_COLOR
+	shadow.texture = _soft_shadow_texture()
+	shadow.scale = Vector2(size.x * 1.25, size.y * 1.6) / 128.0
+	shadow.position = Vector2(0, 14)
 	add_child(shadow)
+
+
+static var _shadow_tex: GradientTexture2D
+
+
+static func _soft_shadow_texture() -> GradientTexture2D:
+	if _shadow_tex == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+		g.colors = PackedColorArray([Color(0.2, 0.13, 0.08, 0.42), Color(0.2, 0.13, 0.08, 0.22), Color(0.2, 0.13, 0.08, 0.0)])
+		_shadow_tex = GradientTexture2D.new()
+		_shadow_tex.gradient = g
+		_shadow_tex.fill = GradientTexture2D.FILL_RADIAL
+		_shadow_tex.fill_from = Vector2(0.5, 0.5)
+		_shadow_tex.fill_to = Vector2(1.0, 0.5)
+		_shadow_tex.width = 128
+		_shadow_tex.height = 128
+	return _shadow_tex
 
 
 func _on_quirk_timer() -> void:
