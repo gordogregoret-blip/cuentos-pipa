@@ -95,15 +95,22 @@ func is_ken_burns_running() -> bool:
 func _pop_in() -> void:
 	if not Motion.enabled():
 		return
-	var i := 0
+	var nodes: Array[Node2D] = []
 	for n in page.characters.values():
 		var node := n as Node2D
-		var target := node.scale
-		node.set_meta("rest_scale", target)
-		node.scale = target * POP_FROM
+		node.set_meta("rest_scale", node.scale)
+		node.scale = node.scale * POP_FROM
+		nodes.append(node)
+	# El frame en que se arma la página es largo (decodifica el arte pintado):
+	# si el tween arrancara ahí, ese salto se comería la entrada entera.
+	await get_tree().process_frame
+	var i := 0
+	for node in nodes:
+		if not is_instance_valid(node):
+			continue
 		var t := create_tween()
 		t.tween_interval(POP_STAGGER * i)
-		t.tween_property(node, "scale", target, POP_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(node, "scale", node.get_meta("rest_scale"), POP_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		i += 1
 
 

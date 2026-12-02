@@ -1,0 +1,922 @@
+{
+  "coneja": {
+    "offsets": {
+      "boca_sonrisa.svg": [
+        -30.0,
+        -22.0
+      ],
+      "ceja.svg": [
+        -28.0,
+        -14.0
+      ],
+      "coneja_brazo.svg": [
+        -34.0,
+        -26.0
+      ],
+      "coneja_cabeza.svg": [
+        -182.0,
+        -266.0
+      ],
+      "coneja_cuerpo.svg": [
+        -156.0,
+        -352.0
+      ],
+      "coneja_oreja.svg": [
+        -56.0,
+        -248.0
+      ],
+      "ojo_abierto.svg": [
+        -24.0,
+        -30.0
+      ]
+    },
+    "parts": [
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_izq",
+        "parent": "",
+        "pos": [
+          -135.0,
+          -250.0
+        ],
+        "rot": 0.26,
+        "tex": "coneja_brazo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_der",
+        "parent": "",
+        "pos": [
+          135.0,
+          -250.0
+        ],
+        "rot": -0.26,
+        "tex": "coneja_brazo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cuerpo",
+        "parent": "",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "coneja_cuerpo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza",
+        "parent": "",
+        "pos": [
+          0.0,
+          -310.0
+        ],
+        "rot": 0.0,
+        "tex": ""
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "oreja_izq",
+        "parent": "cabeza",
+        "pos": [
+          -75.0,
+          -235.0
+        ],
+        "rot": -0.21,
+        "tex": "coneja_oreja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "oreja_der",
+        "parent": "cabeza",
+        "pos": [
+          75.0,
+          -235.0
+        ],
+        "rot": 0.21,
+        "tex": "coneja_oreja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza_sprite",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "coneja_cabeza.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_izq",
+        "parent": "cabeza",
+        "pos": [
+          -68.0,
+          -135.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_der",
+        "parent": "cabeza",
+        "pos": [
+          68.0,
+          -135.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": true,
+        "kind": "face",
+        "mirror": false,
+        "name": "ceja_izq",
+        "parent": "cabeza",
+        "pos": [
+          -68.0,
+          -184.0
+        ],
+        "rot": 0.0,
+        "tex": "ceja.svg"
+      },
+      {
+        "hidden": true,
+        "kind": "face",
+        "mirror": false,
+        "name": "ceja_der",
+        "parent": "cabeza",
+        "pos": [
+          68.0,
+          -184.0
+        ],
+        "rot": 0.0,
+        "tex": "ceja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "boca",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          -42.0
+        ],
+        "rot": 0.0,
+        "tex": "boca_sonrisa.svg"
+      }
+    ]
+  },
+  "gato": {
+    "offsets": {
+      "boca_sonrisa.svg": [
+        -30.0,
+        -22.0
+      ],
+      "ceja.svg": [
+        -28.0,
+        -14.0
+      ],
+      "gato_brazo.svg": [
+        -34.0,
+        -26.0
+      ],
+      "gato_cabeza.svg": [
+        -182.0,
+        -266.0
+      ],
+      "gato_cuerpo.svg": [
+        -156.0,
+        -352.0
+      ],
+      "gato_oreja.svg": [
+        -56.0,
+        -150.0
+      ],
+      "ojo_abierto.svg": [
+        -24.0,
+        -30.0
+      ]
+    },
+    "parts": [
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_izq",
+        "parent": "",
+        "pos": [
+          -135.0,
+          -250.0
+        ],
+        "rot": 0.26,
+        "tex": "gato_brazo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_der",
+        "parent": "",
+        "pos": [
+          135.0,
+          -250.0
+        ],
+        "rot": -0.26,
+        "tex": "gato_brazo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cuerpo",
+        "parent": "",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "gato_cuerpo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza",
+        "parent": "",
+        "pos": [
+          0.0,
+          -310.0
+        ],
+        "rot": 0.0,
+        "tex": ""
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "oreja_izq",
+        "parent": "cabeza",
+        "pos": [
+          -105.0,
+          -225.0
+        ],
+        "rot": -0.32,
+        "tex": "gato_oreja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "oreja_der",
+        "parent": "cabeza",
+        "pos": [
+          105.0,
+          -225.0
+        ],
+        "rot": 0.32,
+        "tex": "gato_oreja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza_sprite",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "gato_cabeza.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_izq",
+        "parent": "cabeza",
+        "pos": [
+          -68.0,
+          -135.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_der",
+        "parent": "cabeza",
+        "pos": [
+          68.0,
+          -135.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": true,
+        "kind": "face",
+        "mirror": false,
+        "name": "ceja_izq",
+        "parent": "cabeza",
+        "pos": [
+          -68.0,
+          -184.0
+        ],
+        "rot": 0.0,
+        "tex": "ceja.svg"
+      },
+      {
+        "hidden": true,
+        "kind": "face",
+        "mirror": false,
+        "name": "ceja_der",
+        "parent": "cabeza",
+        "pos": [
+          68.0,
+          -184.0
+        ],
+        "rot": 0.0,
+        "tex": "ceja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "boca",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          -42.0
+        ],
+        "rot": 0.0,
+        "tex": "boca_sonrisa.svg"
+      }
+    ]
+  },
+  "oso": {
+    "offsets": {
+      "boca_sonrisa.svg": [
+        -30.0,
+        -22.0
+      ],
+      "ceja.svg": [
+        -28.0,
+        -14.0
+      ],
+      "ojo_abierto.svg": [
+        -24.0,
+        -30.0
+      ],
+      "oso_brazo.svg": [
+        -34.0,
+        -26.0
+      ],
+      "oso_cabeza.svg": [
+        -182.0,
+        -266.0
+      ],
+      "oso_cuerpo.svg": [
+        -156.0,
+        -352.0
+      ],
+      "oso_oreja.svg": [
+        -56.0,
+        -86.0
+      ]
+    },
+    "parts": [
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_izq",
+        "parent": "",
+        "pos": [
+          -135.0,
+          -250.0
+        ],
+        "rot": 0.26,
+        "tex": "oso_brazo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_der",
+        "parent": "",
+        "pos": [
+          135.0,
+          -250.0
+        ],
+        "rot": -0.26,
+        "tex": "oso_brazo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cuerpo",
+        "parent": "",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "oso_cuerpo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza",
+        "parent": "",
+        "pos": [
+          0.0,
+          -310.0
+        ],
+        "rot": 0.0,
+        "tex": ""
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "oreja_izq",
+        "parent": "cabeza",
+        "pos": [
+          -120.0,
+          -205.0
+        ],
+        "rot": -0.35,
+        "tex": "oso_oreja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "oreja_der",
+        "parent": "cabeza",
+        "pos": [
+          120.0,
+          -205.0
+        ],
+        "rot": 0.35,
+        "tex": "oso_oreja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza_sprite",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "oso_cabeza.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_izq",
+        "parent": "cabeza",
+        "pos": [
+          -68.0,
+          -135.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_der",
+        "parent": "cabeza",
+        "pos": [
+          68.0,
+          -135.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": true,
+        "kind": "face",
+        "mirror": false,
+        "name": "ceja_izq",
+        "parent": "cabeza",
+        "pos": [
+          -68.0,
+          -184.0
+        ],
+        "rot": 0.0,
+        "tex": "ceja.svg"
+      },
+      {
+        "hidden": true,
+        "kind": "face",
+        "mirror": false,
+        "name": "ceja_der",
+        "parent": "cabeza",
+        "pos": [
+          68.0,
+          -184.0
+        ],
+        "rot": 0.0,
+        "tex": "ceja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "boca",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          -42.0
+        ],
+        "rot": 0.0,
+        "tex": "boca_sonrisa.svg"
+      }
+    ]
+  },
+  "perro": {
+    "offsets": {
+      "boca_sonrisa.svg": [
+        -30.0,
+        -22.0
+      ],
+      "ceja.svg": [
+        -28.0,
+        -14.0
+      ],
+      "ojo_abierto.svg": [
+        -24.0,
+        -30.0
+      ],
+      "perro_brazo.svg": [
+        -34.0,
+        -26.0
+      ],
+      "perro_cabeza.svg": [
+        -182.0,
+        -266.0
+      ],
+      "perro_cuerpo.svg": [
+        -156.0,
+        -352.0
+      ],
+      "perro_oreja.svg": [
+        -70.0,
+        -14.0
+      ]
+    },
+    "parts": [
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_izq",
+        "parent": "",
+        "pos": [
+          -135.0,
+          -250.0
+        ],
+        "rot": 0.26,
+        "tex": "perro_brazo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_der",
+        "parent": "",
+        "pos": [
+          135.0,
+          -250.0
+        ],
+        "rot": -0.26,
+        "tex": "perro_brazo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cuerpo",
+        "parent": "",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "perro_cuerpo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza",
+        "parent": "",
+        "pos": [
+          0.0,
+          -310.0
+        ],
+        "rot": 0.0,
+        "tex": ""
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza_sprite",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "perro_cabeza.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "oreja_izq",
+        "parent": "cabeza",
+        "pos": [
+          -150.0,
+          -205.0
+        ],
+        "rot": 0.12,
+        "tex": "perro_oreja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": true,
+        "name": "oreja_der",
+        "parent": "cabeza",
+        "pos": [
+          150.0,
+          -205.0
+        ],
+        "rot": -0.12,
+        "tex": "perro_oreja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_izq",
+        "parent": "cabeza",
+        "pos": [
+          -68.0,
+          -135.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_der",
+        "parent": "cabeza",
+        "pos": [
+          68.0,
+          -135.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": true,
+        "kind": "face",
+        "mirror": false,
+        "name": "ceja_izq",
+        "parent": "cabeza",
+        "pos": [
+          -68.0,
+          -184.0
+        ],
+        "rot": 0.0,
+        "tex": "ceja.svg"
+      },
+      {
+        "hidden": true,
+        "kind": "face",
+        "mirror": false,
+        "name": "ceja_der",
+        "parent": "cabeza",
+        "pos": [
+          68.0,
+          -184.0
+        ],
+        "rot": 0.0,
+        "tex": "ceja.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "boca",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          -42.0
+        ],
+        "rot": 0.0,
+        "tex": "boca_sonrisa.svg"
+      }
+    ]
+  },
+  "pipa": {
+    "offsets": {
+      "ojo_abierto.svg": [
+        -24.0,
+        -30.0
+      ],
+      "pipa_ala.svg": [
+        -82.0,
+        -20.0
+      ],
+      "pipa_cabeza.svg": [
+        -182.0,
+        -300.0
+      ],
+      "pipa_cuerpo.svg": [
+        -200.0,
+        -410.0
+      ],
+      "pipa_pata.svg": [
+        -48.0,
+        -34.0
+      ],
+      "pipa_pico_cerrado.svg": [
+        -46.0,
+        -32.0
+      ]
+    },
+    "parts": [
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "pata_izq",
+        "parent": "",
+        "pos": [
+          -80.0,
+          24.0
+        ],
+        "rot": 0.0,
+        "tex": "pipa_pata.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": true,
+        "name": "pata_der",
+        "parent": "",
+        "pos": [
+          80.0,
+          24.0
+        ],
+        "rot": 0.0,
+        "tex": "pipa_pata.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cuerpo",
+        "parent": "",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "pipa_cuerpo.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "brazo_izq",
+        "parent": "",
+        "pos": [
+          -170.0,
+          -260.0
+        ],
+        "rot": 0.14,
+        "tex": "pipa_ala.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": true,
+        "name": "brazo_der",
+        "parent": "",
+        "pos": [
+          170.0,
+          -260.0
+        ],
+        "rot": -0.14,
+        "tex": "pipa_ala.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza",
+        "parent": "",
+        "pos": [
+          0.0,
+          -330.0
+        ],
+        "rot": 0.0,
+        "tex": ""
+      },
+      {
+        "hidden": false,
+        "kind": "",
+        "mirror": false,
+        "name": "cabeza_sprite",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          0.0
+        ],
+        "rot": 0.0,
+        "tex": "pipa_cabeza.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_izq",
+        "parent": "cabeza",
+        "pos": [
+          -62.0,
+          -55.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "ojo_der",
+        "parent": "cabeza",
+        "pos": [
+          62.0,
+          -55.0
+        ],
+        "rot": 0.0,
+        "tex": "ojo_abierto.svg"
+      },
+      {
+        "hidden": false,
+        "kind": "face",
+        "mirror": false,
+        "name": "boca",
+        "parent": "cabeza",
+        "pos": [
+          0.0,
+          -5.0
+        ],
+        "rot": 0.0,
+        "tex": "pipa_pico_cerrado.svg"
+      }
+    ]
+  }
+}
