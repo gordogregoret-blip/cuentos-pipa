@@ -47,6 +47,8 @@ var _gesture: Tween
 var _loop: Tween  # walking steps or dancing; one at a time
 var _loop_kind: StringName = &""
 var _rng := RandomNumberGenerator.new()
+var _bend_parts: Array[BendPart] = []
+var _last_x := NAN  # para la velocidad horizontal que empuja a las piezas que se doblan
 
 
 func _ready() -> void:
@@ -78,6 +80,21 @@ func _ready() -> void:
 		_quirk_timer.start(_rng.randf_range(QUIRK_MIN_S, QUIRK_MAX_S))
 	_apply_state(&"idle")
 	_start_breathing()
+
+
+func _process(delta: float) -> void:
+	if _bend_parts.is_empty() or delta <= 0.0:
+		return
+	var x := global_position.x
+	var vel := 0.0 if is_nan(_last_x) else (x - _last_x) / delta
+	_last_x = x
+	for bp in _bend_parts:
+		bp.drive(vel, delta)
+
+
+## Orejas, alas y colas que siguen al cuerpo con resortes.
+func bend_parts() -> Array[BendPart]:
+	return _bend_parts
 
 
 func get_part(part_name: String) -> Node2D:
@@ -261,6 +278,13 @@ func _build_part(part: Dictionary) -> void:
 	var tex_path: String = part.get("tex", "")
 	if tex_path == "":
 		node = Node2D.new()
+	elif part.has("follow") or part.has("sway"):
+		var bp := BendPart.new()
+		bp.setup(Art.load_tex(tex_path), CharacterDefs.offset_for(tex_path), _rng.randf() * TAU)
+		bp.follow = part.get("follow", 0.0)
+		bp.sway = part.get("sway", 0.0)
+		_bend_parts.append(bp)
+		node = bp
 	else:
 		var sprite := Sprite2D.new()
 		sprite.texture = Art.load_tex(tex_path)

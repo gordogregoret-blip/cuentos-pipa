@@ -90,8 +90,8 @@ static func _pipa() -> Dictionary:
 			{"name": "pata_izq", "tex": P + "pipa_pata.svg", "pos": Vector2(-80, 24)},
 			{"name": "pata_der", "tex": P + "pipa_pata.svg", "pos": Vector2(80, 24), "mirror": true},
 			{"name": "cuerpo", "tex": P + "pipa_cuerpo.svg"},
-			{"name": "brazo_izq", "tex": P + "pipa_ala.svg", "pos": Vector2(-170, -260), "rot": 0.14},
-			{"name": "brazo_der", "tex": P + "pipa_ala.svg", "pos": Vector2(170, -260), "rot": -0.14, "mirror": true},
+			{"name": "brazo_izq", "tex": P + "pipa_ala.svg", "pos": Vector2(-170, -260), "rot": 0.14, "follow": 0.6, "sway": 0.02},
+			{"name": "brazo_der", "tex": P + "pipa_ala.svg", "pos": Vector2(170, -260), "rot": -0.14, "mirror": true, "follow": 0.6, "sway": 0.02},
 			{"name": "cabeza", "pos": Vector2(0, -330)},
 			{"name": "cabeza_sprite", "parent": "cabeza", "tex": P + "pipa_cabeza.svg"},
 			{"name": "ojo_izq", "parent": "cabeza", "tex": S + "ojo_abierto.svg", "pos": Vector2(-62, -55)},
@@ -117,9 +117,9 @@ static func _pipa() -> Dictionary:
 static func _customer(prefix: String, ear_pos: Vector2, ear_rot: float, mirror_right: bool, ears_front: bool, quirk: String) -> Dictionary:
 	var ears := [
 		{"name": "oreja_izq", "parent": "cabeza", "tex": P + prefix + "_oreja.svg",
-			"pos": Vector2(-ear_pos.x, ear_pos.y), "rot": -ear_rot},
+			"pos": Vector2(-ear_pos.x, ear_pos.y), "rot": -ear_rot, "follow": 1.0, "sway": 0.03},
 		{"name": "oreja_der", "parent": "cabeza", "tex": P + prefix + "_oreja.svg",
-			"pos": ear_pos, "rot": ear_rot, "mirror": mirror_right},
+			"pos": ear_pos, "rot": ear_rot, "mirror": mirror_right, "follow": 1.0, "sway": 0.03},
 	]
 	var parts: Array = [
 		{"name": "brazo_izq", "tex": P + prefix + "_brazo.svg", "pos": Vector2(-135, -250), "rot": 0.26},

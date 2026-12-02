@@ -32,6 +32,8 @@ var _quirking: CharacterRig
 var _quirk_until_ms := 0
 var _kb_dir := 1.0
 var _rng := RandomNumberGenerator.new()
+var _pop_nodes: Array[Node2D] = []
+var _pop_wait_frames := 0
 
 
 ## Se llama al final de PageView.build: arma el ambiente (antes de los
@@ -95,23 +97,32 @@ func is_ken_burns_running() -> bool:
 func _pop_in() -> void:
 	if not Motion.enabled():
 		return
-	var nodes: Array[Node2D] = []
 	for n in page.characters.values():
 		var node := n as Node2D
 		node.set_meta("rest_scale", node.scale)
 		node.scale = node.scale * POP_FROM
-		nodes.append(node)
-	# El frame en que se arma la página es largo (decodifica el arte pintado):
-	# si el tween arrancara ahí, ese salto se comería la entrada entera.
-	await get_tree().process_frame
+		_pop_nodes.append(node)
+	# El frame en que se arma la página es largo (decodifica el arte pintado) y
+	# el siguiente avanza los tweens con ese delta: si la entrada arrancara ahí,
+	# el salto se la comería entera. Arranca recién en el segundo frame.
+	_pop_wait_frames = 2
+
+
+func _process(_delta: float) -> void:
+	if _pop_wait_frames <= 0:
+		return
+	_pop_wait_frames -= 1
+	if _pop_wait_frames > 0:
+		return
 	var i := 0
-	for node in nodes:
+	for node in _pop_nodes:
 		if not is_instance_valid(node):
 			continue
 		var t := create_tween()
 		t.tween_interval(POP_STAGGER * i)
 		t.tween_property(node, "scale", node.get_meta("rest_scale"), POP_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		i += 1
+	_pop_nodes.clear()
 
 
 # --- Gestos de fondo -------------------------------------------------------
