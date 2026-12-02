@@ -114,7 +114,8 @@ static func _lift_of(actor: Node) -> Array:
 
 ## Saltitos verticales en el lugar (alturas en px de pantalla), cada uno de
 ## `hop_secs`. Mueve el dibujo de adentro y termina exacto donde empezó.
-static func _hops(owner: Node, actor: Node, heights: Array, hop_secs: float) -> Tween:
+static func _hops(owner: Node, actor: Node, heights: Array, hop_secs: float, land_squash := 0.0) -> Tween:
+	var layer := _squash_layer(actor) if land_squash != 0.0 else []
 	var lift: Array = _lift_of(actor)
 	var node: Node = lift[0]
 	var unit: float = lift[1]
@@ -123,6 +124,8 @@ static func _hops(owner: Node, actor: Node, heights: Array, hop_secs: float) -> 
 	for h: float in heights:
 		t.tween_property(node, "position:y", y0 - h * unit, hop_secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		t.tween_property(node, "position:y", y0, hop_secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		if land_squash != 0.0:
+			_squash_steps(t, layer[0], layer[1], land_squash, hop_secs * 0.45)
 	return t
 
 
@@ -207,16 +210,47 @@ static func _jump(owner: Node, actor: Node, act: Dictionary) -> Tween:
 	elif node is Control:
 		var c := node as Control
 		c.pivot_offset = Vector2(c.size.x / 2.0, c.size.y)  # se aplasta contra el piso
-	var up := secs * 0.45
-	var down := secs * 0.45
-	var land := secs * 0.1
-	# Se estira un poco al subir y se aplasta un poco al caer.
+	var antic := secs * 0.15
+	var up := secs * 0.35
+	var down := secs * 0.35
+	var land := secs * 0.15
+	# Se agacha antes (anticipación), se estira al subir y se aplasta al caer.
+	t.tween_property(squash, "scale", s0 * Vector2(1.1, 0.9), antic).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.tween_property(node, "position:y", y0 - JUMP_PX * float(lift[1]), up).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(squash, "scale", s0 * Vector2(0.94, 1.08), up).set_trans(Tween.TRANS_SINE)
 	t.tween_property(node, "position:y", y0, down).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	t.parallel().tween_property(squash, "scale", s0 * Vector2(1.0, 1.0), down).set_trans(Tween.TRANS_SINE)
-	t.tween_property(squash, "scale", s0 * Vector2(1.06, 0.94), land * 0.5).set_trans(Tween.TRANS_SINE)
-	t.tween_property(squash, "scale", s0, land * 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_squash_steps(t, squash, s0, 0.16, land)
+	return t
+
+
+## Aplasta (amount > 0) o estira (amount < 0) y vuelve al reposo con un rebote.
+static func _squash_steps(t: Tween, node: Node, s0: Vector2, amount: float, secs: float) -> void:
+	t.tween_property(node, "scale", s0 * Vector2(1.0 + amount, 1.0 - amount), secs * 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_property(node, "scale", s0, secs * 0.65).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## La capa que se aplasta contra el piso y su escala de reposo: la capa del
+## guion (pivote en los pies) o, sin capa, el actor desde su reposo.
+static func _squash_layer(actor: Node) -> Array:
+	var node: Node = _lift_of(actor)[0]
+	if node == actor:
+		_center_pivot(actor)
+		return [actor, _rest_scale(actor)]
+	if node is Control:
+		var c := node as Control
+		c.pivot_offset = Vector2(c.size.x / 2.0, c.size.y)
+	return [node, Vector2.ONE]
+
+
+## Aplastón suelto (aterrizajes, sustos): un tween aparte, así no corre el
+## tiempo de la acción que lo llama.
+static func _squash(owner: Node, actor: Node, amount: float, secs: float) -> Tween:
+	if Motion.reduced:
+		return null
+	var layer := _squash_layer(actor)
+	var t := owner.create_tween()
+	_squash_steps(t, layer[0], layer[1], amount, secs)
 	return t
 
 

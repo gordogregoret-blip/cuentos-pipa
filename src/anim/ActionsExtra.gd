@@ -157,7 +157,8 @@ static func _bounce(owner: Node, actor: Node, act: Dictionary) -> Tween:
 	if Motion.reduced:
 		return Actions._nothing(owner)
 	var secs := Actions._secs(act, 0.7)
-	return Actions._hops(owner, actor, [24.0, 14.0], secs / 2.0)
+	# Cada rebote ocupa su parte del tiempo y se aplasta al tocar el piso.
+	return Actions._hops(owner, actor, [24.0, 14.0], secs / 2.0 / 1.45, 0.1)
 
 
 ## Aura cálida detrás del actor: aparece y respira despacio (en calma, fija).
@@ -287,8 +288,11 @@ static func _fly_to(owner: Node, actor: Node, act: Dictionary, page_size: Vector
 			wings[i].rotation = wings_rest[i] + wings_dir[i] * open
 	var t := owner.create_tween()
 	t.tween_method(step, 0.0, 1.0, secs)
+	var lands := dest.y > page_size.y * 0.6
 	t.tween_callback(func() -> void:
 		actor.set("position", dest)
+		if lands and is_instance_valid(owner):
+			Actions._squash(owner, actor, 0.12, 0.3)  # aterriza en el piso
 		if rig != null and is_instance_valid(rig):
 			rig.rest_arms()
 			# Vuela en idle: si alguien le pidió otra cara en el aire, la deja.
@@ -308,6 +312,7 @@ static func _scared(owner: Node, actor: Node) -> Tween:
 	if Motion.reduced:
 		t.tween_interval(SCARED_SECONDS)
 	else:
+		Actions._squash(owner, actor, -0.08, 0.35)  # se estira del susto
 		var lift: Array = Actions._lift_of(actor)
 		var node: Node = lift[0]
 		var x0: float = Actions._pos(actor).x if node == actor else 0.0

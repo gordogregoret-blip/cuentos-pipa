@@ -48,6 +48,8 @@ var _loop: Tween  # walking steps or dancing; one at a time
 var _loop_kind: StringName = &""
 var _rng := RandomNumberGenerator.new()
 var _bend_parts: Array[BendPart] = []
+## Desfase de la respiración (s) dentro de su ciclo.
+var breath_delay := 0.0
 var _last_x := NAN  # para la velocidad horizontal que empuja a las piezas que se doblan
 
 
@@ -491,6 +493,9 @@ func _start_breathing() -> void:
 	_breath = create_tween().set_loops()
 	_breath.tween_property(_root, "scale", Vector2(1.0, BREATH_SCALE), BREATH_SECONDS / 2.0).set_trans(Tween.TRANS_SINE)
 	_breath.tween_property(_root, "scale", Vector2.ONE, BREATH_SECONDS / 2.0).set_trans(Tween.TRANS_SINE)
+	# Cada uno en su punto del ciclo: no respiran todos a la vez.
+	breath_delay = _rng.randf() * BREATH_SECONDS
+	_breath.custom_step(breath_delay)
 
 
 func _hop() -> void:

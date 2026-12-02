@@ -551,3 +551,76 @@ func test_rig_walk_to_keeps_face_set_mid_walk() -> void:
 	r.walk_to(100.0, 0.3)
 	await wait_seconds(0.5)
 	assert_eq(r.state, &"idle", "una caminata sola termina en idle")
+
+
+# --- Anticipación y rebote (cuentos pintados, Task 4) -----------------------
+
+func _min_max_scale_y(node: CanvasItem, secs: float) -> Vector2:
+	var lo := INF
+	var hi := -INF
+	var steps := int(secs / 0.02)
+	for i in steps:
+		await wait_seconds(0.02)
+		var sy: float = (node.get("scale") as Vector2).y
+		lo = minf(lo, sy)
+		hi = maxf(hi, sy)
+	return Vector2(lo, hi)
+
+
+func test_jump_anticipates_with_squash() -> void:
+	var rig := _rig()
+	var lift := rig.script_lift()
+	Actions.run(host, rig, {"action": "jump", "time": 0.8}, PAGE, {})
+	await wait_seconds(0.05)
+	assert_lt(lift.scale.y, 0.99, "se agacha antes de subir")
+	assert_gt(lift.position.y, -6.0, "todavía en el piso")
+	await wait_seconds(1.2)
+	assert_almost_eq(lift.scale, Vector2.ONE, Vector2(0.01, 0.01))
+
+
+func test_bounce_squashes_on_landing() -> void:
+	var t := _tappable()
+	var art := t.script_lift() as Control
+	Actions.run(host, t, {"action": "bounce", "time": 0.7}, PAGE, {})
+	var r: Vector2 = await _min_max_scale_y(art, 0.9)
+	assert_lt(r.x, 0.97, "se aplasta al tocar el piso")
+	await wait_seconds(0.3)
+	assert_almost_eq(art.scale, Vector2.ONE, Vector2(0.01, 0.01))
+
+
+func test_scared_stretches_up() -> void:
+	var rig := _rig()
+	var lift := rig.script_lift()
+	Actions.run(host, rig, {"action": "scared"}, PAGE, {})
+	var r: Vector2 = await _min_max_scale_y(lift, 0.4)
+	assert_gt(r.y, 1.03, "se estira del susto")
+	await wait_seconds(1.5)
+	assert_almost_eq(lift.scale, Vector2.ONE, Vector2(0.01, 0.01))
+
+
+func test_fly_to_ground_lands_with_squash() -> void:
+	var rig := _rig()
+	var lift := rig.script_lift()
+	Actions.run(host, rig, {"action": "fly_to", "x": 0.5, "y": 0.8, "time": 0.4}, PAGE, {})
+	await wait_seconds(0.38)
+	var r: Vector2 = await _min_max_scale_y(lift, 0.4)
+	assert_lt(r.x, 0.97, "aterriza aplastándose")
+	await wait_seconds(0.3)
+	assert_almost_eq(lift.scale, Vector2.ONE, Vector2(0.01, 0.01))
+
+
+func test_calm_jump_no_squash() -> void:
+	Motion.reduced = true
+	var rig := _rig()
+	var lift := rig.script_lift()
+	Actions.run(host, rig, {"action": "jump", "time": 0.4}, PAGE, {})
+	var r: Vector2 = await _min_max_scale_y(lift, 0.5)
+	assert_eq(r, Vector2.ONE)
+
+
+func test_breath_phase_differs() -> void:
+	var a := _rig()
+	var b := _rig("oso")
+	await wait_process_frames(1)
+	assert_ne(a.breath_delay, b.breath_delay, "no respiran todos a la vez")
+	assert_between(a.breath_delay, 0.0, CharacterRig.BREATH_SECONDS)
