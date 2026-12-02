@@ -2,6 +2,7 @@ extends GutTest
 ## El elenco viene de Nido: piezas SVG + CharacterRig. Los nombres del cuento
 ## (Pipa, Sofi, Bubu, Fido, Tati) se mapean a los ids de arte de Nido.
 
+const CREATURES := ["rex", "brachi", "tina", "mama_ptera", "ptera_bebe", "coco", "kiko"]
 const REQUIRED_PARTS := ["cuerpo", "cabeza", "ojo_izq", "ojo_der", "boca", "brazo_izq", "brazo_der"]
 
 
@@ -21,7 +22,10 @@ func _tex_name(sprite: Sprite2D) -> String:
 
 
 func test_cast_ids_map_story_names_to_art() -> void:
-	assert_eq(CharacterDefs.CAST_IDS, {"pipa": "pipa", "sofi": "coneja", "bubu": "oso", "fido": "perro", "tati": "gato"})
+	var cast := {"pipa": "pipa", "sofi": "coneja", "bubu": "oso", "fido": "perro", "tati": "gato"}
+	for id in CREATURES:
+		cast[id] = id
+	assert_eq(CharacterDefs.CAST_IDS, cast)
 
 
 func test_every_texture_lives_in_art_cast() -> void:
@@ -72,3 +76,24 @@ func test_reduced_motion_stops_breathing() -> void:
 	assert_false(_rig("fido").is_breathing())
 	Motion.reduced = false
 	assert_true(_rig("fido").is_breathing())
+
+
+## Las criaturas de los cuentos son rigs como el elenco (Task 5).
+func test_creatures_build() -> void:
+	for id in CREATURES:
+		var rig := _rig(id)
+		await wait_process_frames(1)
+		for part in REQUIRED_PARTS:
+			assert_not_null(rig.get_part(part), "%s sin %s" % [id, part])
+
+
+func test_winged_creatures_flap_with_arms() -> void:
+	for id in ["mama_ptera", "ptera_bebe", "coco", "kiko"]:
+		var rig := _rig(id)
+		await wait_process_frames(1)
+		assert_true(rig.get_part("brazo_izq") is BendPart, "%s: el ala sigue al cuerpo" % id)
+
+
+func test_creature_height_for_tappables() -> void:
+	assert_eq(CharacterDefs.height_of("tina"), 560.0)
+	assert_eq(CharacterDefs.height_of("pipa"), 780.0)

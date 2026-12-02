@@ -41,7 +41,7 @@ STORY = {
                 "¡hablemos despacito!”."),
             "pendant": [{"color": "violeta", "at": 0.3}],
             "characters": [{"id": "pipa", "x": 0.24, "y": 0.66, "scale": 0.42},
-                           {"id": "art/coco.svg", "x": 0.38, "y": 0.66, "scale": 0.9}],
+                           {"id": "coco", "x": 0.38, "y": 0.66, "scale": 0.9}],
             "tappables": [
                 tap("tati", "cast:tati", 0.1, 0.6, 240, "hop", "miau", "Miau. Tati"),
                 tap("luna", "art/luna.svg", 0.7, 0.18, 180, "float", "campanita", "La luna"),
@@ -63,9 +63,9 @@ STORY = {
                 "baja la cresta, triste."),
             "pendant": [{"color": "azul", "at": 0.45}],
             "characters": [{"id": "pipa", "x": 0.24, "y": 0.66, "scale": 0.42, "state": "triste"},
-                           {"id": "art/coco.svg", "x": 0.38, "y": 0.66, "scale": 0.9}],
+                           {"id": "coco", "x": 0.38, "y": 0.66, "scale": 0.9}],
             "tappables": [
-                tap("kiko", "art/kiko.svg", 0.68, 0.3, 240, "wiggle", "pio", "El gallo Kiko"),
+                tap("kiko", "cast:kiko", 0.68, 0.3, 240, "wiggle", "pio", "El gallo Kiko"),
                 tap("tati", "cast:tati", 0.1, 0.6, 240, "hop", "miau", "Tati pregunta"),
                 tap("molino", "art/molino.svg", 0.86, 0.48, 260, "spin", "viento", "El molino"),
             ],

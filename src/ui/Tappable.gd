@@ -43,7 +43,7 @@ func setup(d: Dictionary, data: StoryData, page_id: String) -> void:
 		holder.set_anchors_preset(Control.PRESET_FULL_RECT)
 		rig = CharacterRig.new()
 		rig.character_id = art.substr(5)
-		var sc := side / 780.0
+		var sc := side / CharacterDefs.height_of(rig.character_id)
 		rig.scale = Vector2(sc, sc)
 		rig.position = Vector2(side / 2.0, side)
 		holder.add_child(rig)

@@ -48,11 +48,22 @@ const OFFSETS := {
 }
 
 ## Nombre en los cuentos -> id del arte de Nido.
-const CAST_IDS := {"pipa": "pipa", "sofi": "coneja", "bubu": "oso", "fido": "perro", "tati": "gato"}
+## Las criaturas (CreatureDefs, generado) se llaman igual en el cuento y en el arte.
+const CAST_IDS := {"pipa": "pipa", "sofi": "coneja", "bubu": "oso", "fido": "perro", "tati": "gato",
+	"rex": "rex", "brachi": "brachi", "tina": "tina", "mama_ptera": "mama_ptera",
+	"ptera_bebe": "ptera_bebe", "coco": "coco", "kiko": "kiko"}
+
+## Alto del rig en reposo (px del arte): lo usa un tocable para escalarlo a su caja.
+const DEFAULT_HEIGHT := 780.0
 
 
 static func offset_for(tex_path: String) -> Vector2:
-	return OFFSETS.get(tex_path.get_file(), Vector2.ZERO)
+	var f := tex_path.get_file()
+	return OFFSETS.get(f, CreatureDefs.OFFSETS.get(f, Vector2.ZERO))
+
+
+static func height_of(id: String) -> float:
+	return float(get_def(id).get("height", DEFAULT_HEIGHT))
 
 
 static func get_def(id: String) -> Dictionary:
@@ -67,7 +78,7 @@ static func get_def(id: String) -> Dictionary:
 			return _customer("perro", Vector2(150, -205), -0.12, true, true, "saltito")
 		"gato":
 			return _customer("gato", Vector2(105, -225), 0.32, false, false, "curioso")
-	return {}
+	return CreatureDefs.DEFS.get(CAST_IDS.get(id, id), {})
 
 
 static func all_textures(id: String) -> Array[String]:

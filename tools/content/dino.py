@@ -57,7 +57,7 @@ def fido_y(size, feet=0.66):
     return round(feet - size / 2 / 1080, 3)
 
 
-TINA = "art/tina.svg"  # Tina como personaje sin toque (a4 la trae y se va)
+TINA = "tina"  # Tina como personaje sin toque (a4 la trae y se va)
 
 EQUIPO = [ch("pipa", 0.24, 0.66), ch("fido", 0.37, 0.66, 0.36), ch("bubu", 0.11, 0.66, 0.4)]
 
@@ -197,7 +197,7 @@ pages["a3"] = {
     # personajes van detrás de los tocables); Fido va después de Tina: se sienta
     # arriba de su cabeza, adelante de la gola.
     "tappables": [
-        tap("tina", "art/tina.svg", 0.62, 0.52, 400, "hop", "paso", "¡Hola! Soy Tina", hidden=True),
+        tap("tina", "cast:tina", 0.62, 0.52, 400, "hop", "paso", "¡Hola! Soy Tina", hidden=True),
         tap("fido", "cast:fido", -0.05, fido_y(280), 280, "hop", "guau", "¡Guau! Fido"),
         tap("burbuja", "art/burbuja.svg", 0.44, 0.3, 140, "float", "burbuja", "¡Plop! Una burbuja"),
         tap("pez", "art/pez.svg", 0.46, 0.66, 170, "wiggle", "agua", "Un pez naranja"),
@@ -277,7 +277,7 @@ pages["a4"] = {
     "tappables": [
         tap("cascada", "art/cascada.svg", 0.65, 0.3, 260, "float", "agua", "La cascada"),
         tap("piedra", "art/piedra.svg", 0.72, 0.63, 160, "bounce", "paso", "Una piedra plana"),
-        tap("brachi", "art/brachi.svg", 0.86, 0.42, 340, "float", "hojas", "Brachi come hojas"),
+        tap("brachi", "cast:brachi", 0.86, 0.42, 340, "float", "hojas", "Brachi come hojas"),
         tap("arcoiris", "art/arcoiris.svg", 0.42, 0.17, 200, "grow", "campanita", "Un arcoíris"),
     ],
     # Simple (7.3 s) no dice "Tina", "deja", "cuánta", "Fido", "allá", "piedras",
@@ -351,7 +351,7 @@ pages["b3"] = {
     # abrazo queda adelante).
     "characters": [ch("fido", -0.22, 0.66, 0.34), ch("pipa", -0.14, 0.66, 0.4)],
     "tappables": [
-        tap("rex", "art/rex.svg", 0.98, 0.45, 420, "wiggle", "rugido_suave", "Rex es tímido", hidden=True),
+        tap("rex", "cast:rex", 0.98, 0.45, 420, "wiggle", "rugido_suave", "Rex es tímido", hidden=True),
         tap("bubu", "cast:bubu", -0.08, fido_y(260), 260, "hop", "abrazo", "Bubu da abrazos"),
         tap("arbol", "art/arbol_canta.svg", 0.12, 0.35, 240, "wiggle", "campanitas", "El árbol suena"),
         huella("huella_2", 0.36, 0.2),
@@ -413,7 +413,7 @@ pages["b4"] = {
     # Sigue la escena de b3: Bubu quedó al lado de Rex. El huevo, en el suelo junto a Pipa.
     "characters": [ch("fido", 0.37, 0.66, 0.34), ch("pipa", 0.25, 0.66, 0.4), ch("bubu", 0.6, 0.66, 0.38)],
     "tappables": [
-        tap("rex", "art/rex.svg", 0.75, 0.47, 400, "hop", "rugido_suave", "Rex saluda"),
+        tap("rex", "cast:rex", 0.75, 0.47, 400, "hop", "rugido_suave", "Rex saluda"),
         tap("montana", "art/montana.svg", 0.45, 0.22, 240, "float", "viento", "La montaña"),
         tap("mariposa", "art/mariposa.svg", 0.3, 0.3, 130, "float", "aleteo", "Una mariposa azul"),
         tap("huevo", "art/huevo.svg", 0.14, 0.6, 140, "grow", "brillo", "El huevo brilla"),
@@ -531,7 +531,7 @@ pages["p5_brachi"] = p5("art/bg_cascada.svg", T(
     # cuerpo les tapa las patas (como Tina en a3). El huevo va después de Brachi
     # para que quede a la vista arriba.
     [ch("pipa", 0.22, 0.76, 0.4), ch("fido", 0.33, 0.76, 0.34)],
-    [tap("brachi", "art/brachi.svg", 0.72, 0.46, 640, "float", "hojas", "Gracias, Brachi"),
+    [tap("brachi", "cast:brachi", 0.72, 0.46, 640, "float", "hojas", "Gracias, Brachi"),
      tap("huevo", "art/huevo.svg", 0.43, 0.7, 120, "grow", "brillo", "El huevo brilla"),
      tap("bubu", "cast:bubu", 0.1, fido_y(220, 0.76), 220, "hop", "abrazo", "¡Arriba, Bubu!")])
 pages["p5_brachi"]["next"] = "p6_brachi"
@@ -583,8 +583,8 @@ pages["p5_rex"] = p5("art/bg_montana.svg", T(
     # y Brachi, dibujos sin toque) están a la derecha: Tina se esconde detrás de
     # la piedra (los personajes van detrás de los tocables) y Brachi se va.
     [ch("bubu", -0.3, 0.66, 0.38), ch("pipa", -0.18, 0.66, 0.4),
-     ch(TINA, 0.68, 0.66, 0.36), ch("art/brachi.svg", 0.9, 0.66, 0.4)],
-    [tap("rex", "art/rex.svg", -0.08, 0.47, 380, "wiggle", "rugido_suave", "Rex saluda"),
+     ch(TINA, 0.68, 0.66, 0.36), ch("brachi", 0.9, 0.66, 0.4)],
+    [tap("rex", "cast:rex", -0.08, 0.47, 380, "wiggle", "rugido_suave", "Rex saluda"),
      tap("piedra", "art/piedra.svg", 0.82, 0.62, 220, "bounce", "paso", "Una piedra"),
      tap("fido", "cast:fido", -0.3, fido_y(260), 260, "hop", "guau", "¡Guau! Fido")])
 pages["p5_rex"]["next"] = "p6_rex"
@@ -602,7 +602,7 @@ pages["p5_rex"]["cues"] = [
     cue("tap", 0.1, do("rex", "bounce")),
     # "¡Ay! Los otros dinosaurios se esconden": Tina detrás de la piedra, Brachi se va.
     cue("ay", 0.23,
-        do(TINA, "move_to", x=0.83, time=0.8), do("art/brachi.svg", "move_to", x=1.25, time=1.4),
+        do(TINA, "move_to", x=0.83, time=0.8), do("brachi", "move_to", x=1.25, time=1.4),
         do("pipa", "face", state="sorpresa"), do("pipa", "look_at", target="piedra"),
         do("fido", "look_at", target="piedra")),
     cue("esconden", 0.43, do("rex", "wobble"), do("pipa", "look_at", target="rex"),
@@ -616,7 +616,7 @@ pages["p5_rex"]["cues"] = [
         do("bubu", "face", state="contento"), do("fido", "jump")),
     # "Y uno a uno, salen a saludar".
     cue("uno", 0.88, do(TINA, "move_to", x=0.73, time=1.0), do("pipa", "face", state="contento")),
-    cue("salen", 0.92, do("art/brachi.svg", "move_to", x=0.92, time=1.2), do(TINA, "bounce", delay=0.6)),
+    cue("salen", 0.92, do("brachi", "move_to", x=0.92, time=1.2), do(TINA, "bounce", delay=0.6)),
     cue("saludar", 0.97, do("rex", "bounce"), do("fido", "wave"), do("bubu", "jump")),
 ]
 
@@ -632,7 +632,7 @@ pages["p5_amigo"] = p5("art/bg_montana.svg", T(
     [ch("pipa", 0.27, 0.74, 0.4), ch("bubu", 0.16, 0.76, 0.38)],
     [tap("nido", "art/nido.svg", 0.78, 0.6, 240, "grow", "hojas", "El nido", hidden=True),
      tap("fido", "cast:fido", 0.37, fido_y(260, 0.74), 260, "hop", "olfato", "¡Snif, snif! Fido huele"),
-     tap("rex_lejos", "art/rex.svg", 0.06, 0.63, 200, "wiggle", "rugido_suave", "Rex espera")])
+     tap("rex_lejos", "cast:rex", 0.06, 0.63, 200, "wiggle", "rugido_suave", "Rex espera")])
 pages["p5_amigo"]["next"] = "p6_amigo"
 pages["p5_amigo"]["secret_next"] = "s6"
 # Simple (8.6 s) no dice "espero", "suben", "sigue", "será", "sí" ni "rocas":
@@ -680,8 +680,8 @@ def nido_taps(nx, mama_x, mama_y, huevo_x=None, huevo_y=None, mama_size=330):
     return [
         tap("huevo", "art/huevo.svg", hx, hy, 120, "grow", "brillo", "El huevo brilla"),
         tap("nido", "art/nido.svg", nx, 0.63, 220, "grow", "hojas", "El nido"),
-        tap("bebe", "art/ptera_bebe.svg", nx, 0.54, 160, "hop", "pio", "¡Pío! La ptera bebé", hidden=True),
-        tap("mama", "art/mama_ptera.svg", mama_x, mama_y, mama_size, "float", "aleteo", "Mamá Ptera"),
+        tap("bebe", "cast:ptera_bebe", nx, 0.54, 160, "hop", "pio", "¡Pío! La ptera bebé", hidden=True),
+        tap("mama", "cast:mama_ptera", mama_x, mama_y, mama_size, "float", "aleteo", "Mamá Ptera"),
     ]
 
 
@@ -740,7 +740,7 @@ pages["p6_brachi"] = p6("pedir_ayuda", "Pedir ayuda es de valientes", "art/bg_ni
     "valientes."),
     # Llegan en el lomo de Brachi (su cuerpo les tapa las patas) y se bajan.
     [ch("bubu", 0.79, 0.56, 0.36), ch("pipa", 0.84, 0.56, 0.38), ch("fido", 0.89, 0.56, 0.32)],
-    nido_taps(0.62, 0.4, 0.28) + [tap("brachi", "art/brachi.svg", 0.85, 0.4, 560, "float", "hojas", "Brachi")])
+    nido_taps(0.62, 0.4, 0.28) + [tap("brachi", "cast:brachi", 0.85, 0.4, 560, "float", "hojas", "Brachi")])
 # Simple (7.6 s) no dice "pío", "abraza", "gracias" ni "solos": el abrazo y el
 # "gracias" caen por `at` antes de "Pedir ayuda".
 pages["p6_brachi"]["cues"] = [
@@ -782,9 +782,9 @@ pages["p6_rex"] = p6("rex_gigante_bueno", "Rex, el gigante bueno", "art/bg_nido.
     # encima) hasta el nido; mamá Ptera espera arriba a la derecha.
     [ch("pipa", 0.2, 0.66, 0.4), ch("fido", 0.32, 0.66, 0.34)],
     [tap("nido", "art/nido.svg", 0.82, 0.63, 220, "grow", "hojas", "El nido"),
-     tap("bebe", "art/ptera_bebe.svg", 0.82, 0.54, 160, "hop", "pio", "¡Pío! La ptera bebé", hidden=True),
-     tap("mama", "art/mama_ptera.svg", 0.84, 0.24, 290, "float", "aleteo", "Mamá Ptera"),
-     tap("rex", "art/rex.svg", 0.47, 0.48, 360, "hop", "rugido_suave", "Rex, el gigante bueno"),
+     tap("bebe", "cast:ptera_bebe", 0.82, 0.54, 160, "hop", "pio", "¡Pío! La ptera bebé", hidden=True),
+     tap("mama", "cast:mama_ptera", 0.84, 0.24, 290, "float", "aleteo", "Mamá Ptera"),
+     tap("rex", "cast:rex", 0.47, 0.48, 360, "hop", "rugido_suave", "Rex, el gigante bueno"),
      tap("huevo", "art/huevo.svg", 0.54, 0.52, 110, "grow", "brillo", "El huevo brilla")])
 # Simple (8.1 s) dice "Rex lleva el huevo con cuidado. ¡Crac, crac!": no dice
 # "mamá", "tiranosaurio", "dice" ni "tuyo", que caen juntos antes del "¡Crac!".
@@ -813,7 +813,7 @@ pages["p6_amigo"] = p6("amigo_nuevo", "Hacer un amigo nuevo", "art/bg_nido.svg",
     "se asoma despacito. Mamá Ptera sonríe: “¡Hola, Rex!”. ¡Ahora todos tienen un amigo nuevo!"),
     # El huevo ya está en el nido (simple arranca con "¡Crac!"). Rex espera fuera
     # de cuadro a la derecha y se asoma cuando Pipa lo presenta.
-    EQUIPO, nido_taps(0.6, 0.44, 0.28) + [tap("rex", "art/rex.svg", 1.12, 0.5, 340, "wiggle", "rugido_suave", "Rex saluda")])
+    EQUIPO, nido_taps(0.6, 0.44, 0.28) + [tap("rex", "cast:rex", 1.12, 0.5, 340, "wiggle", "rugido_suave", "Rex saluda")])
 # Simple (7.8 s) arranca con "¡Crac, crac!" y no dice "da", "alguien", "tímido"
 # ni "amigo" (dice "amigos"): caen por `at` en su lugar.
 pages["p6_amigo"]["cues"] = [
@@ -849,8 +849,8 @@ pages["s6"] = {
     # El huevo en el suelo, entre Pipa y Fido; la bebé sale de ahí y vuela.
     "tappables": [
         tap("huevo", "art/huevo.svg", 0.44, 0.6, 130, "grow", "brillo", "El huevo brilla"),
-        tap("bebe", "art/ptera_bebe.svg", 0.44, 0.56, 200, "float", "aleteo", "¡Vuela, ptera bebé!", hidden=True),
-        tap("mama", "art/mama_ptera.svg", 0.8, 0.28, 300, "float", "aleteo", "Mamá Ptera"),
+        tap("bebe", "cast:ptera_bebe", 0.44, 0.56, 200, "float", "aleteo", "¡Vuela, ptera bebé!", hidden=True),
+        tap("mama", "cast:mama_ptera", 0.8, 0.28, 300, "float", "aleteo", "Mamá Ptera"),
         tap("nube", "art/nube.svg", 0.36, 0.15, 220, "float", "viento", "Una nube"),
         tap("fido", "cast:fido", 0.62, fido_y(260), 260, "hop", "guau", "¡Guau! Fido"),
     ],

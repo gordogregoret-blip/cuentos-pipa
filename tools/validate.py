@@ -27,7 +27,9 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schema" / "story.schema.json"
 LEVELS = ("simple", "cuento", "aventura")
-CAST = {"pipa", "sofi", "bubu", "fido", "tati"}
+# Rigs (CharacterDefs.CAST_IDS): el elenco y las criaturas armadas por piezas.
+CAST = {"pipa", "sofi", "bubu", "fido", "tati",
+        "rex", "brachi", "tina", "mama_ptera", "ptera_bebe", "coco", "kiko"}
 MIN_TAPS, MAX_TAPS = 3, 5
 
 

@@ -280,3 +280,12 @@ def test_actor_can_start_off_screen(story_dir, kind, x):
 def test_actor_too_far_off_screen_fails_schema(story_dir, kind, x):
     errs = errors_with(story_dir, _place(kind, x))
     assert any(e.startswith("esquema:") for e in errs)
+
+
+def test_creature_rig_character_needs_no_art_file(story_dir):
+    """Las criaturas (Rex, Brachi, Tina, pteras, Coco, Kiko) son rigs como el elenco."""
+    def add_rex(s):
+        page = next(iter(s["pages"].values()))
+        page.setdefault("characters", []).append({"id": "rex", "x": 0.5, "y": 0.9, "scale": 0.4})
+    errs = errors_with(story_dir, add_rex)
+    assert not any("falta el archivo rex" in e for e in errs), errs
