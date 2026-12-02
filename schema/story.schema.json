@@ -14,6 +14,10 @@
     "start": {"type": "string"},
     "preview": {"type": "boolean"},
     "door_color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+    "ground": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/unit"}, "minItems": 2, "maxItems": 2}
+    },
     "secret": {
       "type": "object",
       "required": ["requires", "page"],
@@ -106,7 +110,8 @@
               "y": {"$ref": "#/$defs/unit"},
               "scale": {"type": "number", "exclusiveMinimum": 0},
               "state": {"type": "string"},
-              "flip": {"type": "boolean"}
+              "flip": {"type": "boolean"},
+              "floating": {"type": "boolean"}
             }
           }
         },
@@ -126,7 +131,8 @@
               "sfx": {"type": "string"},
               "word": {"type": "string", "minLength": 1},
               "flag": {"$ref": "#/$defs/flag"},
-              "hidden": {"type": "boolean"}
+              "hidden": {"type": "boolean"},
+              "floating": {"type": "boolean"}
             }
           }
         },

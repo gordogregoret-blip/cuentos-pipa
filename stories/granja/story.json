@@ -29,14 +29,14 @@
         {
           "id": "pipa",
           "x": 0.24,
-          "y": 0.66,
-          "scale": 0.42
+          "y": 0.91,
+          "scale": 0.5
         },
         {
           "id": "coco",
           "x": 0.38,
-          "y": 0.66,
-          "scale": 0.9
+          "y": 0.91,
+          "scale": 0.5
         }
       ],
       "tappables": [
@@ -44,8 +44,8 @@
           "id": "tati",
           "art": "cast:tati",
           "x": 0.1,
-          "y": 0.6,
-          "size": 240,
+          "y": 0.839,
+          "size": 286,
           "anim": "hop",
           "sfx": "sfx/miau.ogg",
           "word": "Miau. Tati"
@@ -53,9 +53,9 @@
         {
           "id": "luna",
           "art": "art/luna.svg",
-          "x": 0.7,
-          "y": 0.18,
-          "size": 180,
+          "x": 0.85,
+          "y": 0.24,
+          "size": 150,
           "anim": "float",
           "sfx": "sfx/campanita.ogg",
           "word": "La luna"
@@ -64,14 +64,16 @@
           "id": "granero",
           "art": "art/granero.svg",
           "x": 0.72,
-          "y": 0.5,
-          "size": 300,
+          "y": 0.72,
+          "size": 357,
           "anim": "wiggle",
           "sfx": "sfx/puerta.ogg",
           "word": "El granero"
         }
       ],
-      "next": "p2"
+      "next": "p2",
+      "cues": [],
+      "text_position": "top"
     },
     "p2": {
       "background": "art/bg_granja_noche.svg",
@@ -90,34 +92,45 @@
         {
           "id": "pipa",
           "x": 0.24,
-          "y": 0.66,
-          "scale": 0.42,
+          "y": 0.91,
+          "scale": 0.5,
           "state": "triste"
         },
         {
           "id": "coco",
           "x": 0.38,
-          "y": 0.66,
-          "scale": 0.9
+          "y": 0.91,
+          "scale": 0.5
         }
       ],
       "tappables": [
         {
+          "id": "granero",
+          "art": "art/granero.svg",
+          "x": 0.68,
+          "y": 0.72,
+          "size": 357,
+          "anim": "wiggle",
+          "sfx": "sfx/puerta.ogg",
+          "word": "El granero"
+        },
+        {
           "id": "kiko",
           "art": "cast:kiko",
           "x": 0.68,
-          "y": 0.3,
-          "size": 240,
+          "y": 0.438,
+          "size": 286,
           "anim": "wiggle",
           "sfx": "sfx/pio.ogg",
-          "word": "El gallo Kiko"
+          "word": "El gallo Kiko",
+          "floating": true
         },
         {
           "id": "tati",
           "art": "cast:tati",
           "x": 0.1,
-          "y": 0.6,
-          "size": 240,
+          "y": 0.839,
+          "size": 286,
           "anim": "hop",
           "sfx": "sfx/miau.ogg",
           "word": "Tati pregunta"
@@ -126,14 +139,22 @@
           "id": "molino",
           "art": "art/molino.svg",
           "x": 0.86,
-          "y": 0.48,
-          "size": 260,
+          "y": 0.696,
+          "size": 309,
           "anim": "spin",
           "sfx": "sfx/viento.ogg",
           "word": "El molino"
         }
       ],
-      "next": null
+      "next": null,
+      "cues": [],
+      "text_position": "top"
     }
+  },
+  "ground": {
+    "art/bg_granja_noche.svg": [
+      0.72,
+      0.98
+    ]
   }
 }

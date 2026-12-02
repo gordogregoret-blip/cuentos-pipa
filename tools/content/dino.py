@@ -8,7 +8,11 @@ diálogo. El color del colgante no va en el texto: lo nombra el código (Pendant
 Uso: python3 tools/content/dino.py
 """
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from stage import stage  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "stories" / "dino" / "story.json"
 
@@ -81,10 +85,10 @@ pages["p1"] = {
     "characters": [ch("pipa", 0.34, 0.66, 0.45), ch("bubu", 0.1, 0.66, 0.42)],
     "tappables": [
         # La puerta va antes que el huevo: el huevo sale por delante de ella.
-        tap("puerta", "art/puerta_verde.svg", 0.72, 0.4, 260, "wiggle", "puerta", "La puerta verde"),
+        tap("puerta", "art/puerta_verde.svg", 0.72, 0.344, 380, "wiggle", "puerta", "La puerta verde"),
         tap("huevo", "art/huevo.svg", 0.72, 0.5, 200, "grow", "brillo", "¡Brilla! El huevo", hidden=True),
         tap("fido", "cast:fido", 0.86, 0.6, 260, "hop", "guau", "¡Guau! Fido"),
-        huella("huella_1", 0.6, 0.22),
+        huella("huella_1", 0.6, 0.4),
     ],
     # Puesta: cada acción cae sobre la palabra que la nombra. Las anclas que el
     # nivel simple no dice ("juegan", "pum", "pies") caen por `at` en su lugar del
@@ -199,9 +203,9 @@ pages["a3"] = {
     "tappables": [
         tap("tina", "cast:tina", 0.62, 0.52, 400, "hop", "paso", "¡Hola! Soy Tina", hidden=True),
         tap("fido", "cast:fido", -0.05, fido_y(280), 280, "hop", "guau", "¡Guau! Fido"),
-        tap("burbuja", "art/burbuja.svg", 0.44, 0.3, 140, "float", "burbuja", "¡Plop! Una burbuja"),
+        tap("burbuja", "art/burbuja.svg", 0.44, 0.42, 140, "float", "burbuja", "¡Plop! Una burbuja"),
         tap("pez", "art/pez.svg", 0.46, 0.66, 170, "wiggle", "agua", "Un pez naranja"),
-        huella("huella_2", 0.7, 0.16),
+        huella("huella_2", 0.9, 0.4),
     ],
     # Llegan a la orilla, Tina sale del agua con el "¡Splash!", se suben y cruzan
     # hacia la derecha. Simple (9.4 s) no dice "hondo", "plop", "súbanse", "y" ni
@@ -275,10 +279,10 @@ pages["a4"] = {
     "characters": [ch("bubu", -0.27, 0.58, 0.38), ch("pipa", -0.21, 0.58, 0.4),
                    ch(TINA, -0.2, 0.69, 0.65), ch("fido", -0.13, 0.47, 0.34)],
     "tappables": [
-        tap("cascada", "art/cascada.svg", 0.65, 0.3, 260, "float", "agua", "La cascada"),
+        tap("cascada", "art/cascada.svg", 0.64, 0.46, 260, "float", "agua", "La cascada"),
         tap("piedra", "art/piedra.svg", 0.72, 0.63, 160, "bounce", "paso", "Una piedra plana"),
         tap("brachi", "cast:brachi", 0.86, 0.42, 340, "float", "hojas", "Brachi come hojas"),
-        tap("arcoiris", "art/arcoiris.svg", 0.42, 0.17, 200, "grow", "campanita", "Un arcoíris"),
+        tap("arcoiris", "art/arcoiris.svg", 0.4, 0.38, 200, "grow", "campanita", "Un arcoíris"),
     ],
     # Simple (7.3 s) no dice "Tina", "deja", "cuánta", "Fido", "allá", "piedras",
     # "escalones", "Brachi" ni "hojas": la llegada en Tina va con "Llegan", y la
@@ -353,8 +357,8 @@ pages["b3"] = {
     "tappables": [
         tap("rex", "cast:rex", 0.98, 0.45, 420, "wiggle", "rugido_suave", "Rex es tímido", hidden=True),
         tap("bubu", "cast:bubu", -0.08, fido_y(260), 260, "hop", "abrazo", "Bubu da abrazos"),
-        tap("arbol", "art/arbol_canta.svg", 0.12, 0.35, 240, "wiggle", "campanitas", "El árbol suena"),
-        huella("huella_2", 0.36, 0.2),
+        tap("arbol", "art/arbol_canta.svg", 0.12, 0.266, 420, "wiggle", "campanitas", "El árbol suena"),
+        huella("huella_2", 0.55, 0.38),
     ],
     # Simple (9.1 s) arranca con "¡Pum, pum!": entran mientras retumba. "plumas",
     # "suelo" y "tímido" no están en simple: caen por `at` junto a "Bubu dice".
@@ -414,8 +418,8 @@ pages["b4"] = {
     "characters": [ch("fido", 0.37, 0.66, 0.34), ch("pipa", 0.25, 0.66, 0.4), ch("bubu", 0.6, 0.66, 0.38)],
     "tappables": [
         tap("rex", "cast:rex", 0.75, 0.47, 400, "hop", "rugido_suave", "Rex saluda"),
-        tap("montana", "art/montana.svg", 0.45, 0.22, 240, "float", "viento", "La montaña"),
-        tap("mariposa", "art/mariposa.svg", 0.3, 0.3, 130, "float", "aleteo", "Una mariposa azul"),
+        tap("montana", "art/montana.svg", 0.5, 0.42, 240, "float", "viento", "La montaña"),
+        tap("mariposa", "art/mariposa.svg", 0.3, 0.4, 130, "float", "aleteo", "Una mariposa azul"),
         tap("huevo", "art/huevo.svg", 0.14, 0.6, 140, "grow", "brillo", "El huevo brilla"),
     ],
     # Simple (8.3 s) no dice "mamá", "Fido", "zas", "asustan" ni "piensa": el huevo
@@ -467,7 +471,7 @@ def p5(bg, text, characters, extra_taps):
     return {
         "background": bg, "text": text, "pendant": [{"color": "amarillo", "at": 0.85}],
         "characters": characters,
-        "tappables": extra_taps + [huella("huella_3", 0.88, 0.2)],
+        "tappables": extra_taps + [huella("huella_3", 0.9, 0.38)],
     }
 
 
@@ -851,7 +855,7 @@ pages["s6"] = {
         tap("huevo", "art/huevo.svg", 0.44, 0.6, 130, "grow", "brillo", "El huevo brilla"),
         tap("bebe", "cast:ptera_bebe", 0.44, 0.56, 200, "float", "aleteo", "¡Vuela, ptera bebé!", hidden=True),
         tap("mama", "cast:mama_ptera", 0.8, 0.28, 300, "float", "aleteo", "Mamá Ptera"),
-        tap("nube", "art/nube.svg", 0.36, 0.15, 220, "float", "viento", "Una nube"),
+        tap("nube", "art/nube.svg", 0.36, 0.36, 220, "float", "viento", "Una nube"),
         tap("fido", "cast:fido", 0.62, fido_y(260), 260, "hop", "guau", "¡Guau! Fido"),
     ],
     # Simple (8.3 s) no dice "abre", "arriba", "abajo", "aleteo(s)" ni "vuela":
@@ -898,8 +902,8 @@ pages["p7"] = {
     "characters": [ch("pipa", -0.1, 0.66), ch("fido", 0.02, 0.66, 0.36), ch("bubu", -0.24, 0.66, 0.4)],
     "tappables": [
         tap("semilla", "art/semilla.svg", -0.06, 0.5, 120, "grow", "campanita", "Una semilla de luz"),
-        tap("puerta", "art/puerta_verde.svg", 0.78, 0.42, 240, "wiggle", "puerta", "La puerta verde"),
-        tap("arbol", "art/arbol_plaza.svg", 0.5, 0.42, 260, "wiggle", "hojas", "El Árbol de las Puertas"),
+        tap("puerta", "art/puerta_verde.svg", 0.78, 0.355, 380, "wiggle", "puerta", "La puerta verde"),
+        tap("arbol", "art/arbol_plaza.svg", 0.5, 0.318, 480, "wiggle", "hojas", "El Árbol de las Puertas"),
     ],
     # Simple (7 s) no dice "respira", "clic", "distinto" ni "llega": caen por
     # `at` con "Pipa está tranquila". El "¡Clic!" de la puerta solo lo dice aventura.
@@ -924,6 +928,40 @@ pages["p7"] = {
     "closing": True,
 }
 
+# Piso pintado de cada fondo (rango de y donde pueden apoyarse los pies), medido
+# sobre los fondos en acuarela. Lo verifica test_characters_stand_on_ground.
+# El texto va arriba (stage): lo que está en el cielo se pone desde y ≈ 0.36
+# o fuera de la franja del texto (x 0.17–0.83).
+GROUND = {
+    "art/bg_plaza.svg": [0.8, 0.98],
+    "art/bg_valle.svg": [0.72, 0.98],
+    "art/bg_rio.svg": [0.8, 0.98],
+    "art/bg_cascada.svg": [0.72, 0.98],
+    "art/bg_bosque.svg": [0.76, 0.98],
+    "art/bg_montana.svg": [0.78, 0.98],
+    "art/bg_nido.svg": [0.8, 0.98],
+    "art/bg_cielo.svg": [0.82, 0.98],
+}
+
+# Cada página, sobre su piso (ver tools/content/stage.py).
+H3 = ("huella_3",)
+stage(pages["p1"], feet=0.9, sky=("huella_1",))  # Fido arranca más adelante
+stage(pages["p2"])
+stage(pages["a3"], feet=0.92, sky=("burbuja", "huella_2"))
+stage(pages["a4"], sky=("cascada", "arcoiris"), floating=("fido",))
+stage(pages["b3"], sky=("huella_2",))
+stage(pages["b4"], sky=("montana", "mariposa"))
+stage(pages["p5_pasos"], base=0.95, feet=0.95, sky=H3)
+stage(pages["p5_brachi"], base=0.76, sky=H3)
+stage(pages["p5_rex"], sky=H3)
+stage(pages["p5_amigo"], base=0.75, sky=H3)
+stage(pages["p6_pasos"], floating=("mama",))
+stage(pages["p6_brachi"], floating=("mama", "bubu", "pipa", "fido"))
+stage(pages["p6_rex"], floating=("mama",))
+stage(pages["p6_amigo"], floating=("mama",))
+stage(pages["s6"], sky=("nube",), floating=("mama",))
+stage(pages["p7"])
+
 STORY = {
     "schema": 1,
     "id": "dino",
@@ -933,6 +971,7 @@ STORY = {
     "start": "p1",
     "door_color": "#7FC28E",
     "secret": {"requires": ["huella_1", "huella_2", "huella_3"], "page": "s6"},
+    "ground": GROUND,
     "pages": pages,
 }
 

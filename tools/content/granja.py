@@ -4,7 +4,11 @@ Cuento de prueba (preview): solo P1 y P2, para probar que la plaza carga 2 cuent
 Uso: python3 tools/content/granja.py
 """
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from stage import stage  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "stories" / "granja" / "story.json"
 
@@ -41,10 +45,10 @@ STORY = {
                 "¡hablemos despacito!”."),
             "pendant": [{"color": "violeta", "at": 0.3}],
             "characters": [{"id": "pipa", "x": 0.24, "y": 0.66, "scale": 0.42},
-                           {"id": "coco", "x": 0.38, "y": 0.66, "scale": 0.9}],
+                           {"id": "coco", "x": 0.38, "y": 0.66, "scale": 0.42}],
             "tappables": [
                 tap("tati", "cast:tati", 0.1, 0.6, 240, "hop", "miau", "Miau. Tati"),
-                tap("luna", "art/luna.svg", 0.7, 0.18, 180, "float", "campanita", "La luna"),
+                tap("luna", "art/luna.svg", 0.85, 0.24, 150, "float", "campanita", "La luna"),
                 tap("granero", "art/granero.svg", 0.72, 0.5, 300, "wiggle", "puerta", "El granero"),
             ],
             "next": "p2",
@@ -63,9 +67,11 @@ STORY = {
                 "baja la cresta, triste."),
             "pendant": [{"color": "azul", "at": 0.45}],
             "characters": [{"id": "pipa", "x": 0.24, "y": 0.66, "scale": 0.42, "state": "triste"},
-                           {"id": "coco", "x": 0.38, "y": 0.66, "scale": 0.9}],
+                           {"id": "coco", "x": 0.38, "y": 0.66, "scale": 0.42}],
             "tappables": [
-                tap("kiko", "cast:kiko", 0.68, 0.3, 240, "wiggle", "pio", "El gallo Kiko"),
+                # Kiko va parado en el techo del granero (el granero se dibuja antes).
+                tap("granero", "art/granero.svg", 0.68, 0.5, 300, "wiggle", "puerta", "El granero"),
+                tap("kiko", "cast:kiko", 0.68, 0.263, 240, "wiggle", "pio", "El gallo Kiko"),
                 tap("tati", "cast:tati", 0.1, 0.6, 240, "hop", "miau", "Tati pregunta"),
                 tap("molino", "art/molino.svg", 0.86, 0.48, 260, "spin", "viento", "El molino"),
             ],
@@ -73,6 +79,11 @@ STORY = {
         },
     },
 }
+
+# Piso pintado del fondo y armado de cada página (ver tools/content/stage.py).
+STORY["ground"] = {"art/bg_granja_noche.svg": [0.72, 0.98]}
+stage(STORY["pages"]["p1"], feet=0.91, sky=("luna",))
+stage(STORY["pages"]["p2"], feet=0.91, floating=("kiko",))  # Kiko está en el techo del granero
 
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -76,3 +76,35 @@ func test_index_has_two_open_and_six_locked() -> void:
 	var idx := StoryIndex.load_from()
 	assert_eq(idx.entries.size(), 8)
 	assert_eq(idx.playable().map(func(e: Dictionary) -> String: return e["id"]), ["dino", "granja"])
+
+
+## Los pies de cada personaje (y de cada tocable `cast:`) pisan el piso de su
+## fondo (story.json["ground"][fondo] = [min, max]); los que vuelan o van
+## montados llevan `floating: true`.
+const PAGE_H := 1080.0
+
+
+func _floaters(story: String) -> Array:
+	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(story + "/story.json"))
+	var ground: Dictionary = raw.get("ground", {})
+	var bad := []
+	for pid in raw["pages"]:
+		var p: Dictionary = raw["pages"][pid]
+		var g: Array = ground.get(p["background"], [])
+		var feet := {}
+		for c in p.get("characters", []):
+			if not c.get("floating", false):
+				feet[c["id"]] = float(c["y"])
+		for t in p["tappables"]:
+			if String(t["art"]).begins_with("cast:") and not t.get("floating", false):
+				feet[t["id"]] = float(t["y"]) + float(t["size"]) / 2.0 / PAGE_H
+		for id in feet:
+			if g.size() != 2 or feet[id] < g[0] - 0.001 or feet[id] > g[1] + 0.001:
+				bad.append("%s/%s %.3f" % [pid, id, feet[id]])
+	return bad
+
+
+func test_characters_stand_on_ground() -> void:
+	for story in [DINO, "res://stories/granja"]:
+		var bad := _floaters(story)
+		assert_eq(bad, [], "%s: flotan %s" % [story, bad])
