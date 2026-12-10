@@ -1039,8 +1039,8 @@
           "id": "cascada",
           "art": "art/cascada.svg",
           "x": 0.64,
-          "y": 0.46,
-          "size": 260,
+          "y": 0.45,
+          "size": 380,
           "anim": "float",
           "sfx": "sfx/agua.ogg",
           "word": "La cascada"
@@ -1786,8 +1786,8 @@
           "id": "montana",
           "art": "art/montana.svg",
           "x": 0.5,
-          "y": 0.42,
-          "size": 240,
+          "y": 0.41,
+          "size": 320,
           "anim": "float",
           "sfx": "sfx/viento.ogg",
           "word": "La montaña"

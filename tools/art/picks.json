@@ -28,5 +28,85 @@
       "denoise": 0.75,
       "seed": 3
     }
+  },
+  "props": {
+    "dino/arbol_canta": {
+      "seed": 1
+    },
+    "dino/arbol_plaza": {
+      "seed": 1
+    },
+    "dino/arcoiris": {
+      "seed": 2
+    },
+    "dino/burbuja": {
+      "seed": 3
+    },
+    "dino/cascada": {
+      "seed": 3
+    },
+    "dino/helecho": {
+      "seed": 2
+    },
+    "dino/huella_dorada": {
+      "seed": 2
+    },
+    "dino/huellas": {
+      "seed": 2
+    },
+    "dino/huevo": {
+      "seed": 2
+    },
+    "dino/mariposa": {
+      "seed": 3
+    },
+    "dino/montana": {
+      "seed": 3
+    },
+    "dino/nido": {
+      "seed": 7
+    },
+    "dino/nube": {
+      "seed": 1
+    },
+    "dino/op_bosque": {
+      "seed": 3
+    },
+    "dino/op_brachi": {
+      "seed": 1
+    },
+    "dino/op_piedras": {
+      "seed": 1
+    },
+    "dino/op_rex": {
+      "seed": 3
+    },
+    "dino/op_rio": {
+      "seed": 1
+    },
+    "dino/op_solos": {
+      "seed": 3
+    },
+    "dino/pez": {
+      "seed": 1
+    },
+    "dino/piedra": {
+      "seed": 3
+    },
+    "dino/puerta_verde": {
+      "seed": 2
+    },
+    "dino/semilla": {
+      "seed": 1
+    },
+    "granja/granero": {
+      "seed": 4
+    },
+    "granja/luna": {
+      "seed": 1
+    },
+    "granja/molino": {
+      "seed": 2
+    }
   }
 }
