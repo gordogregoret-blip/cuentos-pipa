@@ -86,3 +86,19 @@ func test_tap_anim_never_touches_the_tappable_itself() -> void:
 				moved = true
 		assert_true(moved, kind + ": se anima el dibujo")
 		assert_eq(t._art.pivot_offset, t._art.size / 2.0, kind + ": desde su centro")
+
+
+func test_hotspot_is_invisible_but_tappable() -> void:
+	# "hotspot": zona que se toca sobre algo pintado en el fondo (sin dibujo propio).
+	var d: Dictionary = data.page("p1")["tappables"][0].duplicate()
+	d["art"] = "hotspot"
+	var t := Tappable.new()
+	t.setup(d, data, "p1")
+	add_child_autofree(t)
+	assert_null(t.rig)
+	assert_eq(t.find_children("*", "TextureRect", true, false).filter(
+		func(n: Node) -> bool: return n != t._hint).size(), 0, "sin dibujo")
+	assert_eq(t.mouse_filter, Control.MOUSE_FILTER_STOP)
+	watch_signals(t)
+	assert_true(t.tap())
+	assert_signal_emitted(t, "tapped")

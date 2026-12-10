@@ -54,6 +54,8 @@ HINTS = {
     "pipa": "a small round yellow baby bird character",
     "coneja": "a cute bunny character", "oso": "a cute bear cub character",
     "perro": "a cute puppy character", "gato": "a cute kitten character",
+    "bg_cascada": "a green valley with a tall grey rocky cliff in the middle and a big gentle waterfall of light "
+                  "blue water pouring down into a small round blue pool, soft rolling hills, calm",
     "bg_": "a calm open landscape background scene, soft atmospheric perspective, simple uncluttered soft ground in the foreground",
 }
 

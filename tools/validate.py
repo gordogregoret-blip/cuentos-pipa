@@ -56,7 +56,7 @@ def art_files(story: dict) -> list[str]:
             if ch["id"] not in CAST:
                 out.append(ch["id"])
         for tap in page.get("tappables", []):
-            if not tap["art"].startswith("cast:"):
+            if not tap["art"].startswith("cast:") and tap["art"] != "hotspot":
                 out.append(tap["art"])
             out.append(tap["sfx"])
         for opt in page.get("decision", {}).get("options", []):

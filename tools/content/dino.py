@@ -279,7 +279,7 @@ pages["a4"] = {
     "characters": [ch("bubu", -0.27, 0.58, 0.38), ch("pipa", -0.21, 0.58, 0.4),
                    ch(TINA, -0.2, 0.69, 0.65), ch("fido", -0.13, 0.47, 0.34)],
     "tappables": [
-        tap("cascada", "art/cascada.svg", 0.64, 0.45, 380, "float", "agua", "La cascada"),
+        tap("cascada", "hotspot", 0.645, 0.5, 300, "float", "agua", "La cascada"),
         tap("piedra", "art/piedra.svg", 0.72, 0.63, 160, "bounce", "paso", "Una piedra plana"),
         tap("brachi", "cast:brachi", 0.86, 0.42, 340, "float", "hojas", "Brachi come hojas"),
         tap("arcoiris", "art/arcoiris.svg", 0.4, 0.38, 200, "grow", "campanita", "Un arcoíris"),

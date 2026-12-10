@@ -19,7 +19,7 @@ def story_art(story: str) -> set[str]:
     out = set()
     for page in d["pages"].values():
         for t in page.get("tappables", []):
-            if not t["art"].startswith("cast:"):
+            if not t["art"].startswith("cast:") and t["art"] != "hotspot":
                 out.add(t["art"])
         for ch in page.get("characters", []):
             if "/" in ch["id"]:

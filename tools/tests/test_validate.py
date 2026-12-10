@@ -289,3 +289,9 @@ def test_creature_rig_character_needs_no_art_file(story_dir):
         page.setdefault("characters", []).append({"id": "rex", "x": 0.5, "y": 0.9, "scale": 0.4})
     errs = errors_with(story_dir, add_rex)
     assert not any("falta el archivo rex" in e for e in errs), errs
+
+
+def test_hotspot_needs_no_art_file(story_dir):
+    def to_hotspot(s):
+        s["pages"]["p1"]["tappables"][0]["art"] = "hotspot"
+    assert errors_with(story_dir, to_hotspot) == []

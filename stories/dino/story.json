@@ -1037,10 +1037,10 @@
       "tappables": [
         {
           "id": "cascada",
-          "art": "art/cascada.svg",
-          "x": 0.64,
-          "y": 0.45,
-          "size": 380,
+          "art": "hotspot",
+          "x": 0.645,
+          "y": 0.5,
+          "size": 300,
           "anim": "float",
           "sfx": "sfx/agua.ogg",
           "word": "La cascada"

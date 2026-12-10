@@ -37,7 +37,13 @@ func setup(d: Dictionary, data: StoryData, page_id: String) -> void:
 	# Escondido hasta que un cue `appear` lo muestra (oculto no recibe toques).
 	visible = not bool(d.get("hidden", false))
 	var art: String = d["art"]
-	if art.begins_with("cast:"):
+	if art == "hotspot":
+		# Zona para tocar algo que ya está pintado en el fondo: sin dibujo propio.
+		var spot := Control.new()
+		spot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		spot.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_art = spot
+	elif art.begins_with("cast:"):
 		var holder := Control.new()
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		holder.set_anchors_preset(Control.PRESET_FULL_RECT)
